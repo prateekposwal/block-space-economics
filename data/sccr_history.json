@@ -1,9 +1,9 @@
 {
   "schema": "bsahi.sccr-history/1",
-  "generated_at": "2026-11-29T12:24:31.584478+00:00",
+  "generated_at": "2026-11-30T02:31:41.156972+00:00",
   "source": "Bitcoin Core fee capture (captured-data/sccr-live); one dated snapshot per run-day",
   "endpoint": "/data/sccr_history.json",
-  "count": 68,
+  "count": 69,
   "sampling": "one dated snapshot per DAY a run occurred. The series is NOT contiguous: a missing date means no run that day, so gaps are real, not zero-fee days. Do not plot as a continuous time series without labelling the gaps.",
   "payload": [
     {
@@ -413,6 +413,12 @@
       "avg_sccr": 0.239517,
       "blocks": 125,
       "below_1x_pct": 98.4
+    },
+    {
+      "date": "2026-11-30",
+      "avg_sccr": 0.283294,
+      "blocks": 134,
+      "below_1x_pct": 98.51
     }
   ]
 }
