@@ -1,17 +1,17 @@
 {
   "schema": "bsahi.sccr-sensitivity/1",
   "layer": "modelled",
-  "generated_at": "2026-12-04T10:07:49.444509+00:00",
+  "generated_at": "2026-12-04T19:22:08.669041+00:00",
   "method": "tools/research/sccr_sensitivity.py \u2014 analytic sensitivity of the SCCR to its assumptions",
   "formula": "SCCR = fee_USD / L_net ; L_net = N x T x C / R_blocks ; R_blocks = 365.25 x 24 x 6",
   "reading": {
     "date": "2026-12-04",
-    "avg_sccr": 0.701427,
-    "blocks": 134,
+    "avg_sccr": 0.664675,
+    "blocks": 123,
     "N": 26586,
     "T": 10,
     "C": 925,
-    "implied_fee_usd_per_block": 3279.63
+    "implied_fee_usd_per_block": 3107.79
   },
   "assumption_grid": [
     {
@@ -19,195 +19,195 @@
       "T": 5,
       "C": 500,
       "l_net_usd": 475.3213,
-      "sccr": 6.8998
+      "sccr": 6.5383
     },
     {
       "N": 10000,
       "T": 5,
       "C": 925,
       "l_net_usd": 879.3444,
-      "sccr": 3.7296
+      "sccr": 3.5342
     },
     {
       "N": 10000,
       "T": 5,
       "C": 1500,
       "l_net_usd": 1425.964,
-      "sccr": 2.2999
+      "sccr": 2.1794
     },
     {
       "N": 10000,
       "T": 10,
       "C": 500,
       "l_net_usd": 950.6426,
-      "sccr": 3.4499
+      "sccr": 3.2691
     },
     {
       "N": 10000,
       "T": 10,
       "C": 925,
       "l_net_usd": 1758.6889,
-      "sccr": 1.8648
+      "sccr": 1.7671
     },
     {
       "N": 10000,
       "T": 10,
       "C": 1500,
       "l_net_usd": 2851.9279,
-      "sccr": 1.15
+      "sccr": 1.0897
     },
     {
       "N": 10000,
       "T": 20,
       "C": 500,
       "l_net_usd": 1901.2853,
-      "sccr": 1.725
+      "sccr": 1.6346
     },
     {
       "N": 10000,
       "T": 20,
       "C": 925,
       "l_net_usd": 3517.3777,
-      "sccr": 0.9324
+      "sccr": 0.8836
     },
     {
       "N": 10000,
       "T": 20,
       "C": 1500,
       "l_net_usd": 5703.8558,
-      "sccr": 0.575
+      "sccr": 0.5449
     },
     {
       "N": 26586,
       "T": 5,
       "C": 500,
       "l_net_usd": 1263.6893,
-      "sccr": 2.5953
+      "sccr": 2.4593
     },
     {
       "N": 26586,
       "T": 5,
       "C": 925,
       "l_net_usd": 2337.8251,
-      "sccr": 1.4029
+      "sccr": 1.3294
     },
     {
       "N": 26586,
       "T": 5,
       "C": 1500,
       "l_net_usd": 3791.0678,
-      "sccr": 0.8651
+      "sccr": 0.8198
     },
     {
       "N": 26586,
       "T": 10,
       "C": 500,
       "l_net_usd": 2527.3785,
-      "sccr": 1.2976
+      "sccr": 1.2296
     },
     {
       "N": 26586,
       "T": 10,
       "C": 925,
       "l_net_usd": 4675.6502,
-      "sccr": 0.7014
+      "sccr": 0.6647
     },
     {
       "N": 26586,
       "T": 10,
       "C": 1500,
       "l_net_usd": 7582.1355,
-      "sccr": 0.4325
+      "sccr": 0.4099
     },
     {
       "N": 26586,
       "T": 20,
       "C": 500,
       "l_net_usd": 5054.757,
-      "sccr": 0.6488
+      "sccr": 0.6148
     },
     {
       "N": 26586,
       "T": 20,
       "C": 925,
       "l_net_usd": 9351.3005,
-      "sccr": 0.3507
+      "sccr": 0.3323
     },
     {
       "N": 26586,
       "T": 20,
       "C": 1500,
       "l_net_usd": 15164.271,
-      "sccr": 0.2163
+      "sccr": 0.2049
     },
     {
       "N": 100000,
       "T": 5,
       "C": 500,
       "l_net_usd": 4753.2132,
-      "sccr": 0.69
+      "sccr": 0.6538
     },
     {
       "N": 100000,
       "T": 5,
       "C": 925,
       "l_net_usd": 8793.4444,
-      "sccr": 0.373
+      "sccr": 0.3534
     },
     {
       "N": 100000,
       "T": 5,
       "C": 1500,
       "l_net_usd": 14259.6395,
-      "sccr": 0.23
+      "sccr": 0.2179
     },
     {
       "N": 100000,
       "T": 10,
       "C": 500,
       "l_net_usd": 9506.4263,
-      "sccr": 0.345
+      "sccr": 0.3269
     },
     {
       "N": 100000,
       "T": 10,
       "C": 925,
       "l_net_usd": 17586.8887,
-      "sccr": 0.1865
+      "sccr": 0.1767
     },
     {
       "N": 100000,
       "T": 10,
       "C": 1500,
       "l_net_usd": 28519.279,
-      "sccr": 0.115
+      "sccr": 0.109
     },
     {
       "N": 100000,
       "T": 20,
       "C": 500,
       "l_net_usd": 19012.8527,
-      "sccr": 0.1725
+      "sccr": 0.1635
     },
     {
       "N": 100000,
       "T": 20,
       "C": 925,
       "l_net_usd": 35173.7775,
-      "sccr": 0.0932
+      "sccr": 0.0884
     },
     {
       "N": 100000,
       "T": 20,
       "C": 1500,
       "l_net_usd": 57038.5581,
-      "sccr": 0.0575
+      "sccr": 0.0545
     }
   ],
   "band_summary": {
-    "min": 0.0575,
-    "median": 0.69,
-    "max": 6.8998,
+    "min": 0.0545,
+    "median": 0.6538,
+    "max": 6.5383,
     "combinations": 27,
     "combinations_below_1x": 17,
     "share_below_1x_pct": 63.0
@@ -223,8 +223,8 @@
         "layer": "B",
         "label": "measured reachable validators (baseline / floor)",
         "l_net_usd_per_block": 4675.65,
-        "sccr": 0.7014,
-        "fee_coverage_pct": 70.1,
+        "sccr": 0.6647,
+        "fee_coverage_pct": 66.5,
         "externality_multiple_vs_baseline": 1.0
       },
       {
@@ -232,8 +232,8 @@
         "layer": "C",
         "label": "previous addrman address sample (deprecated as a node count)",
         "l_net_usd_per_block": 5627.8,
-        "sccr": 0.5828,
-        "fee_coverage_pct": 58.3,
+        "sccr": 0.5522,
+        "fee_coverage_pct": 55.2,
         "externality_multiple_vs_baseline": 1.204
       },
       {
@@ -241,8 +241,8 @@
         "layer": "D",
         "label": "estimate \u2014 lower end of the 50K\u2013100K band",
         "l_net_usd_per_block": 8793.44,
-        "sccr": 0.373,
-        "fee_coverage_pct": 37.3,
+        "sccr": 0.3534,
+        "fee_coverage_pct": 35.3,
         "externality_multiple_vs_baseline": 1.881
       },
       {
@@ -250,8 +250,8 @@
         "layer": "D",
         "label": "estimate \u2014 midpoint of the 50K\u2013100K band",
         "l_net_usd_per_block": 14069.51,
-        "sccr": 0.2331,
-        "fee_coverage_pct": 23.3,
+        "sccr": 0.2209,
+        "fee_coverage_pct": 22.1,
         "externality_multiple_vs_baseline": 3.009
       },
       {
@@ -259,8 +259,8 @@
         "layer": "D",
         "label": "estimate \u2014 upper end of the 50K\u2013100K band",
         "l_net_usd_per_block": 17586.89,
-        "sccr": 0.1865,
-        "fee_coverage_pct": 18.6,
+        "sccr": 0.1767,
+        "fee_coverage_pct": 17.7,
         "externality_multiple_vs_baseline": 3.761
       },
       {
@@ -268,8 +268,8 @@
         "layer": "D",
         "label": "private:public \u2248 4.6:1 \u2014 below the literature ratio",
         "l_net_usd_per_block": 26380.33,
-        "sccr": 0.1243,
-        "fee_coverage_pct": 12.4,
+        "sccr": 0.1178,
+        "fee_coverage_pct": 11.8,
         "externality_multiple_vs_baseline": 5.642
       },
       {
@@ -277,8 +277,8 @@
         "layer": "D",
         "label": "private:public \u2248 6.5:1",
         "l_net_usd_per_block": 35173.78,
-        "sccr": 0.0932,
-        "fee_coverage_pct": 9.3,
+        "sccr": 0.0884,
+        "fee_coverage_pct": 8.8,
         "externality_multiple_vs_baseline": 7.523
       },
       {
@@ -286,8 +286,8 @@
         "layer": "D",
         "label": "private:public \u2248 9:1 \u2014 Erlay (CCS'19) literature ratio",
         "l_net_usd_per_block": 46756.5,
-        "sccr": 0.0701,
-        "fee_coverage_pct": 7.0,
+        "sccr": 0.0665,
+        "fee_coverage_pct": 6.6,
         "externality_multiple_vs_baseline": 10.0
       }
     ],
@@ -333,8 +333,8 @@
           10000,
           100000
         ],
-        "sccr_at_low": 1.8648,
-        "sccr_at_high": 0.1865,
+        "sccr_at_low": 1.7671,
+        "sccr_at_high": 0.1767,
         "factor": 10.0
       },
       {
@@ -343,8 +343,8 @@
           5,
           20
         ],
-        "sccr_at_low": 1.4029,
-        "sccr_at_high": 0.3507,
+        "sccr_at_low": 1.3294,
+        "sccr_at_high": 0.3323,
         "factor": 4.0
       },
       {
@@ -353,8 +353,8 @@
           500,
           1500
         ],
-        "sccr_at_low": 1.2976,
-        "sccr_at_high": 0.4325,
+        "sccr_at_low": 1.2296,
+        "sccr_at_high": 0.4099,
         "factor": 3.0
       }
     ],
