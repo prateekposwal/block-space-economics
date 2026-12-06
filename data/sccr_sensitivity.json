@@ -1,17 +1,17 @@
 {
   "schema": "bsahi.sccr-sensitivity/1",
   "layer": "modelled",
-  "generated_at": "2026-12-05T19:08:38.189382+00:00",
+  "generated_at": "2026-12-06T09:18:05.914483+00:00",
   "method": "tools/research/sccr_sensitivity.py \u2014 analytic sensitivity of the SCCR to its assumptions",
   "formula": "SCCR = fee_USD / L_net ; L_net = N x T x C / R_blocks ; R_blocks = 365.25 x 24 x 6",
   "reading": {
-    "date": "2026-12-05",
-    "avg_sccr": 0.842839,
-    "blocks": 139,
+    "date": "2026-12-06",
+    "avg_sccr": 0.364919,
+    "blocks": 133,
     "N": 26586,
     "T": 10,
     "C": 925,
-    "implied_fee_usd_per_block": 3940.82
+    "implied_fee_usd_per_block": 1706.23
   },
   "assumption_grid": [
     {
@@ -19,198 +19,198 @@
       "T": 5,
       "C": 500,
       "l_net_usd": 475.3213,
-      "sccr": 8.2909
+      "sccr": 3.5896
     },
     {
       "N": 10000,
       "T": 5,
       "C": 925,
       "l_net_usd": 879.3444,
-      "sccr": 4.4815
+      "sccr": 1.9403
     },
     {
       "N": 10000,
       "T": 5,
       "C": 1500,
       "l_net_usd": 1425.964,
-      "sccr": 2.7636
+      "sccr": 1.1965
     },
     {
       "N": 10000,
       "T": 10,
       "C": 500,
       "l_net_usd": 950.6426,
-      "sccr": 4.1454
+      "sccr": 1.7948
     },
     {
       "N": 10000,
       "T": 10,
       "C": 925,
       "l_net_usd": 1758.6889,
-      "sccr": 2.2408
+      "sccr": 0.9702
     },
     {
       "N": 10000,
       "T": 10,
       "C": 1500,
       "l_net_usd": 2851.9279,
-      "sccr": 1.3818
+      "sccr": 0.5983
     },
     {
       "N": 10000,
       "T": 20,
       "C": 500,
       "l_net_usd": 1901.2853,
-      "sccr": 2.0727
+      "sccr": 0.8974
     },
     {
       "N": 10000,
       "T": 20,
       "C": 925,
       "l_net_usd": 3517.3777,
-      "sccr": 1.1204
+      "sccr": 0.4851
     },
     {
       "N": 10000,
       "T": 20,
       "C": 1500,
       "l_net_usd": 5703.8558,
-      "sccr": 0.6909
+      "sccr": 0.2991
     },
     {
       "N": 26586,
       "T": 5,
       "C": 500,
       "l_net_usd": 1263.6893,
-      "sccr": 3.1185
+      "sccr": 1.3502
     },
     {
       "N": 26586,
       "T": 5,
       "C": 925,
       "l_net_usd": 2337.8251,
-      "sccr": 1.6857
+      "sccr": 0.7298
     },
     {
       "N": 26586,
       "T": 5,
       "C": 1500,
       "l_net_usd": 3791.0678,
-      "sccr": 1.0395
+      "sccr": 0.4501
     },
     {
       "N": 26586,
       "T": 10,
       "C": 500,
       "l_net_usd": 2527.3785,
-      "sccr": 1.5593
+      "sccr": 0.6751
     },
     {
       "N": 26586,
       "T": 10,
       "C": 925,
       "l_net_usd": 4675.6502,
-      "sccr": 0.8428
+      "sccr": 0.3649
     },
     {
       "N": 26586,
       "T": 10,
       "C": 1500,
       "l_net_usd": 7582.1355,
-      "sccr": 0.5198
+      "sccr": 0.225
     },
     {
       "N": 26586,
       "T": 20,
       "C": 500,
       "l_net_usd": 5054.757,
-      "sccr": 0.7796
+      "sccr": 0.3376
     },
     {
       "N": 26586,
       "T": 20,
       "C": 925,
       "l_net_usd": 9351.3005,
-      "sccr": 0.4214
+      "sccr": 0.1825
     },
     {
       "N": 26586,
       "T": 20,
       "C": 1500,
       "l_net_usd": 15164.271,
-      "sccr": 0.2599
+      "sccr": 0.1125
     },
     {
       "N": 100000,
       "T": 5,
       "C": 500,
       "l_net_usd": 4753.2132,
-      "sccr": 0.8291
+      "sccr": 0.359
     },
     {
       "N": 100000,
       "T": 5,
       "C": 925,
       "l_net_usd": 8793.4444,
-      "sccr": 0.4482
+      "sccr": 0.194
     },
     {
       "N": 100000,
       "T": 5,
       "C": 1500,
       "l_net_usd": 14259.6395,
-      "sccr": 0.2764
+      "sccr": 0.1197
     },
     {
       "N": 100000,
       "T": 10,
       "C": 500,
       "l_net_usd": 9506.4263,
-      "sccr": 0.4145
+      "sccr": 0.1795
     },
     {
       "N": 100000,
       "T": 10,
       "C": 925,
       "l_net_usd": 17586.8887,
-      "sccr": 0.2241
+      "sccr": 0.097
     },
     {
       "N": 100000,
       "T": 10,
       "C": 1500,
       "l_net_usd": 28519.279,
-      "sccr": 0.1382
+      "sccr": 0.0598
     },
     {
       "N": 100000,
       "T": 20,
       "C": 500,
       "l_net_usd": 19012.8527,
-      "sccr": 0.2073
+      "sccr": 0.0897
     },
     {
       "N": 100000,
       "T": 20,
       "C": 925,
       "l_net_usd": 35173.7775,
-      "sccr": 0.112
+      "sccr": 0.0485
     },
     {
       "N": 100000,
       "T": 20,
       "C": 1500,
       "l_net_usd": 57038.5581,
-      "sccr": 0.0691
+      "sccr": 0.0299
     }
   ],
   "band_summary": {
-    "min": 0.0691,
-    "median": 0.8291,
-    "max": 8.2909,
+    "min": 0.0299,
+    "median": 0.359,
+    "max": 3.5896,
     "combinations": 27,
-    "combinations_below_1x": 15,
-    "share_below_1x_pct": 55.6
+    "combinations_below_1x": 22,
+    "share_below_1x_pct": 81.5
   },
   "unpublicised_node_sensitivity": {
     "baseline_N": 26586,
@@ -223,8 +223,8 @@
         "layer": "B",
         "label": "measured reachable validators (baseline / floor)",
         "l_net_usd_per_block": 4675.65,
-        "sccr": 0.8428,
-        "fee_coverage_pct": 84.3,
+        "sccr": 0.3649,
+        "fee_coverage_pct": 36.5,
         "externality_multiple_vs_baseline": 1.0
       },
       {
@@ -232,8 +232,8 @@
         "layer": "C",
         "label": "previous addrman address sample (deprecated as a node count)",
         "l_net_usd_per_block": 5627.8,
-        "sccr": 0.7002,
-        "fee_coverage_pct": 70.0,
+        "sccr": 0.3032,
+        "fee_coverage_pct": 30.3,
         "externality_multiple_vs_baseline": 1.204
       },
       {
@@ -241,8 +241,8 @@
         "layer": "D",
         "label": "estimate \u2014 lower end of the 50K\u2013100K band",
         "l_net_usd_per_block": 8793.44,
-        "sccr": 0.4482,
-        "fee_coverage_pct": 44.8,
+        "sccr": 0.194,
+        "fee_coverage_pct": 19.4,
         "externality_multiple_vs_baseline": 1.881
       },
       {
@@ -250,8 +250,8 @@
         "layer": "D",
         "label": "estimate \u2014 midpoint of the 50K\u2013100K band",
         "l_net_usd_per_block": 14069.51,
-        "sccr": 0.2801,
-        "fee_coverage_pct": 28.0,
+        "sccr": 0.1213,
+        "fee_coverage_pct": 12.1,
         "externality_multiple_vs_baseline": 3.009
       },
       {
@@ -259,8 +259,8 @@
         "layer": "D",
         "label": "estimate \u2014 upper end of the 50K\u2013100K band",
         "l_net_usd_per_block": 17586.89,
-        "sccr": 0.2241,
-        "fee_coverage_pct": 22.4,
+        "sccr": 0.097,
+        "fee_coverage_pct": 9.7,
         "externality_multiple_vs_baseline": 3.761
       },
       {
@@ -268,8 +268,8 @@
         "layer": "D",
         "label": "private:public \u2248 4.6:1 \u2014 below the literature ratio",
         "l_net_usd_per_block": 26380.33,
-        "sccr": 0.1494,
-        "fee_coverage_pct": 14.9,
+        "sccr": 0.0647,
+        "fee_coverage_pct": 6.5,
         "externality_multiple_vs_baseline": 5.642
       },
       {
@@ -277,8 +277,8 @@
         "layer": "D",
         "label": "private:public \u2248 6.5:1",
         "l_net_usd_per_block": 35173.78,
-        "sccr": 0.112,
-        "fee_coverage_pct": 11.2,
+        "sccr": 0.0485,
+        "fee_coverage_pct": 4.9,
         "externality_multiple_vs_baseline": 7.523
       },
       {
@@ -286,8 +286,8 @@
         "layer": "D",
         "label": "private:public \u2248 9:1 \u2014 Erlay (CCS'19) literature ratio",
         "l_net_usd_per_block": 46756.5,
-        "sccr": 0.0843,
-        "fee_coverage_pct": 8.4,
+        "sccr": 0.0365,
+        "fee_coverage_pct": 3.6,
         "externality_multiple_vs_baseline": 10.0
       }
     ],
@@ -333,8 +333,8 @@
           10000,
           100000
         ],
-        "sccr_at_low": 2.2408,
-        "sccr_at_high": 0.2241,
+        "sccr_at_low": 0.9702,
+        "sccr_at_high": 0.097,
         "factor": 10.0
       },
       {
@@ -343,8 +343,8 @@
           5,
           20
         ],
-        "sccr_at_low": 1.6857,
-        "sccr_at_high": 0.4214,
+        "sccr_at_low": 0.7298,
+        "sccr_at_high": 0.1825,
         "factor": 4.0
       },
       {
@@ -353,11 +353,11 @@
           500,
           1500
         ],
-        "sccr_at_low": 1.5593,
-        "sccr_at_high": 0.5198,
+        "sccr_at_low": 0.6751,
+        "sccr_at_high": 0.225,
         "factor": 3.0
       }
     ],
-    "verdict": "SCCR is below 1.0 in 15/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C)"
+    "verdict": "SCCR is below 1.0 in 22/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C)"
   }
 }
