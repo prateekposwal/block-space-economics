@@ -1,92 +1,92 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T23:39:05.519Z",
+  "generated_at": "2026-12-08T10:11:23.236Z",
   "source": "GitHub Actions (public API: blockstream.info tip + mempool.space /api/v1/block/:hash, /api/block/:hash/txids, /api/tx/:txid)",
   "available": true,
-  "date": "2026-12-07",
-  "note": "SegWit share = extras.segwitTotalTxs / tx_count (authoritative, mempool.space block summary). Legacy = 100 - SegWit. Taproot = share of uniformly-sampled spends with a v1_p2tr (P2TR) input (84697 sampled non-coinbase txs, 340 GH capture rounds, aggregated across runs; labeled sampled, not exhaustive; P2SH-wrapped segwit counts as legacy). Effective TPS = total tx / (N blocks x avg block interval) from real blocks — NOT an invented constant; theoretical max 7 TPS kept only as a reference. Weight utilization = avg block weight / 4M WU. Produced by GitHub Actions — survives the local Mac being off.",
+  "date": "2026-12-08",
+  "note": "SegWit share = extras.segwitTotalTxs / tx_count (authoritative, mempool.space block summary). Legacy = 100 - SegWit. Taproot = share of uniformly-sampled spends with a v1_p2tr (P2TR) input (84947 sampled non-coinbase txs, 341 GH capture rounds, aggregated across runs; labeled sampled, not exhaustive; P2SH-wrapped segwit counts as legacy). Effective TPS = total tx / (N blocks x avg block interval) from real blocks — NOT an invented constant; theoretical max 7 TPS kept only as a reference. Weight utilization = avg block weight / 4M WU. Produced by GitHub Actions — survives the local Mac being off.",
   "blocks_sampled": 10,
   "heights": [
-    979203,
-    979204,
-    979205,
-    979206,
-    979207,
-    979208,
-    979209,
-    979210,
-    979211,
-    979212
+    979259,
+    979260,
+    979261,
+    979262,
+    979263,
+    979264,
+    979265,
+    979266,
+    979267,
+    979268
   ],
-  "tx_count": 42521,
-  "segwit_pct": 97.4,
+  "tx_count": 35187,
+  "segwit_pct": 97.2,
   "taproot_pct": 8.1,
-  "taproot_sample_size": 84697,
-  "legacy_pct": 2.6,
-  "weight_utilization_pct": 91.05,
-  "avg_block_interval_s": 474.5,
-  "effective_tps": 8.96,
+  "taproot_sample_size": 84947,
+  "legacy_pct": 2.8,
+  "weight_utilization_pct": 99.85,
+  "avg_block_interval_s": 638,
+  "effective_tps": 5.52,
   "theoretical_max_tps": 7,
   "per_block": [
     {
-      "h": 979203,
-      "tx": 3408,
-      "weight": 3992827,
-      "segwit_txs": 3263
+      "h": 979259,
+      "tx": 3783,
+      "weight": 3993606,
+      "segwit_txs": 3687
     },
     {
-      "h": 979204,
-      "tx": 5459,
-      "weight": 3995252,
-      "segwit_txs": 5373
+      "h": 979260,
+      "tx": 3911,
+      "weight": 3996118,
+      "segwit_txs": 3819
     },
     {
-      "h": 979205,
-      "tx": 6638,
-      "weight": 3993767,
-      "segwit_txs": 6340
+      "h": 979261,
+      "tx": 4683,
+      "weight": 3992666,
+      "segwit_txs": 4652
     },
     {
-      "h": 979206,
-      "tx": 1853,
-      "weight": 3993767,
-      "segwit_txs": 1752
+      "h": 979262,
+      "tx": 2250,
+      "weight": 3993308,
+      "segwit_txs": 2111
     },
     {
-      "h": 979207,
-      "tx": 5058,
-      "weight": 3993893,
-      "segwit_txs": 4964
+      "h": 979263,
+      "tx": 2193,
+      "weight": 3997785,
+      "segwit_txs": 2089
     },
     {
-      "h": 979208,
-      "tx": 4906,
-      "weight": 3998943,
-      "segwit_txs": 4784
+      "h": 979264,
+      "tx": 2648,
+      "weight": 3993090,
+      "segwit_txs": 2529
     },
     {
-      "h": 979209,
-      "tx": 4104,
-      "weight": 3997614,
-      "segwit_txs": 3970
+      "h": 979265,
+      "tx": 3124,
+      "weight": 3992927,
+      "segwit_txs": 2954
     },
     {
-      "h": 979210,
-      "tx": 5988,
-      "weight": 3993417,
-      "segwit_txs": 5925
+      "h": 979266,
+      "tx": 2810,
+      "weight": 3993039,
+      "segwit_txs": 2671
     },
     {
-      "h": 979211,
-      "tx": 307,
-      "weight": 464879,
-      "segwit_txs": 293
+      "h": 979267,
+      "tx": 3523,
+      "weight": 3993439,
+      "segwit_txs": 3440
     },
     {
-      "h": 979212,
-      "tx": 4800,
-      "weight": 3994809,
-      "segwit_txs": 4752
+      "h": 979268,
+      "tx": 6262,
+      "weight": 3993664,
+      "segwit_txs": 6255
     }
   ],
   "_state": {
@@ -3488,6 +3488,16 @@
         "taproot": 10,
         "segwit": 224,
         "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979268": {
+        "height": 979268,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 206,
+        "legacy": 15,
         "unclassified": 0,
         "captures": 1
       }
