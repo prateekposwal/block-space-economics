@@ -1,7 +1,7 @@
 {
   "schema": "bsahi.fee-allocation/1",
   "layer": "modelled",
-  "generated_at": "2026-12-10T10:40:54.605389+00:00",
+  "generated_at": "2026-12-11T04:13:19.537359+00:00",
   "method": "tools/research/fee_allocation.py \u2014 three claims on fee revenue, per block, and the subsidy crossover. Subsidy arithmetic is exact; prices/energy are a scenario.",
   "current": {
     "year": 2026,
@@ -15,7 +15,7 @@
     "revenue_usd_per_block": {
       "subsidy": 244280.0,
       "fees_measured": 1634.0,
-      "fees_implied_by_sccr": 1447.0,
+      "fees_implied_by_sccr": 1066.0,
       "production_value_total": 236830.0
     },
     "coverage_pct": {
@@ -25,9 +25,9 @@
       "storage_by_fees_pct": 35.0,
       "network_node_opex_1yr_by_fees_pct": 349.6
     },
-    "sccr_reading": 0.3096,
-    "sccr_fee_window_blocks": 123,
-    "sccr_note": "The SCCR (0.3096 over 123 blocks) is computed on its own live fee window, which implies ~$1447/block \u2014 NOT the 30-day mean (~$1634/block) used for the coverage percentages. On the SCCR's window storage coverage reads 31.0%; on the 30-day mean it reads 35.0%. The gap is the fee window, and it is real, not noise."
+    "sccr_reading": 0.2281,
+    "sccr_fee_window_blocks": 132,
+    "sccr_note": "The SCCR (0.2281 over 132 blocks) is computed on its own live fee window, which implies ~$1066/block \u2014 NOT the 30-day mean (~$1634/block) used for the coverage percentages. On the SCCR's window storage coverage reads 22.8%; on the 30-day mean it reads 35.0%. The gap is the fee window, and it is real, not noise."
   },
   "halving_schedule": [
     {
