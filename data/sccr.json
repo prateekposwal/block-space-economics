@@ -2,24 +2,24 @@
   "schema": "bsahi.sccr/1",
   "source": "Bitcoin Core fee capture (captured-data/sccr-live) + mempool.space USD price; see notes",
   "date": "2026-12-20",
-  "generated_at": "2026-12-20T15:07:16.368736+00:00",
+  "generated_at": "2026-12-20T22:43:42.905521+00:00",
   "spec_version": "2.1.1",
-  "blocks": 131,
-  "avg_sccr": 0.165002,
+  "blocks": 134,
+  "avg_sccr": 0.137095,
   "min": 0.012261,
-  "max": 2.770566,
-  "below_1x": 130,
-  "below_1x_pct": 99.24,
+  "max": 0.642836,
+  "below_1x": 134,
+  "below_1x_pct": 100,
   "l_net_usd": 4675.65024,
   "N": 26586,
   "T": 10,
   "C": 925,
   "heights": [
-    980811,
-    980941
+    980851,
+    980984
   ],
   "census_captured_at": "2026-09-16",
   "census_date": "2026-09-16",
   "census_stale": true,
-  "notes": "SCCR = fee_USD / L_net; N=26,586 measured reachable nodes (validating; a floor) as of 2026-09-16 (btcnodes reachable-node crawl; addresses != nodes); N measurement is stale \u2014 last measured 2026-09-16; N is a lower-bound constant (non-listening nodes are unobservable; a larger N lowers the SCCR); T=10yr assumption. Static JSON endpoint: /data/sccr_latest.json"
+  "notes": "SCCR = fee_USD / L_net; N=26,586 measured reachable nodes (validating; a floor) as of 2026-09-16 (btcnodes reachable-node crawl; addresses != nodes); N measurement is stale — last measured 2026-09-16; N is a lower-bound constant (non-listening nodes are unobservable; a larger N lowers the SCCR); T=10yr assumption. Static JSON endpoint: /data/sccr_latest.json"
 }
