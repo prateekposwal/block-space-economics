@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:07:21.251Z",
+  "generated_at": "2026-12-27T18:37:21.595Z",
   "host": "bitcoinsahi.com",
   "status": "DEGRADED",
   "checks": [
@@ -7,7 +7,7 @@
       "route": "/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 456,
+      "ttfbMs": 489,
       "bytes": 41103,
       "ok": true
     },
@@ -15,7 +15,7 @@
       "route": "/live",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 453,
+      "ttfbMs": 817,
       "bytes": 75603,
       "ok": true
     },
@@ -23,7 +23,7 @@
       "route": "/capacity",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 383,
+      "ttfbMs": 891,
       "bytes": 39397,
       "ok": true
     },
@@ -31,7 +31,7 @@
       "route": "/learn",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 444,
+      "ttfbMs": 491,
       "bytes": 64456,
       "ok": true
     },
@@ -39,7 +39,7 @@
       "route": "/fork-tracker",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 404,
+      "ttfbMs": 470,
       "bytes": 38987,
       "ok": true
     },
@@ -47,7 +47,7 @@
       "route": "/feed.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 356,
+      "ttfbMs": 455,
       "bytes": 509,
       "ok": true
     },
@@ -55,15 +55,15 @@
       "route": "/data/snapshot.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 375,
-      "bytes": 2292,
+      "ttfbMs": 601,
+      "bytes": 3177,
       "ok": true
     },
     {
       "route": "/data/ops-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 354,
+      "ttfbMs": 453,
       "bytes": 641,
       "ok": true
     },
@@ -71,15 +71,15 @@
       "route": "/data/site-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 366,
-      "bytes": 3297,
+      "ttfbMs": 782,
+      "bytes": 3291,
       "ok": true
     },
     {
       "route": "/api/v1/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 412,
+      "ttfbMs": 780,
       "bytes": 4141,
       "ok": true
     },
@@ -87,7 +87,7 @@
       "route": "/robots.txt",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 419,
+      "ttfbMs": 451,
       "bytes": 469,
       "ok": true
     },
@@ -95,7 +95,7 @@
       "route": "/sitemap.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 416,
+      "ttfbMs": 831,
       "bytes": 5918,
       "ok": true
     }
@@ -106,49 +106,49 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 18.6,
+      "ageHours": 19.1,
       "ok": false
     },
     {
       "file": "data/perblock_validation.json",
       "why": "per-block spot samples (30-min collector)",
       "maxHours": 4,
-      "ageHours": 0.4,
+      "ageHours": 0.1,
       "ok": true
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 18.6,
+      "ageHours": 19.1,
       "ok": true
     },
     {
       "file": "data/seed_census.json",
       "why": "DNS-seed census (12-h collector)",
       "maxHours": 30,
-      "ageHours": 7.6,
+      "ageHours": 8.1,
       "ok": true
     },
     {
       "file": "data/node_census_series.json",
       "why": "reachable-node crawl / canonical N (daily)",
       "maxHours": 48,
-      "ageHours": 0,
+      "ageHours": 0.4,
       "ok": true
     },
     {
       "file": "data/mining_concentration.json",
       "why": "mining concentration (daily)",
       "maxHours": 48,
-      "ageHours": 0,
+      "ageHours": 0.4,
       "ok": true
     },
     {
       "file": "data/sccr.json",
       "why": "SCCR reading (daily / cloud tier)",
       "maxHours": 48,
-      "ageHours": 0.8,
+      "ageHours": 0.4,
       "ok": true
     }
   ],
@@ -157,7 +157,7 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 18.6,
+      "ageHours": 19.1,
       "ok": false
     }
   ]
