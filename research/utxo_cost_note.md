@@ -1,5 +1,11 @@
 # UTXO Storage Cost Model — Research Note
 
+## Withdrawn (2026-12-27)
+
+The modeled storage cost per inscription (≈$0.0077 over 10yr) is presented for historical reference only. The interpretation that inscription content becomes UTXO state is withdrawn — inscription data is witness data and does not enter the UTXO set.
+
+
+
 **Project:** Bitcoin Priority Oracle
 **Phase:** R2 — UTXO Cost Function
 **Date:** 2026-07-28

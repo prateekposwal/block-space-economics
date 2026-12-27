@@ -95,13 +95,13 @@ Both networks available to the host are **carrier-grade NAT (CGNAT)**:
 4  192.168.161.80
 5  192.168.232.132
 6  192.168.232.163
-# the "public" 49.43.160.42 is the shared CGNAT egress, not a forwardable address
+# the "public" REDACTED is the shared CGNAT egress, not a forwardable address
 ```
 
 ```
 # mobile hotspot — symmetric NAT with multiple carrier egress IPs (STUN)
-local 0.0.0.0:58517 -> stun.l.google.com   : 106.67.179.93:50402
-                    -> stun.cloudflare.com : 106.67.185.45:50311
+local 0.0.0.0:58517 -> stun.l.google.com   : REDACTED:50402
+                    -> stun.cloudflare.com : REDACTED:50311
 ```
 
 Every alternative reachability path was tested and closed: IPv4 port-forward (no

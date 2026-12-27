@@ -125,10 +125,10 @@ bash cross_check.sh          # JS = Python = C? prints the verdict</code></pre>
 4  192.168.161.80
 5  192.168.232.132
 6  192.168.232.163
-# the &quot;public&quot; 49.43.160.42 is the shared CGNAT egress, not a forwardable address</code></pre>
+# the &quot;public&quot; REDACTED is the shared CGNAT egress, not a forwardable address</code></pre>
 <pre><code># mobile hotspot — symmetric NAT with multiple carrier egress IPs (STUN)
-local 0.0.0.0:58517 -&gt; stun.l.google.com   : 106.67.179.93:50402
-                    -&gt; stun.cloudflare.com : 106.67.185.45:50311</code></pre>
+local 0.0.0.0:58517 -&gt; stun.l.google.com   : REDACTED:50402
+                    -&gt; stun.cloudflare.com : REDACTED:50311</code></pre>
 <p>Every alternative reachability path was tested and closed: IPv4 port-forward (no forwardable address exists), UPnP / NAT-PMP (router advertises neither), IPv6 inbound (blocked — three independent external probers time out), STUN/ UDP hole-punching (symmetric NAT), free no-card sandboxes (none offers public raw TCP), Play-with-Docker (shut down, HTTP-only), ngrok TCP (card required on free plans), zrok (TCP sharing is private-only).</p>
 <p><strong>The inbound census is therefore frozen at <code>0</code></strong> (<code>max_concurrent: 0</code>, <code>distinct clearnet IPs: 0</code>) — the correct, unpoisoned value, not a measurement failure. A bare listener on 8333 would receive only port scanners, and counting those as validators would fabricate evidence, so it is explicitly not done.</p>
 <p><strong>To reproduce with a distinct-node result</strong> you need a host on a non-CGNAT connection. Run <code>python3 tools/net/census.py</code> — it reports <strong>DISTINCT</strong> (reachable inbound, real un-SNATed peer IPs), <strong>CONCURRENCY</strong> (Tor/loopback identity is hidden; a lower bound only), or <strong>CONTAINED</strong> (no inbound path, with the measured reason). Full write-up: <code>research/cgnat-containment-finding.md</code>.</p>

@@ -1,3 +1,11 @@
+
+
+## Under Review (2026-12-27)
+
+The SCCR metric and all derived readings (fee-history data, node census) are **under review** following the conservation test that revealed a factor-of-10 discrepancy in annual spend attribution.
+
+Old values remain visible on the website for reference; all SCCR-derived conclusions carry the prefix "under review" until the review is complete.
+
 # Community Review Plan — After the arXiv Preprint is Live
 
 **For:** "Storage Cost Internalization in Bitcoin's Fee Market" (working-paper

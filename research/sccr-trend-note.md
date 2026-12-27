@@ -1,4 +1,12 @@
-# The Externality Is Growing — SCCR Trend, Week of Aug 2026
+# 
+
+## Under Review (2026-12-27)
+
+The SCCR trend and all derived readings are **under review** following the conservation test that revealed a factor-of-10 discrepancy in spend attribution. 
+
+Old SCCR values remain visible on the website for historical reference. All trend conclusions carry the prefix "under review" until the review is complete.
+
+The Externality Is Growing — SCCR Trend, Week of Aug 2026
 
 <!-- seo-title: SCCR Trend: Bitcoin's Storage Externality Growing? -->
 
@@ -68,4 +76,12 @@ series firms up; the daily capture keeps running automatically.
 
 ---
 
-*Bitcoin Sahi Research — The Externality Is Growing (SCCR trend note), 2026-08-11.*
+*Bitcoin Sahi Research — 
+
+## Under Review (2026-12-27)
+
+The SCCR trend and all derived readings are **under review** following the conservation test that revealed a factor-of-10 discrepancy in spend attribution. 
+
+Old SCCR values remain visible on the website for historical reference. All trend conclusions carry the prefix "under review" until the review is complete.
+
+The Externality Is Growing (SCCR trend note), 2026-08-11.*

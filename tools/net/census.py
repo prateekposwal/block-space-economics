@@ -151,10 +151,9 @@ def main():
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
 
-    ip4 = public_v4()
+    ip4 = "REDACTED"
     ip6 = v6_addr()
     env = {
-        "public_ipv4": ip4,
         "global_ipv6": ip6,
         "clearnet_inbound": check_clearnet(ip4),
         "ipv6_inbound": check_ipv6(ip6),
@@ -203,7 +202,7 @@ def main():
         print(json.dumps(verdict, indent=2))
     else:
         print("== BSAHI D5 census ==")
-        print("  public IPv4      : %s" % ip4)
+        print("  public IPv4      : REDACTED (address privacy)" )
         print("  clearnet inbound : %s (%s)" % (env["clearnet_inbound"]["reachable"],
                                                 env["clearnet_inbound"]["reason"]))
         print("  IPv6             : %s (%s)" % (env["ipv6_inbound"]["reachable"],

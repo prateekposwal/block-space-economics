@@ -1,3 +1,11 @@
+
+
+## Under Review (2026-12-27)
+
+The SCCR metric and all derived readings are **under review** following a conservation test that revealed a factor-of-10 discrepancy in spend attribution. 
+
+Old values remain visible on the website for historical reference. All trend conclusions carry the prefix "under review" until the review is complete.
+
 # Bitcoin Resource Accounting: A General Framework — Theory Paper Outline
 
 *(Created 2026-08-03, post-advisor review; restructured 2026-08-03 to the

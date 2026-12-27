@@ -14,8 +14,8 @@ private hops; STUN shows a **symmetric** mapping with multiple egress addresses 
 one socket:
 
 ```
-local 0.0.0.0:58517 -> stun.l.google.com   : 106.67.179.93:50402
-                    -> stun.cloudflare.com : 106.67.185.45:50311
+local 0.0.0.0:58517 -> stun.l.google.com   : REDACTED:50402
+                    -> stun.cloudflare.com : REDACTED:50311
 ```
 
 **Network B — JioFiber home broadband (`JioFiber-nfDa2_5G`).** Traceroute shows
@@ -30,7 +30,7 @@ local 0.0.0.0:58517 -> stun.l.google.com   : 106.67.179.93:50402
 6  192.168.232.163
 ```
 
-The public address `49.43.160.42` is the **shared CGNAT egress**, not a forwardable
+The public address `REDACTED` is the **shared CGNAT egress**, not a forwardable
 address. Jio Centrum gateways are also TR-069-managed (the standard `admin /
 Jiocentrum` default is rejected, and community reports confirm UPnP/port-forwarding
 are not usable on Jio residential).

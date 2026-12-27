@@ -1,3 +1,15 @@
+
+
+## Withdrawn (2026-12-27)
+
+The interpretation that inscription content enters the UTXO set as user-data is **withdrawn**. 
+
+**Correction**: Inscription data is witness data and does not become part of the UTXO set. The UTXO cost ratio that counts inscription content as UTXO state is no longer published.
+
+**Old interpretation**: The fee market currently covers UTXO growth costs at ~2.9× on average across the observed window. 84% of blocks exceed 1× coverage.
+
+**Corrected understanding**: Inscription bytes are witness data; they do not contribute to UTXO set growth. The UTXO cost ratio as previously published is withdrawn. Inscription storage cost is a separate resource (see L_insc in model-spec.json).
+
 # UTXO Cost Internalization Ratio (UTXOCIR) — Research Note
 
 **BSAHI — UTXO Leg Measurement**
