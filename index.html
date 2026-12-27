@@ -216,6 +216,7 @@
   <!-- Visible H1 (only content per architect) -->
   <div id="headline" style="position:absolute;top:175px;left:50%;transform:translateX(-50%);z-index:25;text-align:center;pointer-events:none;max-width:640px;width:calc(100% - 40px);">
     <h1 style role="main":var(--disp);font-weight:600;font-size:clamp(20px,3.5vw,34px);color:var(--ink);margin:0;letter-spacing:0.25px;">Bitcoin block space, <span style="color:var(--accent);">live</span>. <span id="data-health" title="Data status" style="font-size:0.6em;color:var(--ink-3);">⚪</span></h1>
+<p class="headline-disclaimer" style="color:var(--ink-3, #8B8580); font-size:0.75rem; margin-top:8px;">Fees are USD transaction fees, not miner revenue or profit</p>
   </div>
 
   <div class="state-bar" id="state-bar">
@@ -680,6 +681,30 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').c
     }
   })();
 </script>
+
+<!-- Provenance Disclosure (Two-Dimension Classification) -->
+<div style="margin-top:24px; padding:16px; background:var(--surface); border-radius:8px; font-size:0.85rem; color:var(--ink-2);">
+  <div style="margin-bottom:12px;">
+    <strong>Evidence Basis (Observed / Reconstructed / Estimated):</strong><br>
+    SCCR components classified per <em>research/model-spec.json</em> assumptions:<br>
+    • <strong>Observed inputs:</em> mempool.space fee captures (<em>research/reproduce/input/fee_history_capture.meta.json</em>),<br>
+      btcnodes reachable-node census (<em>sccr.json</em> notes, measured 2026-09-16).<br>
+    • <strong>Modelled assumptions:</em> 10-yr archival horizon (<em>model-spec.json</em> assumptions),<br>
+      homogeneous node cost proxy (<code>cost_per_gb=$0.05/GB</code> retail proxy, not a measurement).
+  </div>
+  <div>
+    <strong>Dataset Type (Observed / Reconstructed / Modelled):</strong><br>
+    Data lineage: Raw mempool captures (Observed) → Per-block SCCR series (Reconstructed from capture),<br>
+    Storage cost model (Modelled per <em>model-spec.json</em> v2.1.1 quantities).
+  </div>
+  <div style="font-size:0.75rem; margin-top:8px;">
+    <strong>N=26,586 Disclosure:</strong> N=26,586 reachable nodes measured 2026-09-16 via <em>sccr.json</em> notes.<br>
+    Lower bound: non-listening/private nodes are unobservable. NODE_NETWORK population not claimed.
+  </div>
+  <div style="font-size:0.75rem; margin-top:4px;">
+    <strong>Fee Disambiguation:</strong> Fees are USD transaction fees, not miner revenue or profit.
+  </div>
+</div>
 
 </body>
 </html>
