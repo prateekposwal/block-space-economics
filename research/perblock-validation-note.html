@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Per-block samples across 2010-2026 validating the SCCR era aggregates, plus the SegWit size/weight divergence. Single-block fees are noise vs era means.">
+<meta property="og:title" content="Per-block spot validation — rows 1 (fee market) + 4 (block/state size)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/perblock-validation-note">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/perblock-validation-note">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"Per-block validation strip \u2014 rows 1 (fee market) + 4 (block/state size)","item":"https://bitcoinsahi.com/research/perblock-validation-note"}]}
+</script>
+<title>Per-Block Spot Validation: Eras vs Real Blocks</title>
+<style>:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.datacard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;margin:14px 0}
+.datacard b{color:var(--ink)}
+.kv{color:var(--ink-2);font-size:.92rem;line-height:1.9}
+.kv code{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Per-block validation strip \u2014 rows 1 (fee market) + 4 (block/state size)","name":"Per-block validation strip \u2014 rows 1 (fee market) + 4 (block/state size)","url":"https://bitcoinsahi.com/research/perblock-validation-note","mainEntityOfPage":"https://bitcoinsahi.com/research/perblock-validation-note","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","about":["Bitcoin","block space","fee market","storage cost"],"datePublished":"2026-09-16","dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>Per-block spot validation — rows 1 (fee market) + 4 (block/state size)</h1>
+<p><strong>Date:</strong> 2026-09-16 (2025-2026 eras completed 2026-09-17) · <strong>Instrument:</strong> <code>tools/research/perblock_validation.py</code> <strong>Output:</strong> <code>data/perblock_validation.json</code></p>
+<h2>Purpose</h2>
+<p>The SCCR historical reconstruction derives era-level fee and block-size legs from daily aggregates (<code>fee_btc_per_day</code>, <code>avg-block-size</code>, <code>blocks_per_day_est</code>). That derivation is grade B: correct in aggregate but unverified at the per-block level. This strip samples actual per-block measurements across 2010-2026 so the aggregate legs can be checked against direct observations, and so the SegWit-era size/weight divergence (a block/state-size boundary question, row 4) is quantified.</p>
+<h2>Scope and caveat — this is a spot-check, not a survey</h2>
+<p>Each era is sampled at <strong>three blocks</strong> (2026: <strong>two</strong>). That is a <em>spot-check</em> against the daily-aggregate reconstruction — it is <strong>not</strong> a statistical characterization of the era. Nothing here supports a claim like &quot;this is the average behavior of 2026&quot;: a two- or three-block sample cannot describe a year of ~52,600 blocks.</p>
+<p>What the sample <em>can</em> do, and does:</p>
+<ul>
+<li>confirm the aggregate legs are the right order of magnitude (they are), and</li>
+<li>expose the shape that a mean hides — e.g. single-block fees are heavy-tailed around an era mean, and post-SegWit <code>weight ≈ 4x size</code> is visible.</li>
+</ul>
+<p>Read every per-era number below as &quot;one measured block&quot;, never as &quot;the era&quot;.</p>
+<h2>Sources (this environment)</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Source</th><th>Endpoint</th><th>Gives</th><th>Status</th></tr>
+<tr><td>Blockstream esplora</td><td><code>/api/block-height/:h</code> + <code>/api/block/:hash</code></td><td><code>weight</code>, <code>size</code>, <code>tx_count</code>, <code>timestamp</code> per block</td><td>Reachable; ~1 req/s sustained, <strong>~500 credits/hr</strong> (429 beyond)</td></tr>
+<tr><td>blockchain.info</td><td><code>/rawblock/:hash</code> top-level <code>fee</code> (sat)</td><td>block-level total fees</td><td>Reachable; ~5 MB/block, infrequent, not rate-limited in practice</td></tr>
+</table>
+</div>
+<p>Notes:</p>
+<ul>
+<li>mempool.space <code>/api/v1/block/height/:h</code> (has <code>feeTotal</code>) <strong>times out</strong> from here for historical heights; esplora&#x27;s block object has no fee field. blockchain.info rawblock carries the block-level <code>fee</code>, so fees were sampled there.</li>
+<li>blockchair <code>/bitcoin/blocks</code> remains <strong>HTTP 430</strong> (rate-limited) for the continuous per-block scan — unchanged since <code>utxo-series-reachability.md</code>.</li>
+</ul>
+<h2>Method</h2>
+<p>For each era 2010-2026, three target days (~Jan 1, ~Jun, ~Dec) are converted to a block height by binary search over the main chain (greatest height with <code>timestamp &lt;= target</code>), via esplora. For each sampled height the block summary is cached; the mid-era sample additionally gets a rawblock fetch for the block-level <code>fee</code>. <code>fee_btc</code> (sample) is compared to the era&#x27;s reconstruction reference <code>fee_btc_per_day / blocks_per_day_est</code>.</p>
+<p>Rate-limit handling: per-request retries with 90 s backoff on 429; per-era checkpointing so a quota-limited run resumes exactly where it stopped.</p>
+<h2>Findings (table complete through 2026)</h2>
+<ul>
+<li><strong>Row 4 — size/weight:</strong> early eras (2010-2013) sample 0-32 kWU blocks; the chain runs near-full 3993 kWU from ~2018 onward. Mean sample size 0.75 MB (2017) → 1.6-2.0 MB (2023-26) against a weight ceiling of 4 MWU — the SegWit divergence is visible: post-2017 <code>weight ≈ 4× size</code>, pre-SegWit <code>weight ≈ 4× size</code> holds except deflationary 2015-16 blocks. Ordinals/Runes-era tx counts confirm congestion: 2023 sampled 2,924 txs/block, 2024 4,246 txs/block (vs ~1,400-1,700 in 2021-22), and the recent eras stay near-full — 2025 1.95 MB / 2,373 txs, 2026 1.68 MB / 5,522 txs (the highest sampled tx density).</li>
+<li><strong>Row 1 — fee leg:</strong> single-block fee samples are <strong>highly noisy</strong> vs an era annual mean, and the dispersion is itself the finding: 2017 spike 2.36× (4.194 vs 1.774 BTC/block), 2018 0.06× (0.031 vs 0.484), 2022 0.02× (0.002 vs 0.102). Per-block fees cluster around fee events, not the annual mean — the aggregation hides a heavy-tailed per-block distribution. The daily-aggregate leg (B) is therefore the right grade for era means; per-block <em>reconstruction</em> (B→A) is genuinely a different object and stays blocked (see verdict). The cooling fee market is visible at block level in the tail: 2025 lands near parity (1.05×, 0.035 vs 0.033) while 2026 falls to 0.31× (0.006 vs 0.019).</li>
+<li><strong>Grades:</strong> row 1 historical stays <strong>B</strong>, row 4 historical stays <strong>B</strong> — each now carries a per-block validation strip (documented sampling bound) instead of an unverified daily-aggregate derivation. Not A: a 3-block-per-era sample is a check, not a reconstruction.</li>
+</ul>
+<h2>Reachability verdict</h2>
+<p>Full per-block reconstruction (B→A for rows 1, 4) is <strong>DOCUMENTED</strong> as blocked on a bulk continuous source: blockchair 430, mempool block-endpoint timeout, esplora no-fee. Two real completion paths: a synced local node (same R5 gate), or blockchair from a rate-limit-tolerant host.</p>
+<div class="datacard"><div class="kv">Data source: <code>data/perblock_validation.json</code> — deterministic, frozen-input instrument; re-runnable offline.</div></div>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

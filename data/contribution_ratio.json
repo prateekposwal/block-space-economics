@@ -1,0 +1,89 @@
+{
+  "schema": "bsahi.contribution-ratio/1",
+  "layer": "modelled",
+  "generated_at": "2026-12-27T01:15:44.687662+00:00",
+  "source": "join of node_geography.json + block_propagation.json + mining_geography.json + verification_population.json + pool_attribution_validation.json",
+  "caveat": "These are THREE populations, not one. A single 'public vs private contribution ratio on blocks' is not defined: blocks are PRODUCED by miners, RELAYED by nodes (public and private alike), and the private/non-listening node share is unobservable. Read the axes separately.",
+  "axis_1_verification_population": {
+    "available": true,
+    "grade": "B (floor)",
+    "reachable_nodes": 23527,
+    "overlay_pct": 71.74,
+    "tor_pct": 51.08,
+    "clearnet_lower_bound": 2048,
+    "region_counts": {
+      "North America": 1444,
+      "Europe": 1235,
+      "Asia": 190,
+      "Oceania": 76,
+      "South America": 67,
+      "Africa": 27,
+      "Other/unknown": 10
+    },
+    "unobservable": "non-listening / NAT'd nodes \u2014 no crawler can see them; floor only",
+    "observability_tiers": {
+      "A_gossip_addresses": 53321,
+      "B_reachable_nodes": 26586,
+      "C_non_listening": "unobservable",
+      "D_total": "unobservable"
+    }
+  },
+  "axis_2_block_relay": {
+    "available": true,
+    "grade": "C (pinger sample of listening peers)",
+    "blocks_in_window": 22,
+    "announcing_nodes_min": 276,
+    "announcing_nodes_mean": 278.5,
+    "announcing_nodes_max": 279,
+    "not_the_producer": "announcing peers != the miner that produced the block"
+  },
+  "axis_3_block_production": {
+    "available": true,
+    "grade": "C/D (CBECI estimate, ~32-38% pool sample)",
+    "period": "Q3 2026",
+    "top_countries": [
+      [
+        "United States",
+        36.7
+      ],
+      [
+        "Russia",
+        17.2
+      ],
+      [
+        "China",
+        12.2
+      ],
+      [
+        "Paraguay",
+        4.7
+      ],
+      [
+        "United Arab Emirates",
+        3.0
+      ],
+      [
+        "Oman",
+        2.8
+      ],
+      [
+        "Canada",
+        2.6
+      ],
+      [
+        "Ethiopia",
+        2.4
+      ],
+      [
+        "Indonesia",
+        1.8
+      ],
+      [
+        "Norway",
+        1.7
+      ]
+    ],
+    "pool_attribution_status": "Validation vs reachable independent evidence; self-reported pool hashrate UNAVAILABLE (documented) -- see research/pool-hashrate-reachability.md",
+    "network_hashrate_ehs": 1013.7
+  }
+}

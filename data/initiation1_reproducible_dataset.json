@@ -1,0 +1,175 @@
+{
+  "schema": "bsahi.initiation1-dataset/1",
+  "version": "1.0.0",
+  "generated_at": "2026-12-27T05:00:00+00:00",
+  "framework": "bsahi.verification-population/1 \u2014 four quantities, never conflated",
+  "population_a_gossip_addresses": {
+    "value": 53321,
+    "grade": "C",
+    "what": "addresses the local node learned via addr gossip (addrman), full set (count=0); public/listening-biased, not deduped to nodes",
+    "what_not": "NOT a node count and NOT a bound on reachable nodes; only publicly reachable (advertising) nodes are gossiped; shaped by peer count and uptime",
+    "source": "data/node_census.json \u2192 totalKnownAddresses (getnodeaddresses 0)",
+    "captured_at": "see data/node_census.json",
+    "canonical_source": "research/verification_appendix.md (166.67+600+157.68=924.35, rounded to 925 for C)",
+    "notes": "['64,896 addresses from getnodeaddresses 0 (no ceiling \u2014 previous 32,000 ceiling retired)', 'addrman sample shaped by peer count and node uptime', 'Addresses \u2260 nodes; persistence/churn describes addrman, not node survival', 'This is the gossip-observed ADDRESSES population (Grade C)'] The total node population including non-listening and private nodes is not observable; BSAHI measures the observable part and states the gap rather than filling it with an estimate.",
+    "limitations": [
+      "Public/listening-biased sample",
+      "Not deduped to unique nodes",
+      "Shaped by peer count and node uptime",
+      "Cannot be summed with other populations",
+      "Not a node count or network-wide bound"
+    ]
+  },
+  "population_b_reachable_nodes": {
+    "value": 26586,
+    "grade": "B",
+    "what": "independently reachable Bitcoin nodes measured by crawler (lower bound on validating nodes)",
+    "what_not": "NOT a total node population count; true validating node set is LARGER (includes nodes not directly reachable by crawler); non-listening/private nodes are unobservable by this method",
+    "source": "captured-data/btcnodes/snapshots_page_*.json (crawler dataset); 2026-09-16 snapshot; data/sccr.json N value; research/model-spec.json quantities.N",
+    "captured_at": "2026-09-16",
+    "canonical_source": "research/model-spec.json quantities.N: 'MEASURED reachable-node count (validating; a floor)' '32,000 was an addrman ADDRESS sample at the request ceiling, never a node count' '26,586 from btcnodes reachable-node crawl, 2026-09-16'",
+    "notes": "['26,586 = measured reachable-node count (validating; a lower bound)', 'N in SCCR = fee_USD / L_net, L_net = L \u00d7 N', 'N re-based from 32,000 on 2026-09-17; factor of 32000/26586 = 1.2036x (+20.4%)', 'Previous 32,000 was an addrman ADDRESS sample, never a node count (retired)', 'This is the reachable nodes population (Grade B \u2014 lower bound)'] The total node population including non-listening and private nodes is not observable.",
+    "limitations": [
+      "Crawler visibility-limited (only nodes crawler can connect to)",
+      "Lower bound on validating nodes, not total count",
+      "True validating set is larger, which would LOWER the SCCR",
+      "Non-listening/private nodes are unobservable by this method",
+      "Geography from IP resolution is approximate and unreliable",
+      "Cannot be conflated with Population A (gossip addresses) or Population D (total)",
+      "Geographic data from IP resolution is approximate; VPNs/proxies distort locations",
+      "Tor nodes all appear as 127.0.0.1 (identity hidden)"
+    ]
+  },
+  "population_c_non_listening": {
+    "value": null,
+    "grade": "D",
+    "what": "Non-listening / private nodes. UNOBSERVABLE by this method, by definition. These nodes do not dial in to a measurement node and cannot be remotely observed by crawlers without port-forwarding.",
+    "what_not": "NO value assigned. Do NOT estimate or infer. The total node population including these nodes is not observable. Do not fill this gap with a number.",
+    "source": "verification-population.md: 'Four quantities, never conflated: (A) gossip-observed ADDRESSES, (B) reachable NODES, (C) non-listening/private (unobservable), (D) total population (unobservable)'",
+    "captured_at": "N/A \u2014 unobservable by definition",
+    "notes": [
+      "Grade D: unobservable, no value assigned",
+      "By definition: nodes that do not dial in and cannot be remotely observed",
+      "Do NOT estimate, infer, or assign a number",
+      "Do NOT conflate with Population A (gossip addresses) or Population B (reachable nodes)",
+      "Do NOT conflate with Population D (total population)"
+    ],
+    "limitations": [
+      "Unobservable by any single-node crawler method",
+      "No value assigned \u2014 must NOT be filled in or estimated",
+      "Any attempt to count non-listening nodes would be speculative",
+      "Must be explicitly documented as the observable gap"
+    ]
+  },
+  "population_d_total_population": {
+    "value": null,
+    "grade": "D",
+    "what": "Total Bitcoin node population including non-listening and private nodes. UNOBSERVABLE in totality.",
+    "what_not": "NO value assigned. Do NOT estimate or infer. No credible estimate can be provided with current methodology. Do not fill this gap with a number.",
+    "source": "verification-population.md: 'The total node population \u2014 including non-listening and private nodes \u2014 is not observable; BSAHI measures the observable part and states the gap rather than filling it with an estimate.'",
+    "captured_at": "N/A \u2014 unobservable in totality",
+    "notes": [
+      "Grade D: unobservable in totality",
+      "Includes: Population A (gossip addresses, grade C) + Population B (reachable nodes, grade B) + non-listening/private (unobservable) + all other nodes",
+      "The exact gap between observable and total is not fillable with current data",
+      "Explicit statement: 'BSAHI measures the observable part and states the gap rather than filling it with an estimate'",
+      "Do NOT assign a number, estimate, or trend",
+      "Do NOT try to sum A+B+C/D \u2014 they are different populations, not additive"
+    ],
+    "limitations": [
+      "Total population is not observable by any single-method approach",
+      "No credible estimate possible with current methodology",
+      "Any number claimed for total nodes would be speculative and unsupported",
+      "Must state the gap explicitly rather than filling it",
+      "This is the key research distinction: BitcoinSahi measures limits, not totals"
+    ]
+  },
+  "scqr_n_value": {
+    "n_value": 26586,
+    "n_grade": "B",
+    "scqr_formula": "SCCR = fee_USD / L_net, L_net = L \u00d7 N",
+    "l_net_value": 4675.653,
+    "c": 925,
+    "b_block": 1500000,
+    "t": 10,
+    "cb": 1.17246e-08,
+    "note": "N = 26,586 from quantities.N in model-spec.json v2.1.1, captured_at 2026-09-16",
+    "re_basing": "N re-based from 32,000 (addrman address sample) to 26,586 (measured reachable nodes) on 2026-09-17; every N-derived value updated; factor = 32000/26586 = 1.2036x (+20.4%)",
+    "previous_n": 32000,
+    "previous_l_net": 5627.808,
+    "current_l_net": 4675.653,
+    "scqr_band_prior": "v1.0.0 reported SCCR band 0.121-0.218 over capture log with N=60K (adversarial review correction)",
+    "current_sccr_reading": "see data/sccr.json for latest reading (avg: 0.130041 with N=26586)",
+    "notes": [
+      "N is a LOWER bound on validating nodes; true set is larger, which would LOWER SCCR",
+      "The +20.4% headline change from N re-basing is mathematically: 32000/26586 = 1.2036",
+      "Previous headline 0.16 with N=32,000; new component values contributed to 0.44",
+      "The +20.4% is specifically the N re-basing contribution; other parameter changes account for the rest of the 0.16\u21920.44 change"
+    ],
+    "limitations": [
+      "N = 26,586 is a lower bound; true validating node set is larger",
+      "Decreasing N further would increase SCCR; increasing N would lower SCCR",
+      "SCCR is inverse-linear in N: all else equal, N\u2191 \u2192 SCCR\u2193, N\u2193 \u2192 SCCR\u2191",
+      "Do NOT use N=32,000 \u2014 retired as addrman ADDRESS sample, never a node count"
+    ]
+  },
+  "data_sources_inventory": {
+    "raw_snapshots": {
+      "btcnodes_snapshots": "captured-data/btcnodes/snapshots_page_*.json (40 files)",
+      "btcnodes_inv": "captured-data/btcnodes/inv_*.json (6 files), inv_blocks.json",
+      "node_census": "data/node_census.json (single snapshot)",
+      "seed_census_jsonl": "data/seed_census.jsonl (11 append-only samples)",
+      "seed_census_json": "data/seed_census.json (distinct_addresses_ever: 1587)",
+      "addrman_samples": "data/addrman_samples.jsonl (11 append-only samples)",
+      "addrman_churn": "data/addrman_churn.json (persistence: 98.8%)",
+      "inbound_census": "data/inbound_census.json (Initiative 4: 66 samples, 12 distinct IPs)",
+      "verification_population": "data/verification_population.json (four quantities with grades)",
+      "model_spec": "research/model-spec.json v2.1.1 (canonical SCCR formula and quantities)",
+      "verification_appendix": "research/verification_appendix.md (parameter sources)",
+      "four_quantities_md": "research/verification-population.md (four quantities never conflated)"
+    },
+    "processed_outputs": {
+      "initiation1_dataset": "data/initiation1_reproducible_dataset.json (this file, version 1.0.0)",
+      "sccr_json": "data/sccr.json (latest SCCR reading with N=26586)",
+      "sccr_latest": "data/sccr_latest.json (latest SCCR snapshot)",
+      "verification_pop": "data/verification_population.json (four quantities)"
+    },
+    "scripts": {
+      "derive_dataset": "Created this dataset by extracting from existing sources; no new data collection",
+      "validate": "Run validation tests (see validation section below)"
+    },
+    "git_history_protection": [
+      "All original files preserved in git history",
+      "No files overwritten during dataset creation",
+      "Original scripts (inbound_census.py, verification_population.py, etc.) unmodified",
+      "Raw data snapshots preserved (append-only JSONL, snapshot files)"
+    ]
+  },
+  "validation_tests": {
+    "test_1_populations_distinct": {
+      "description": "Test that all four populations are distinct and not conflated",
+      "test": "Verify: Pop A value (53,321) \u2260 Pop B value (26,586); Pop C value is None; Pop D value is None; All have different grades (C, B, D, D)",
+      "pass_criteria": "All four populations have distinct values/grades; Pop C and D have None values with grade D explicit documentation"
+    },
+    "test_2_sccr_n_value": {
+      "description": "Test that SCCR uses N = 26,586 from quantities.N, not 32,000",
+      "test": "Verify: data/sccr.json N = 26,586; quantities.N.value = 26,586; quantities.N.captured_at = 2026-09-16; quantities.N.note mentions 32,000 was addrman sample, never node count",
+      "pass_criteria": "SCCR calculation traces to quantities.N = 26,586; N=32,000 explicitly retired as addrman address sample"
+    },
+    "test_3_no_total_node_count": {
+      "description": "Test that no total node count is claimed or implied",
+      "test": "Verify: Pop C value is None (not estimated); Pop D value is None (not estimated); Framework statement: 'total node population is not observable'; No sum A+B+C/D",
+      "pass_criteria": "Populations C and D have no assigned values; Framework statement present; No total claimed"
+    },
+    "test_4_grade_documentation": {
+      "description": "Test that every quantitative claim has a grade and source",
+      "test": "Verify: Pop A has grade C + source; Pop B has grade B + source; Pop C has grade D + 'None' value + source; Pop D has grade D + 'None' value + source; SCCR N has grade B + source",
+      "pass_criteria": "Every quantitative claim has explicit grade and traced source"
+    },
+    "test_5_re_basing_documented": {
+      "description": "Test that N re-basing from 32,000 to 26,586 is documented",
+      "test": "Verify: quantities.N.note mentions 32,000 was addrman ADDRESS sample; changelog has N re-base entry; re_basing factor = 32000/26586 = 1.2036x (+20.4%); previous L_net = 5627.808 (N=32,000) vs current 4675.653 (N=26,586)",
+      "pass_criteria": "N re-basing fully documented with factor and rationale; previous N=32,000 identified as addrman sample, not node count"
+    }
+  }
+}

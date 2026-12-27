@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Log in to your BSAHI beta access with your beta key — free for 6 months. Access the Send Widget and SCCR Index.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://bitcoinsahi.com/beta-login">
+<script src="/js/beta-gate.js"></script>
+<script src="/js/beta-nav.js"></script>
+<title>BSAHI — Beta Login</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px}
+.header-inner{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.container{flex:1;max-width:600px;margin:0 auto;padding:50px 24px;width:100%}
+h1{color:var(--fg);font-size:1.6rem;margin-bottom:8px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--fg);font-size:1rem;font-family:inherit;margin-bottom:16px}
+input:focus{outline:none;border-color:var(--accent)}
+.btn{width:100%;padding:14px;border-radius:12px;background:var(--accent);color:var(--bg);font-size:1.05rem;font-weight:800;border:none;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(247,147,26,.3)}
+.msg{margin-top:16px;padding:12px 16px;border-radius:10px;font-size:.9rem;display:none}
+.msg.ok{display:block;background:rgba(63,185,80,.1);border:1px solid var(--green);color:var(--green)}
+.msg.err{display:block;background:rgba(248,81,73,.1);border:1px solid var(--red);color:var(--red)}
+.access{display:none;background:var(--card);border:1px solid var(--accent);border-radius:16px;padding:28px;margin-top:20px}
+.access h2{color:var(--accent);margin-bottom:12px}
+.access .link{display:flex;justify-content:space-between;align-items:center;padding:14px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:10px}
+.access .link a{color:var(--accent);text-decoration:none;font-weight:700}
+.access .link span{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;background:var(--green);color:var(--bg);font-weight:800;font-size:.75rem;padding:4px 14px;border-radius:20px;margin-bottom:10px}
+.help{font-size:.8rem;color:var(--muted);margin-top:16px;text-align:center}
+footer{border-top:1px solid var(--border);padding:20px;text-align:center;font-size:.78rem;color:var(--muted)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+  /* legacy aliases (pages migrated from the old token scheme) */
+  --card:var(--surface); --border:var(--line); --fg:var(--ink); --muted:var(--ink-2);
+  --gold:var(--accent-ink); --blue:var(--info); --green:var(--ok); --red:var(--err);
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+  <h1>Beta login</h1>
+  <p class="sub">Enter your beta access key to unlock the full product experience. Your key was in the confirmation email from GitHub when you registered.</p>
+
+  <div class="card">
+    <form id="login-form" onsubmit="return doLogin(event)">
+      <label for="key">Beta access key</label>
+      <input type="text" id="key" name="key" placeholder="Paste your beta key" required>
+      <button type="submit" class="btn" id="login-btn">Unlock access</button>
+    </form>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="access" id="access">
+    <div class="badge" id="access-badge">BETA — FREE</div>
+    <h2>Welcome, <span id="access-name">beta user</span></h2>
+    <div class="link"><span>Send Widget — live verdict</span><a href="/widget-send">Open →</a></div>
+    <div class="link"><span>SCCR Index — daily coverage</span><a href="/products/sccr-index">Open →</a></div>
+    <div class="link"><span>Research archive</span><a href="/research/">Open →</a></div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:12px">Your beta runs until <b id="access-expiry">—</b> (plan: <span id="access-plan">—</span>).</p>
+  </div>
+
+  <p class="help">Lost your key? <a href="mailto:beta@bitcoinsahi.com" style="color:var(--accent)">Email beta@bitcoinsahi.com</a> — we'll resend it.</p>
+</div>
+
+<footer>Bitcoin Sahi — beta access · <a href="/about">About</a></footer>
+
+<script>
+// ?next= parsing — same-site relative redirects ONLY (starts with "/", not "//")
+// so an attacker-supplied next=//evil.com is rejected (open-redirect guard).
+function safeNext(){
+  try {
+    var n = new URLSearchParams(location.search).get('next');
+    if(n && n.charAt(0) === '/' && n.charAt(1) !== '/') return n;
+  } catch(e){}
+  return null;
+}
+
+/* Show the unlock panel for a verified user (shared by doLogin and the
+ * stored-key auto-reveal below). */
+function revealAccess(res){
+  document.getElementById('access').style.display = 'block';
+  document.getElementById('access-name').textContent = res.user.label || 'beta user';
+  document.getElementById('access-expiry').textContent = (res.user.expiry||'').slice(0,10) || '—';
+  document.getElementById('access-plan').textContent = res.user.plan || '—';
+  document.getElementById('key').value = '';
+}
+
+function doLogin(e){
+  e.preventDefault();
+  var msg = document.getElementById('msg');
+  var key = document.getElementById('key').value.trim();
+  if(!key){ msg.className='msg err'; msg.textContent='Enter your key.'; return false; }
+  var btn = document.getElementById('login-btn');
+  btn.disabled = true; btn.textContent = 'Verifying…';
+  verifyKeyStatic(key).then(function(res){
+    btn.disabled = false; btn.textContent = 'Unlock access';
+    if(res.ok){
+      try { localStorage.setItem('bsahi_beta_key', key); } catch(e2){}
+      var next = safeNext();
+      if(next){ location.replace(next); return; } // ?next= set → go straight to the gated page
+      document.getElementById('msg').className = 'msg';
+      revealAccess(res);
+    } else {
+      msg.className = 'msg err';
+      msg.textContent = res.error || 'Invalid key. Check your email or contact beta@bitcoinsahi.com.';
+    }
+  });
+  return false;
+}
+
+function signOut(){
+  try { localStorage.removeItem('bsahi_beta_key'); } catch(e){}
+  location.replace('/');
+  return false;
+}
+
+// Auto-fill from localStorage if previously verified
+try { var saved = localStorage.getItem('bsahi_beta_key'); if(saved) document.getElementById('key').value = saved; } catch(e){}
+
+// Stored-key member: don't make them re-submit the form — reveal the unlock
+// panel immediately (the intended logged-in view) and hide the login card +
+// intro, so a member never sees the visitor login funnel.
+try {
+  var savedKey = localStorage.getItem('bsahi_beta_key');
+  if (savedKey) {
+    verifyKeyStatic(savedKey).then(function (res) {
+      if (!res.ok) return; // stale/expired/invalid → leave the form for re-login
+      revealAccess(res);
+      var heading = document.querySelector('.container h1'); if (heading) heading.style.display = 'none';
+      var sub = document.querySelector('.sub'); if (sub) sub.style.display = 'none';
+      var card = document.querySelector('.card'); if (card) card.style.display = 'none';
+    });
+  }
+} catch(e){}
+
+// Reason banner when the gate bounced us here (?reason=expired|invalid)
+try {
+  var reason = new URLSearchParams(location.search).get('reason');
+  var msgEl = document.getElementById('msg');
+  if(reason === 'expired'){ msgEl.className='msg err'; msgEl.textContent='Your beta access has expired. Contact beta@bitcoinsahi.com to renew.'; }
+  else if(reason === 'invalid'){ msgEl.className='msg err'; msgEl.textContent='That beta key is no longer valid. Contact beta@bitcoinsahi.com if you think this is a mistake.'; }
+} catch(e){}
+</script>
+</body>
+</html>

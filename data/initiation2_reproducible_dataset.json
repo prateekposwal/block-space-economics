@@ -1,0 +1,219 @@
+{
+  "schema": "bsahi.initiation2-dataset/1",
+  "version": "1.0.0",
+  "generated_at": "2026-12-27T05:00:00+00:00",
+  "research_question": "How should historical SCCR values be classified (Observed/Reconstructed/Estimated) and what are the reconciliation issues around previously reported movements?",
+  "classification_system": {
+    "observed": "Directly from API/data source with no modification",
+    "reconstructed": "Derived from available data with documented methodology",
+    "estimated": "Involves assumptions beyond available data; explicitly documented"
+  },
+  "era_categories": {
+    "a_contemporary_era": {
+      "description": "Contemporary era: 2026-09-23 to 2026-12-26",
+      "classification": "Observed (direct from network capture)",
+      "data_source": "sccr_history.json (95 daily entries)",
+      "date_range": "2026-09-23 to 2026-12-26",
+      "entry_count": 95,
+      "sccr_range": "0.130041 to 0.500256",
+      "example_entry": {
+        "date": "2026-12-26",
+        "avg_sccr": 0.130041,
+        "blocks": 142,
+        "below_1x_pct": 100
+      },
+      "limitations": [
+        "Only 2026 data available (95 daily entries)",
+        "Does not extend to 2009 or earlier periods"
+      ]
+    },
+    "b_historical_eras": {
+      "description": "Historical eras (pre-2026) from frozen blockchain.info charts",
+      "classification": "Reconstructed (methodology documented; data from frozen sources)",
+      "framework": "sccr_historical_series.json v3",
+      "formula": "SCCR = fee_USD / L_net, L_net = C \u00d7 T \u00d7 N / R_blocks",
+      "canonical_constants": {
+        "C_usd_per_year": 925.0,
+        "N_nodes": 26586,
+        "T_years": 10.0,
+        "R_blocks_per_year": 52596.0,
+        "canonical_l_net_usd": 4675.65
+      },
+      "q7_claims": {
+        "2017": {
+          "claimed_sccr": 10.0,
+          "measured_const_N": 1.4964,
+          "measured_era_adjusted_N": 3.3457,
+          "verdict": "INCOMPATIBLE (>50% off)"
+        },
+        "2021": {
+          "claimed_sccr": 8.0,
+          "measured_const_N": 4.0071,
+          "measured_era_adjusted_N": 8.8777,
+          "verdict": "COMPATIBLE (within 50%)"
+        },
+        "2023": {
+          "claimed_sccr": 5.0,
+          "measured_const_N": 2.7598,
+          "measured_era_adjusted_N": 4.8914,
+          "verdict": "COMPATIBLE (within 50%)"
+        },
+        "2024": {
+          "claimed_sccr": 4.8,
+          "measured_const_N": 5.0418,
+          "measured_era_adjusted_N": 7.8847,
+          "verdict": "INCOMPATIBLE (>50% off)"
+        }
+      },
+      "data_gaps": [
+        "Historical node count: scenario B uses documented approximations, NOT repo measurements (grade C/D)"
+      ],
+      "limitations": [
+        "Payload was empty [] \u2014 reconstruction never computed/frozen",
+        "Framework exists but data not generated",
+        "Q7 claims have mixed verdicts (INCOMPATIBLE/COMPATIBLE)",
+        "N count changed from ~32,000 (addrman) to 26,586 (measured) in 2026",
+        "Era-appropriate constants (C, T, N, R_blocks) likely varied across eras"
+      ]
+    },
+    "c_pre_historical_eras": {
+      "description": "Pre-historical eras (before frozen data coverage)",
+      "classification": "Estimated (assumptions beyond available data)",
+      "requirements": [
+        "Explicit assumption documentation about node counts, fees, prices per era",
+        "Cannot claim systematic SCCR series without available data",
+        "Any values must carry Estimated classification"
+      ],
+      "note": "No SCCR reconstruction possible without additional data collection"
+    }
+  },
+  "the_016_to_044_issue": {
+    "description": "Critical reconciliation issue previously reported but not resolved",
+    "previously_reported": "SCCR moved from approximately 0.16 to 0.44",
+    "n_re_basing_contribution": "32,000 \u2192 26,586 gives +20.4% (factor of 1.2036x)",
+    "calculation": "If SCCR was 0.16 with N=32,000, then with N=26,586 alone: 0.16 \u00d7 1.2036 = 0.1926",
+    "actual_movement": "The new component values contributed to 0.44, not 0.1926",
+    "ratio_analysis": "The ratio 0.44/0.16 = 2.75, while the N re-basing factor is only 1.2036",
+    "remaining_factor": "2.75/1.2036 \u2248 2.28x from other parameter changes",
+    "likely_parameter_changes": [
+      "L (USD/block): May have changed due to Bitcoin price volatility, subsidy changes",
+      "C (USD/byte/year): May have changed due to node cost assumptions, bandwidth cost updates",
+      "T (years): Archival horizon may have been redefined",
+      "N (node count): May have been estimated differently in earlier periods",
+      "R_blocks (blocks/year): May have changed with blockchain growth rate"
+    ],
+    "status": "PRESERVED OPEN \u2014 Cannot be resolved without source input reconciliation",
+    "key_point": "The N re-basing contributes +20.4% but accounts for only ~44% of the total 0.44/0.16 = 2.75x movement. The remaining ~56% has unidentified source inputs.",
+    "resolution_requirement": "Cannot be resolved without source input reconciliation. Must remain open until evidence is available."
+  },
+  "era_reconstruction_methodology": {
+    "description": "Methodology for reconstructing era-level SCCR from frozen blockchain.info data",
+    "classification_system": "Observed/Reconstructed/Estimated",
+    "steps": [
+      {
+        "step": "STEP 1: Identify era boundaries",
+        "description": "Use block heights or calendar periods with documented justification",
+        "example": "2017, 2021, 2023, 2024 eras from Q7 claims in historical series"
+      },
+      {
+        "step": "STEP 2: Extract era-appropriate data from frozen sources",
+        "datasets": [
+          "market-price.json: daily USD price per era",
+          "transaction-fees.json: daily BTC fees per era",
+          "hash-rate.json: daily network hash rate per era",
+          "n-transactions-per-block.json: avg transactions per block per era",
+          "avg-block-size.json: avg block size per era"
+        ],
+        "format": "Each file has 'values' list with {x: unix_timestamp, y: value} entries"
+      },
+      {
+        "step": "STEP 3: Compute era-average values",
+        "calculations": [
+          "avg_price_USD: mean of daily prices in era",
+          "avg_fees_BTC: mean of daily BTC fees in era",
+          "avg_fees_USD: avg_fees_BTC \u00d7 avg_price_USD",
+          "avg_hash_rate_THs: mean of daily hash rate in era",
+          "avg_block_size_MB: mean of daily block size in era",
+          "avg_transactions_per_block: mean of daily transactions per block in era"
+        ]
+      },
+      {
+        "step": "STEP 4: Apply SCCR formula with era-appropriate constants",
+        "formula": "SCCR = fee_USD / L_net",
+        "ln_net_options": [
+          "L_net = L \u00d7 N (current formula; L=0.175869 USD/block, N=26586)",
+          "L_net = C \u00d7 T \u00d7 N / R_blocks (historical series formula; C=925, T=10, R_blocks=52596)"
+        ],
+        "critical_issue": "Were C, T, N, R_blocks constant across eras or did they change? N definitely changed (32K\u219226.586). Other constants likely varied too.",
+        "era_specific_N": {
+          "2026": "Observed, N=26,586 (measured reachable nodes)",
+          "earlier_eras": "Estimated (used documented approximations; grade C/D)"
+        }
+      },
+      {
+        "step": "STEP 5: Classify each era's SCCR",
+        "classification_rules": [
+          "If era has direct SCCR measurements: Observed",
+          "If era has reconstructed formula with documented constants: Reconstructed",
+          "If era requires assumptions beyond available data: Estimated"
+        ]
+      }
+    ],
+    "classification_examples": {
+      "contemporary_2026": "Observed (95 daily entries from sccr_history.json)",
+      "historical_2021": "Reconstructed (framework documented; Q7 verdict: COMPATIBLE within 50%)",
+      "pre_2017": "Estimated (no systematic data; assumptions beyond available data)"
+    }
+  },
+  "data_sources_inventory": {
+    "raw_snapshots": {
+      "sccr_history": "data/sccr_history.json (95 daily SCCR entries, 2026-09-23 to 2026-12-26)",
+      "sccr_historical_series": "data/sccr_historical_series.json (era-level framework v3; payload was empty [])",
+      "blockchain_market_price": "captured-data/historical/blockchain.info/market-price.json (1617 daily price entries)",
+      "blockchain_transaction_fees": "captured-data/historical/blockchain.info/transaction-fees.json (1610 daily BTC fee entries)",
+      "blockchain_hash_rate": "captured-data/historical/blockchain.info/hash-rate.json (1614 daily hash rate entries)",
+      "blockchain_n_transactions_per_block": "captured-data/historical/blockchain.info/n-transactions-per-block.json (1610 daily avg tx-per-block entries)",
+      "blockchain_avg_block_size": "captured-data/historical/blockchain.info/avg-block-size.json (1610 daily avg block size entries)",
+      "model_spec_v2_1_1": "research/model-spec.json v2.1.1 (canonical SCCR formula and quantities)",
+      "sccr_latest": "data/sccr.json (latest SCCR reading, avg: 0.130041, N=26586)"
+    },
+    "processed_outputs": {
+      "initiation2_dataset": "data/initiation2_reproducible_dataset.json (this file, version 1.0.0)",
+      "sccr_json": "data/sccr.json (latest SCCR reading)",
+      "sccr_historical_series": "data/sccr_historical_series.json (era-level framework, payload empty)"
+    },
+    "git_history_protection": [
+      "All original files preserved in git history",
+      "No files overwritten during dataset creation",
+      "Original scripts and data files unmodified",
+      "Frozen data snapshots preserved"
+    ]
+  },
+  "validation_tests": {
+    "test_1_classification_system": {
+      "description": "Verify every section has classification (Observed/Reconstructed/Estimated)",
+      "test": "Check: Every major section has classification field; no unclassified claims",
+      "pass_criteria": "All quantitative claims have explicit classification; classification system used consistently; no section without classification"
+    },
+    "test_2_016_044_issue_preserved": {
+      "description": "Verify the 0.16\u21920.44 issue is preserved as open, not resolved",
+      "test": "Check: Issue documented; N re-basing factor (1.2036) noted; remaining factor (~2.28x) acknowledged as unidentified; status = PRESERVED OPEN",
+      "pass_criteria": "Issue documented with full analysis; N re-basing factor correctly computed; remaining factor acknowledged; status explicitly PRESERVED OPEN; no false resolution claimed"
+    },
+    "test_3_era_categories_complete": {
+      "description": "Verify all three era categories are present and properly classified",
+      "test": "Check: A (Observed), B (Reconstructed), C (Estimated) all present with valid classifications",
+      "pass_criteria": "All three era categories present; each has valid classification (Observed/Reconstructed/Estimated); no category misclassified"
+    },
+    "test_4_formula_documentation": {
+      "description": "Verify SCCR formula and L_net formula are documented",
+      "test": "Check: Both SCCR = fee_USD / L_net and L_net formulas documented with all constants",
+      "pass_criteria": "SCCR formula documented; L_net formulas (both current and historical series) documented; all canonical constants documented with sources"
+    },
+    "test_5_era_reconstruction_methodology": {
+      "description": "Verify era reconstruction methodology is documented (5 steps)",
+      "test": "Check: All 5 reconstruction steps documented with descriptions; classification system referenced",
+      "pass_criteria": "All 5 steps documented; each step has description; classification system referenced in methodology"
+    }
+  }
+}

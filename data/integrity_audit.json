@@ -1,0 +1,55 @@
+{
+  "schema": "bsahi.integrity-audit/1",
+  "generated_at": "2026-09-23T17:34:30.459585+00:00",
+  "method": "tools/research/integrity_audit.py \u2014 checks heights/dates, units, provenance, layers",
+  "findings": [
+    {
+      "check": "monotonicity",
+      "source": "perblock_validation",
+      "status": "PASS",
+      "detail": "204 pairs, 0 inversions"
+    },
+    {
+      "check": "monotonicity",
+      "source": "utxo_state_latest",
+      "status": "PASS",
+      "detail": "1 pairs, 0 inversions"
+    },
+    {
+      "check": "units:hashrate_ehs==ths/1e6 & power==ths*eff",
+      "source": "production_cost_ratio",
+      "status": "PASS",
+      "detail": "eras with mismatches: none"
+    },
+    {
+      "check": "units:chain size is decimal GB (1e9 bytes)",
+      "source": "verify_cost_index",
+      "status": "PASS",
+      "detail": "2026 chain_gb=789.45 (decimal GB)"
+    },
+    {
+      "check": "provenance(schema+generated_at+source)",
+      "source": "data/*.json",
+      "status": "PASS",
+      "detail": "0 dataset(s) incomplete",
+      "missing": []
+    },
+    {
+      "check": "layer field or explicit classification",
+      "source": "data/*.json",
+      "status": "PASS",
+      "detail": "all research datasets classified"
+    },
+    {
+      "check": "model-spec N-derivation (quantities.N is the single source of truth)",
+      "source": "research/model-spec.json",
+      "status": "PASS",
+      "detail": "all N-derived values match quantities.N=26586"
+    }
+  ],
+  "summary": {
+    "checks": 7,
+    "fail": 0,
+    "warn": 0
+  }
+}

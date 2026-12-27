@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Bitcoin Sahi research archive: every article from day one, told as a data story on Bitcoin block space economics, storage costs, and governance.">
+<meta name="keywords" content="bitcoin block space, storage cost coverage ratio, bitcoin fees, mempool, BIP-110, bitcoin governance, bitcoin storage economics, bitcoin research">
+<meta property="og:title" content="BSAHI — The Research Archive">
+<meta property="og:description" content="Every Bitcoin Sahi article from day one: block space economics, the Storage Cost Coverage Ratio, BIP-110, and the cost of permanence — told as data stories.">
+<meta property="og:url" content="https://bitcoinsahi.com/articles">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Prateek Poswal">
+<link rel="canonical" href="https://bitcoinsahi.com/articles">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@id":"https://bitcoinsahi.com/articles#blog","@type":"Blog","name":"Bitcoin Sahi Research Archive","url":"https://bitcoinsahi.com/articles","description":"Data storytelling on Bitcoin block space economics","inLanguage":"en","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"}}
+</script>
+<title>BSAHI — Research Archive | Bitcoin Block Space Economics</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);line-height:1.75}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:50}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{padding:6px 12px;font-size:.8rem;color:var(--muted);text-decoration:none;border-radius:6px;transition:all .2s}
+.nav a:hover{color:var(--fg);background:var(--surface-muted)}
+.nav a.active{background:var(--surface-muted);color:var(--fg)}
+.container{max-width:1100px;margin:0 auto;padding:28px 20px 70px}
+.hero{padding:26px 0 30px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.hero h1{font-family:var(--disp);color:var(--accent);font-size:2.3rem;font-weight:600;margin-bottom:10px}
+.hero p{color:var(--muted);max-width:800px;font-size:1rem}
+.byline{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:10px;max-width:420px}
+.byline .avatar{width:42px;height:42px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg);font-size:1.1rem}
+.byline .name{font-weight:700;color:var(--fg)}
+.byline .role{font-size:.8rem;color:var(--muted)}
+.timeline{position:relative;margin-top:10px}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border)}
+.article{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:20px 22px;margin:0 0 18px 34px;position:relative;transition:all .2s}
+.article:hover{border-color:var(--accent);transform:translateX(3px)}
+.article::before{content:'';position:absolute;left:-30px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.article .date{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.article h2{margin:6px 0 8px;font-size:1.15rem;color:var(--fg)}
+.article h2 a{color:var(--fg);text-decoration:none}
+.article h2 a:hover{color:var(--accent)}
+.article .excerpt{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.article .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.article .tag{background:var(--surface-muted);border:1px solid var(--border);border-radius:16px;padding:3px 10px;font-size:.7rem;color:var(--muted)}
+.tag.measure{color:var(--accent)}.tag.governance{color:var(--blue)}.tag.attack{color:var(--red)}.tag.foundation{color:var(--green)}.tag.history{color:var(--gold)}
+.article .read{color:var(--accent);font-size:.85rem;text-decoration:none;font-weight:600}
+.article .read{display:inline-block;padding:10px 0;min-height:44px}
+.article .read:hover{text-decoration:underline}
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-size:.8rem;color:var(--muted)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+footer .links a{color:var(--muted);text-decoration:none}
+footer .links a:hover{color:var(--accent)}
+@media(max-width:600px){.hero h1{font-size:1.4rem}.article{margin-left:26px;padding:16px}.article::before{left:-26px}}
+</style>
+<script src="/js/beta-nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+  /* legacy aliases (pages migrated from the old token scheme) */
+  --card:var(--surface); --border:var(--line); --fg:var(--ink); --muted:var(--ink-2);
+  --gold:var(--accent-ink); --blue:var(--info); --green:var(--ok); --red:var(--err);
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Bitcoin Sahi research archive","itemListElement":[{"@type":"ListItem","position":1,"url":"https://bitcoinsahi.com/research/working-paper","name":"Day One: We Started Measuring What Bitcoin's Fees Don't Cover"},{"@type":"ListItem","position":2,"url":"https://bitcoinsahi.com/research/problem_statement","name":"The Fee Market Prices the Next Block \u2014 Not the Next Decade"},{"@type":"ListItem","position":3,"url":"https://bitcoinsahi.com/research/verification_appendix","name":"We Found a 10\u00d7 Error in Our Own Number \u2014 and Fixed It"},{"@type":"ListItem","position":4,"url":"https://bitcoinsahi.com/research/history-of-bitcoin","name":"History of Bitcoin: The Fee Market Was Never Designed to Price Storage"},{"@type":"ListItem","position":5,"url":"https://bitcoinsahi.com/research/whitepaper-patterns","name":"The Whitepaper's Hidden Pattern: Engineered Asymmetry"},{"@type":"ListItem","position":6,"url":"https://bitcoinsahi.com/research/cost-to-flood","name":"Cost to Flood: What It Actually Costs to Attack Bitcoin's Storage"},{"@type":"ListItem","position":7,"url":"https://bitcoinsahi.com/research/satoshi-primary-source-note","name":"What Satoshi Actually Said About Storage, Fees, and Nodes"},{"@type":"ListItem","position":8,"url":"https://bitcoinsahi.com/research/validation-cost","name":"The Validation Leg: Cheap Per Block, Cheap Per Node \u2014 and That's the Finding"},{"@type":"ListItem","position":9,"url":"https://bitcoinsahi.com/research/bip141_analysis","name":"SegWit's 4:1 Discount: The Pricing Structure Inscriptions Walk Through"},{"@type":"ListItem","position":10,"url":"https://bitcoinsahi.com/research/governance-boundary","name":"BIP-110: A Live Experiment in Who Controls Bitcoin"},{"@type":"ListItem","position":11,"url":"https://bitcoinsahi.com/research/utxo_cost_note","name":"The UTXO Set: 29.9 KB of Permanent State Per Block, Measured Live"},{"@type":"ListItem","position":12,"url":"https://bitcoinsahi.com/research/pruning_externality_analysis","name":"Pruning Doesn't Escape the Cost \u2014 It Just Moves It"},{"@type":"ListItem","position":13,"url":"https://bitcoinsahi.com/research/sccr-trend-note","name":"The Externality Is Growing \u2014 SCCR Trend, Week of August 2026"},{"@type":"ListItem","position":14,"url":"https://bitcoinsahi.com/research/regime-event-2026-08-21","name":"Regime Event: SCCR Climbed 0.16 \u2192 0.44 in Five Days"},{"@type":"ListItem","position":15,"url":"https://bitcoinsahi.com/research/historical-series-note","name":"Difficulty and Congestion, 2009\u21922026: Two Series Frozen from Primary Sources"},{"@type":"ListItem","position":16,"url":"https://bitcoinsahi.com/research/perblock-validation-note","name":"Per-Block Spot Validation: Eras vs Real Blocks"},{"@type":"ListItem","position":17,"url":"https://bitcoinsahi.com/research/production-cost-note","name":"Production-Cost Ratio: What It Costs Miners to Produce a Block"},{"@type":"ListItem","position":18,"url":"https://bitcoinsahi.com/research/utxo-series-reachability","name":"The UTXO Count Nobody Publishes \u2014 What's Reachable, and What Isn't"},{"@type":"ListItem","position":19,"url":"https://bitcoinsahi.com/research/pool-hashrate-reachability","name":"Pool Hashrate Ground Truth: Mostly Unreachable \u2014 Here's Exactly What Is"},{"@type":"ListItem","position":20,"url":"https://bitcoinsahi.com/research/bip110-post-lockin-case-study","name":"BIP-110 After Lock-In: Verifying the Chronology"},{"@type":"ListItem","position":21,"url":"https://bitcoinsahi.com/research/verification-population","name":"The Node Count Was 20% Too High \u2014 We Re-Based It"},{"@type":"ListItem","position":22,"url":"https://bitcoinsahi.com/research/inbound-census-vps","name":"Can You Count the Nodes That Cannot Be Counted?"},{"@type":"ListItem","position":23,"url":"https://bitcoinsahi.com/data/validation_cost.json","name":"The Reindex Is a Measurement"},{"@type":"ListItem","position":24,"url":"https://bitcoinsahi.com/research/mining-geography-reachability","name":"Mining Geography: The Method That Doesn't Work, and the Two That Would"},{"@type":"ListItem","position":25,"url":"https://bitcoinsahi.com/research/changelog","name":"Every Page Said 32,000"},{"@type":"ListItem","position":26,"url":"https://bitcoinsahi.com/research/node-relay-participation","name":"Public vs Private Nodes: What Share of a Block Do They Carry?"},{"@type":"ListItem","position":27,"url":"https://bitcoinsahi.com/research/base-layer-not-compromised","name":"Bitcoin Was Not Hacked \u2014 Here's What the Blocks Show"},{"@type":"ListItem","position":28,"url":"https://bitcoinsahi.com/research/bridge-reserve-monitor","name":"Catching a Bridge Hack That Never Touched Bitcoin"},{"@type":"ListItem","position":29,"url":"https://bitcoinsahi.com/research/fees-fund-three-of-ten-years","name":"Fees Fund Three of the Ten Modelled Years"}]}
+</script>
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<div class="hero">
+  <h1>The Bitcoin Sahi Research Archive</h1>
+  <p>Every article from day one to today — told as a data story. We measure what Bitcoin's fee market prices, and what it leaves unpriced: the cost of storing data forever.</p>
+  <div class="byline">
+    <div class="avatar">P</div>
+    <div>
+      <div class="name">Prateek Poswal</div>
+      <div class="role">Independent Researcher · Bitcoin Sahi Research · <a href="https://orcid.org/0009-0005-2139-1877" style="color:var(--accent);text-decoration:none;">ORCID 0009-0005-2139-1877</a></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.ux-bar{position:sticky;top:62px;z-index:40;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.ux-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ux-q{flex:1 1 240px;min-width:180px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:.9rem}
+#ux-q:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ux-btn{padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.ux-btn:hover{color:var(--fg);border-color:var(--accent)}
+.ux-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ux-chip{padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;cursor:pointer}
+.ux-chip:hover{color:var(--fg);border-color:var(--accent)}
+.ux-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+.ux-count{font-size:.78rem;color:var(--muted);margin-top:8px}
+.article[hidden]{display:none}
+.article{margin-bottom:14px}
+.article .excerpt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ux-empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px}
+@media (max-width:640px){.ux-bar{position:static}}
+</style>
+<div class="ux-bar" id="uxbar">
+  <div class="ux-row">
+    <input id="ux-q" type="search" placeholder="Search articles…" aria-label="Search articles">
+    <button id="ux-sort" class="ux-btn" type="button">Newest first</button>
+  </div>
+  <div class="ux-chips" id="ux-chips" role="group" aria-label="Filter by tag"></div>
+  <div class="ux-count" id="ux-count" aria-live="polite"></div>
+</div>
+<div class="ux-empty" id="ux-empty" hidden>No articles match that filter.</div>
+<div class="timeline">
+
+  <!-- 2026-07-30 -->
+  <div class="article">
+    <div class="date">July 30, 2026 · Day One</div>
+    <h2><a href="/research/working-paper">Day One: We Started Measuring What Bitcoin's Fees Don't Cover</a></h2>
+    <div class="excerpt">The founding question: does Bitcoin's fee market pay for the storage it permanently creates? We built a live data platform with a Bitcoin Core node and five research agents to find out.</div>
+    <div class="tags"><span class="tag measure">fees</span><span class="tag foundation">foundation</span></div>
+    <a class="read" href="/research/working-paper">Read the measurement →</a>
+  </div>
+
+  <!-- 2026-07-31 -->
+  <div class="article">
+    <div class="date">July 31, 2026</div>
+    <h2><a href="/research/problem_statement">The Fee Market Prices the Next Block — Not the Next Decade</a></h2>
+    <div class="excerpt">A one-sentence frame for the whole program: Bitcoin's fee market prices competition for the next block, but not the long-term resource costs of permanently recorded data. Here's the question, stated plainly.</div>
+    <div class="tags"><span class="tag measure">fees</span><span class="tag foundation">thesis</span></div>
+    <a class="read" href="/research/problem_statement">Read the framing →</a>
+  </div>
+
+  <!-- 2026-08-01 -->
+  <div class="article">
+    <div class="date">August 1, 2026</div>
+    <h2><a href="/research/verification_appendix">We Found a 10× Error in Our Own Number — and Fixed It</a></h2>
+    <div class="excerpt">The story of internal validation: a duplicated time-horizon term inflated storage cost by 10×. We corrected it, regenerated every value, and confirmed the conclusion survived. Honesty is the methodology.</div>
+    <div class="tags"><span class="tag measure">correction</span><span class="tag foundation">integrity</span></div>
+    <a class="read" href="/research/verification_appendix">Read the reconciliation →</a>
+  </div>
+
+  <!-- 2026-08-02 -->
+  <div class="article">
+    <div class="date">August 2, 2026</div>
+    <h2><a href="/research/history-of-bitcoin">History of Bitcoin: The Fee Market Was Never Designed to Price Storage</a></h2>
+    <div class="excerpt">From cypherpunk origins to Ordinals — a block-space-economics reading of Bitcoin's history, and why the SegWit witness discount became the pricing structure inscriptions use today.</div>
+    <div class="tags"><span class="tag history">history</span><span class="tag measure">segwit</span></div>
+    <a class="read" href="/research/history-of-bitcoin">Read the history →</a>
+  </div>
+
+  <!-- 2026-08-03 -->
+  <div class="article">
+    <div class="date">August 3, 2026</div>
+    <h2><a href="/research/whitepaper-patterns">The Whitepaper's Hidden Pattern: Engineered Asymmetry</a></h2>
+    <div class="excerpt">We cleared the blackboard and read the whitepaper as a freshly discovered manuscript. The master pattern: every mechanism makes correct action cheap and incorrect action expensive.</div>
+    <div class="tags"><span class="tag history">whitepaper</span><span class="tag foundation">patterns</span></div>
+    <a class="read" href="/research/whitepaper-patterns">Read the patterns →</a>
+  </div>
+
+  <!-- 2026-08-04 -->
+  <div class="article">
+    <div class="date">August 4, 2026</div>
+    <h2><a href="/research/cost-to-flood">Cost to Flood: What It Actually Costs to Attack Bitcoin's Storage</a></h2>
+    <div class="excerpt">A reviewer asked: "a nation state could flood your computer with garbage." We priced the attack. Filling every block costs ~$65M/yr and imposes ~$197M of storage cost — a 3× leverage ratio. Dust is the surprise: its real threat is RAM, not storage.</div>
+    <div class="tags"><span class="tag attack">attack surface</span><span class="tag measure">externality</span></div>
+    <a class="read" href="/research/cost-to-flood">Read the attack pricing →</a>
+  </div>
+
+  <!-- 2026-08-05 -->
+  <div class="article">
+    <div class="date">August 5, 2026</div>
+    <h2><a href="/research/satoshi-primary-source-note">What Satoshi Actually Said About Storage, Fees, and Nodes</a></h2>
+    <div class="excerpt">Verified verbatim from the Satoshi Nakamoto Institute: "storage should not be a problem," the node-equilibrium prediction, and the block-size cap as a "circuit breaker." Primary sources, quoted exactly.</div>
+    <div class="tags"><span class="tag history">primary sources</span><span class="tag foundation">satoshi</span></div>
+    <a class="read" href="/research/satoshi-primary-source-note">Read the sources →</a>
+  </div>
+
+  <!-- 2026-08-06 -->
+  <div class="article">
+    <div class="date">August 6, 2026</div>
+    <h2><a href="/research/validation-cost">The Validation Leg: Cheap Per Block, Cheap Per Node — and That's the Finding</a></h2>
+    <div class="excerpt">Validation is the one cost every node pays that can't be pruned. Our order-of-magnitude survey: ~$0.5–5/yr per node, with a falsifiable claim — under $100/yr, central estimate $1–2. The four-resource model gets its third leg.</div>
+    <div class="tags"><span class="tag measure">4-resource</span><span class="tag foundation">validation</span></div>
+    <a class="read" href="/research/validation-cost">Read the survey →</a>
+  </div>
+
+  <!-- 2026-08-07 -->
+  <div class="article">
+    <div class="date">August 7, 2026</div>
+    <h2><a href="/research/bip141_analysis">SegWit's 4:1 Discount: The Pricing Structure Inscriptions Walk Through</a></h2>
+    <div class="excerpt">The witness discount made witness data 4× cheaper per byte in block weight — a 2017 malleability fix that became 2023's inscription subsidy. Whether it prices permanence is the research question.</div>
+    <div class="tags"><span class="tag measure">segwit</span><span class="tag history">bip141</span></div>
+    <a class="read" href="/research/bip141_analysis">Read the analysis →</a>
+  </div>
+
+  <!-- 2026-08-08 -->
+  <div class="article">
+    <div class="date">August 8, 2026</div>
+    <h2><a href="/research/governance-boundary">BIP-110: A Live Experiment in Who Controls Bitcoin</a></h2>
+    <div class="excerpt">Hashrate concentration isn't protocol control. UASF/URSF are coordination mechanisms, not proof of who holds power. BIP-110's mandatory-signaling window is a natural experiment in the governance boundary — and we're recording it hourly.</div>
+    <div class="tags"><span class="tag governance">governance</span><span class="tag measure">bip110</span></div>
+    <a class="read" href="/research/governance-boundary">Read the boundary →</a>
+  </div>
+
+  <!-- 2026-08-09 -->
+  <div class="article">
+    <div class="date">August 9, 2026</div>
+    <h2><a href="/research/utxo_cost_note">The UTXO Set: 29.9 KB of Permanent State Per Block, Measured Live</a></h2>
+    <div class="excerpt">The UTXO set is the index every node carries. We wired `utxo_size_inc` end-to-end and measured it live: ~29.9 KB of net permanent state per block, 165 backfilled heights. The fourth resource leg is now data, not assumption.</div>
+    <div class="tags"><span class="tag measure">utxo</span><span class="tag foundation">4-resource</span></div>
+    <a class="read" href="/research/utxo_cost_note">Read the UTXO leg →</a>
+  </div>
+
+  <!-- 2026-08-10 -->
+  <div class="article">
+    <div class="date">August 10, 2026</div>
+    <h2><a href="/research/pruning_externality_analysis">Pruning Doesn't Escape the Cost — It Just Moves It</a></h2>
+    <div class="excerpt">Pruned nodes still download and verify every block. Storage is avoidable; bandwidth and CPU are not. The pruning note answers the "just prune" objection: the unavoidable burden is real, though small today.</div>
+    <div class="tags"><span class="tag measure">pruning</span><span class="tag foundation">externality</span></div>
+    <a class="read" href="/research/pruning_externality_analysis">Read the analysis →</a>
+  </div>
+
+  <!-- 2026-08-11 -->
+  <div class="article">
+    <div class="date">August 11, 2026</div>
+    <h2><a href="/research/sccr-trend-note">The Externality Is Growing — SCCR Trend, Week of August 2026</a></h2>
+    <div class="excerpt">The Storage Cost Coverage Ratio is falling — from ~0.28 to 0.238 across the measured days. Fees are covering less of the modeled storage cost that confirmed data imposes. An early 4-point series with its uncertainty left visible: a directional signal from a young series, not a settled trend.</div>
+    <div class="tags"><span class="tag measure">sccr</span><span class="tag foundation">trend</span></div>
+    <a class="read" href="/research/sccr-trend-note">Read the trend →</a>
+  </div>
+
+  <!-- 2026-08-21 -->
+  <div class="article">
+    <div class="date">August 21, 2026</div>
+    <h2><a href="/research/regime-event-2026-08-21">Regime Event: SCCR Climbed 0.16 → 0.44 in Five Days</a></h2>
+    <div class="excerpt">Storage coverage nearly tripled in roughly four days — measured live on real blocks. The share of blocks below the full-coverage 1× threshold fell from 100% to 96.2%. It is the first sustained break above the ~0.22–0.29 baseline that defined the prior record.</div>
+    <div class="tags"><span class="tag measure">sccr</span><span class="tag attack">regime</span></div>
+    <a class="read" href="/research/regime-event-2026-08-21">Read the event →</a>
+  </div>
+
+
+  <!-- 2026-09-16 -->
+  <div class="article">
+    <div class="date">September 16, 2026</div>
+    <h2><a href="/research/historical-series-note">Difficulty and Congestion, 2009→2026: Two Series Frozen from Primary Sources</a></h2>
+    <div class="excerpt">We frosted two primary series: difficulty from 2009 (1,614 points) and mempool congestion from 2016 (1,498 points). Row 10 moves from grade B to A; row 3 to B*. The headline: 2024 was the congestion peak — 96.6% of days above 50K pending transactions.</div>
+    <div class="tags"><span class="tag history">history</span><span class="tag measure">congestion</span></div>
+    <a class="read" href="/research/historical-series-note">Read the series →</a>
+  </div>
+
+  <!-- 2026-09-16 -->
+  <div class="article">
+    <div class="date">September 16, 2026</div>
+    <h2><a href="/research/perblock-validation-note">Per-Block Spot Validation: Eras vs Real Blocks</a></h2>
+    <div class="excerpt">The SCCR era legs are grade B — correct in aggregate, unverified per block. This strip samples actual blocks across 2010–2026 so the daily-derived fee and size legs can be checked against direct observation, and quantifies the SegWit-era size/weight divergence.</div>
+    <div class="tags"><span class="tag measure">validation</span><span class="tag foundation">method</span></div>
+    <a class="read" href="/research/perblock-validation-note">Read the validation →</a>
+  </div>
+
+  <!-- 2026-09-16 -->
+  <div class="article">
+    <div class="date">September 16, 2026</div>
+    <h2><a href="/research/production-cost-note">Production-Cost Ratio: What It Costs Miners to Produce a Block</a></h2>
+    <div class="excerpt">A new producing-side instrument: energy cost versus production value, per era. The ratio rose from 0.32 (2017) to 0.84 (2026), while fees covered 35.7% of production cost in 2017 but just 0.7% in 2026 — the block-space share of the mining economy, shrinking.</div>
+    <div class="tags"><span class="tag measure">mining</span><span class="tag foundation">4-resource</span></div>
+    <a class="read" href="/research/production-cost-note">Read the ratio →</a>
+  </div>
+
+  <!-- 2026-09-16 -->
+  <div class="article">
+    <div class="date">September 16, 2026</div>
+    <h2><a href="/research/utxo-series-reachability">The UTXO Count Nobody Publishes — What's Reachable, and What Isn't</a></h2>
+    <div class="excerpt">A continuous historical UTXO-count series would move row 6 from grade D to C. We probed every public source: none publishes an unspent-count series. We document what is reachable — 3.9B cumulative outputs, a 769 GB chain — and cross-check the VCI chain leg to within 2.7%.</div>
+    <div class="tags"><span class="tag measure">utxo</span><span class="tag foundation">reachability</span></div>
+    <a class="read" href="/research/utxo-series-reachability">Read the finding →</a>
+  </div>
+
+  <!-- 2026-09-16 -->
+  <div class="article">
+    <div class="date">September 16, 2026</div>
+    <h2><a href="/research/pool-hashrate-reachability">Pool Hashrate Ground Truth: Mostly Unreachable — Here's Exactly What Is</a></h2>
+    <div class="excerpt">Moving row 11 from C to B needs an independent per-pool hashrate source. Most pool APIs are DNS-blocked or token-gated; we record precisely what is and isn't reachable, and show the 7/7 top pools agree internally within ≤1.5σ across every window.</div>
+    <div class="tags"><span class="tag governance">pool attribution</span><span class="tag measure">reachability</span></div>
+    <a class="read" href="/research/pool-hashrate-reachability">Read the finding →</a>
+  </div>
+
+  <!-- 2026-09-10 -->
+  <div class="article">
+    <div class="date">September 10, 2026</div>
+    <h2><a href="/research/bip110-post-lockin-case-study">BIP-110 After Lock-In: Verifying the Chronology</a></h2>
+    <div class="excerpt">Our first non-SCCR empirical governance observation: the mandatory-signaling window opened at height 961,632, locked in at 963,648 on 2026-08-23 00:48:47 UTC, and we snapshotted the post-lock-in state at 966,270 — verified against primary sources.</div>
+    <div class="tags"><span class="tag governance">governance</span><span class="tag measure">bip110</span></div>
+    <a class="read" href="/research/bip110-post-lockin-case-study">Read the case study →</a>
+  </div>
+
+
+  <!-- 2026-09-17 -->
+  <div class="article">
+    <div class="date">September 17, 2026</div>
+    <h2><a href="/research/verification-population">The Node Count Was 20% Too High — We Re-Based It</a></h2>
+    <div class="excerpt">Our SCCR model ran on N = 32,000. That number was a truncated address sample, not a node count: the node's address manager actually holds 61,302 addresses, and the measured reachable-node count is 26,586. Because SCCR is inverse-linear in N, every value rises by 1.2036x — the frozen capture moves 0.2406 to 0.2896, and L_net falls from $5,627.80 to $4,675.65 per block. The direction of the finding did not change; the magnitude did.</div>
+    <div class="tags"><span class="tag measure">node count</span><span class="tag foundation">correction</span></div>
+    <a class="read" href="/research/verification-population">Read the observatory →</a>
+  </div>
+
+  <!-- 2026-09-18 -->
+  <div class="article">
+    <div class="date">September 18, 2026</div>
+    <h2><a href="/research/inbound-census-vps">Can You Count the Nodes That Cannot Be Counted?</a></h2>
+    <div class="excerpt">Non-listening nodes — behind NAT, never accepting inbound — are invisible to every crawler. The only way to observe them is to be reachable yourself and count who dials in. This machine sits behind carrier-grade NAT (five stacked private hops, a shared public IP), and the carrier firewalls inbound IPv6. So we borrowed a public IPv6 and ran a PROXY-protocol relay that preserves the peer's real source address. The tunnel came up and the SYNs arrived — but macOS sent the replies out the wrong interface. A packet capture found it; one routing fix later, an external host reached our node with its address intact.</div>
+    <div class="tags"><span class="tag measure">private nodes</span><span class="tag foundation">census</span></div>
+    <a class="read" href="/research/inbound-census-vps">Read the method →</a>
+  </div>
+
+  <!-- 2026-09-20 -->
+  <div class="article">
+    <div class="date">September 20, 2026</div>
+    <h2><a href="/data/validation_cost.json">The Reindex Is a Measurement</a></h2>
+    <div class="excerpt">A full reindex validates every block in order on one machine, and Core logs the wall-clock time of each connected block. That makes the reindex a natural experiment in what validation actually costs. Measured on a MacBook Air: 23 ms per block in 2009 rising to 928 ms per block in 2018 — a 40x increase — while per-transaction cost stayed roughly flat near 130 microseconds. The cost side of the storage thesis, measured instead of modelled.</div>
+    <div class="tags"><span class="tag measure">validation cost</span><span class="tag foundation">first-party</span></div>
+    <a class="read" href="/data/validation_cost.json">See the measured curve →</a>
+  </div>
+
+  <!-- 2026-09-21 -->
+  <div class="article">
+    <div class="date">September 21, 2026</div>
+    <h2><a href="/research/mining-geography-reachability">Mining Geography: The Method That Doesn't Work, and the Two That Would</a></h2>
+    <div class="excerpt">We tested the obvious shortcut: geolocate the mining pools' stratum endpoints. Measured result — 10 of 14 addresses are CDN-fronted (Cloudflare, Amazon), so the country you get back belongs to the edge, not the pool, and the miners themselves never appear anywhere in it. Pool-IP geolocation is a CDN-geography method. Two approaches would actually work, and both need something this project does not have yet.</div>
+    <div class="tags"><span class="tag measure">mining</span><span class="tag foundation">reachability</span></div>
+    <a class="read" href="/research/mining-geography-reachability">Read the finding →</a>
+  </div>
+
+  <!-- 2026-09-21b -->
+  <div class="article">
+    <div class="date">September 21, 2026</div>
+    <h2><a href="/research/changelog">Every Page Said 32,000</a></h2>
+    <div class="excerpt">We audited all 47 live pages for stale numbers and broken rendering. Most had already labelled their pre-re-base figures honestly. But the reproduction protocol told a stranger to expect 0.2406 when the kit actually produces 0.2896 — a false failure waiting to happen — one page was serving 51 literal markdown-bold markers rendered as visible text, and a fix we had already shipped had been silently reverted. What the audit found, and the discipline it forced.</div>
+    <div class="tags"><span class="tag measure">accuracy</span><span class="tag foundation">audit</span></div>
+    <a class="read" href="/research/changelog">Read the changelog →</a>
+  </div>
+
+
+  <!-- 2026-09-21c -->
+  <div class="article">
+    <div class="date">September 21, 2026</div>
+    <h2><a href="/research/node-relay-participation">Public vs Private Nodes: What Share of a Block Do They Carry?</a></h2>
+    <div class="excerpt">Reachable nodes are about a third of Bitcoin's network; non-listening nodes are the other two thirds — a ratio of roughly 1:2 that holds across independent methods. Both classes relay blocks. Yet no published figure gives a per-block "X% public, Y% private" split, and there is a structural reason: a non-listening node keeps only ~10 outbound connections while a reachable node can hold 125, so listening nodes absorb every outbound attempt and sit in the hub position.</div>
+    <div class="tags"><span class="tag measure">node relay</span><span class="tag foundation">literature</span></div>
+    <a class="read" href="/research/node-relay-participation">Read the finding →</a>
+  </div>
+
+  <!-- 2026-09-21d -->
+  <div class="article">
+    <div class="date">September 21, 2026</div>
+    <h2><a href="/research/base-layer-not-compromised">Bitcoin Was Not Hacked — Here&#x27;s What the Blocks Show</a></h2>
+    <div class="excerpt">The September 2026 bridge exploits were reported as &quot;46 billion fake BTC.&quot; We audited the Bitcoin base layer in each incident window: the exact anchor blocks, the BTC actually issued, and the gap — 1.13 billion to 1 — between a claimed token supply and bitcoin. The bug lived on other chains. Bitcoin was untouched.</div>
+    <div class="tags"><span class="tag attack">attack</span><span class="tag foundation">correction</span></div>
+    <a class="read" href="/research/base-layer-not-compromised">Read the audit →</a>
+  </div>
+
+
+  <!-- 2026-09-21e -->
+  <div class="article">
+    <div class="date">September 21, 2026</div>
+    <h2><a href="/research/bridge-reserve-monitor">Catching a Bridge Hack That Never Touched Bitcoin</a></h2>
+    <div class="excerpt">A bitcoin-only monitor catches drains and is blind to Symbiosis &#x2014; where 46 billion tokens were minted and no bitcoin ever moved. The fix is to read both ledgers and watch the ratio: reserves over supply. Both exploit families drive it below 1, from opposite sides. Live against WBTC it also exposed a reserve page that doesn&#x27;t enumerate its own reserve.</div>
+    <div class="tags"><span class="tag attack">attack</span><span class="tag foundation">method</span></div>
+    <a class="read" href="/research/bridge-reserve-monitor">Read the method &#x2192;</a>
+  </div>
+
+
+  <!-- 2026-09-23b -->
+  <div class="article">
+    <div class="date">September 23, 2026</div>
+    <h2><a href="/research/fees-fund-three-of-ten-years">Fees Fund Three of the Ten Modelled Years</a></h2>
+    <div class="excerpt">SCCR 0.4307 is easy to over-read. It does not mean Bitcoin is 57% underfunded. It means fees fund roughly the first 3 of the 10 modelled years of the node-cost commitment, and node operators carry the rest. The note also documents a trap we nearly fell into: two rows of the cost table are the same cost at different horizons, and their coverage percentages differ by exactly T.</div>
+    <div class="tags"><span class="tag foundation">interpretation</span><span class="tag measure">cost</span></div>
+    <a class="read" href="/research/fees-fund-three-of-ten-years">Read the note &#x2192;</a>
+  </div>
+
+</div>
+
+<p style="margin-top:28px;color:var(--muted);font-size:.9rem;text-align:center;">New measurements every day. <a href="/story" style="color:var(--accent)">See the live data story →</a></p>
+</div>
+
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/story">Data Story</a><a href="/articles">Articles</a><a href="/beta">Beta</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+<script>
+(function(){
+  var tl=document.querySelector('.timeline'); if(!tl) return;
+  var arts=[].slice.call(tl.querySelectorAll('.article'));
+  arts.forEach(function(el){
+    var d=(el.querySelector('.date')||{}).textContent||'';
+    var t=Date.parse(d.split('\u00b7')[0].trim());
+    el.dataset.ts=isNaN(t)?0:t;
+    el.dataset.tags=[].slice.call(el.querySelectorAll('.tag')).map(function(x){return x.textContent.trim().toLowerCase();}).join('|');
+    el.dataset.text=((el.querySelector('h2')||{}).textContent+' '+(el.querySelector('.excerpt')||{}).textContent+' '+el.dataset.tags).toLowerCase();
+  });
+  var chips=document.getElementById('ux-chips'), q=document.getElementById('ux-q'),
+      cnt=document.getElementById('ux-count'), srt=document.getElementById('ux-sort'),
+      empty=document.getElementById('ux-empty');
+  var tags={}; arts.forEach(function(el){ el.dataset.tags.split('|').forEach(function(t){ if(t) tags[t]=(tags[t]||0)+1; }); });
+  var active='all', newest=true;
+  function mkChip(label,val,n){
+    var b=document.createElement('button'); b.type='button'; b.className='ux-chip';
+    b.textContent=n?label+' ('+n+')':label; b.setAttribute('aria-pressed', val===active);
+    b.onclick=function(){ active=val; [].forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed', c===b); }); apply(); };
+    return b;
+  }
+  chips.appendChild(mkChip('All','all',arts.length));
+  Object.keys(tags).sort(function(a,b){ return tags[b]-tags[a]; }).forEach(function(t){ chips.appendChild(mkChip(t,t,tags[t])); });
+  function sortArts(){ arts.slice().sort(function(a,b){ var d=(+a.dataset.ts)-(+b.dataset.ts); return newest? -d : d; }).forEach(function(el){ tl.appendChild(el); }); }
+  function apply(){
+    var n=0, s=(q.value||'').trim().toLowerCase();
+    arts.forEach(function(el){
+      var okT=(active==='all')||el.dataset.tags.split('|').indexOf(active)>=0;
+      var okQ=!s||el.dataset.text.indexOf(s)>=0;
+      var show=okT&&okQ; el.hidden=!show; if(show)n++;
+    });
+    cnt.textContent='Showing '+n+' of '+arts.length+' articles'
+      +(active==='all'?'':' \u00b7 tag: '+active)+(s?' \u00b7 matching \u201c'+s+'\u201d':'');
+    empty.hidden=(n>0);
+  }
+  srt.onclick=function(){ newest=!newest; srt.textContent=newest?'Newest first':'Oldest first'; srt.setAttribute('aria-pressed',newest); sortArts(); };
+  q.addEventListener('input',apply);
+  sortArts(); apply();
+})();
+</script>
+</body>
+</html>

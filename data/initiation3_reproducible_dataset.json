@@ -1,0 +1,276 @@
+{
+  "schema": "bsahi.initiation3-dataset/1",
+  "version": "1.0.0",
+  "generated_at": "2026-12-27T05:00:00+00:00",
+  "research_question": "How does the composition of Bitcoin miner revenue change across halving periods, using verified current-period data and explicitly classified historical reconstructions?",
+  "category_a_observed_period_revenue": {
+    "description": "Observed and scenario-period miner revenue data with explicit classifications",
+    "classification_system": {
+      "observed": "Directly from API/data source with no modification",
+      "reconstructed": "Derived from available data with documented methodology",
+      "estimated": "Involves assumptions beyond available data"
+    },
+    "components": {
+      "subsidy_btc": {
+        "value": "Exact per halving schedule (deterministic code)",
+        "classification": "Observed (subsidy arithmetic is exact per blockchain consensus rules)",
+        "source": "Bitcoin consensus code; verifiable against blockchain at any block height",
+        "note": "This is the ONE component that is always Observed, never Estimated"
+      },
+      "fee_rates_sat_vb": {
+        "value": "fastestFee, halfHourFee, hourFee, economyFee from tools/fee_history.json",
+        "classification": "Observed (direct from tools/fee_history.json API data; 30 entries, 2026-11-22 to 2026-12-26)",
+        "units": "sat/vB or muBTC (fee RATES, NOT realized revenue)",
+        "source": "tools/fee_history.json (30 entries, 2026-11-22 to 2026-12-26)",
+        "critical_disclaimer": "Fee rates != miner revenue. Cannot compute total BTC fees from rates alone without per-block transaction size data from a Bitcoin node.",
+        "example": {
+          "fastestFee": 2,
+          "halfHourFee": 1,
+          "hourFee": 1,
+          "economyFee": 1
+        },
+        "limitations": [
+          "Only ~1 month of data available (2026-11-22 to 2026-12-26)",
+          "Does NOT extend to 2009 or earlier periods",
+          "Fee rates are not realized transaction fees -- they are rate estimates"
+        ]
+      },
+      "btc_price_usd_observed": {
+        "value": "btc_price from tools/fee_history.json or tools/live_data.json",
+        "classification": "Observed at time of measurement; Estimated for other periods",
+        "source": "tools/fee_history.json btc_price field; tools/live_data.json btc_price field",
+        "note": "USD price is highly volatile; all USD values must include price classification"
+      },
+      "revenue_usd_per_block_from_allocation": {
+        "value": "subsidy $212,700 + fees_measured $1,423 + fees_implied_by_sccr $608 + production_value_total $236,830",
+        "classification": "Mixed -- subsidy arithmetic Exact; prices/energy are Scenario (per fee_allocation.json caveat: 'Subsidy arithmetic is exact; prices/energy are a scenario.')",
+        "source": "data/fee_allocation.json (bsahi.fee-allocation/1, generated 2026-12-26)",
+        "current_year_price_usd": 68063.87,
+        "subsidy_btc": 3.125,
+        "revenue_components_usd": {
+          "subsidy": 212700.0,
+          "fees_measured": 1423.0,
+          "fees_implied_by_sccr": 608.0,
+          "production_value_total": 236830.0
+        },
+        "coverage_pct_fee_basis": "measured fee revenue per block (30-day mean, frozen fee_history)",
+        "notes": [
+          "Subsidy arithmetic is exact per blockchain consensus rules",
+          "USD values depend on Bitcoin price which is highly volatile",
+          "fee_basis: 'measured fee revenue per block (30-day mean, frozen fee_history)'",
+          "Critical: fees_measured is a 30-day mean, not a per-block exact figure"
+        ]
+      },
+      "sccr_observed_daily": {
+        "value": "95 daily SCCR readings from data/sccr_history.json",
+        "classification": "Observed (direct SCCR measurements from Bitcoin network)",
+        "date_range": "2026-09-23 to 2026-12-26",
+        "entry_count": 95,
+        "sccr_range": "0.39642 (2026-09-23) to 0.130041 (2026-12-26), 67% decline",
+        "sccr_formula": "SCCR = fee_USD / L_net, L_net = L x N, N = 26586 (grade B, validating node lower bound)",
+        "example": {
+          "2026-12-26": {
+            "avg_sccr": 0.130041,
+            "blocks": 142,
+            "below_1x_pct": 100
+          },
+          "2026-09-23": {
+            "avg_sccr": 0.39642,
+            "blocks": 140,
+            "below_1x_pct": 98.57
+          }
+        },
+        "limitations": [
+          "Only 2026 data available (95 daily entries)",
+          "Does not extend to 2009 or earlier periods"
+        ]
+      }
+    }
+  },
+  "category_b_reconstructed_historical": {
+    "description": "Historical miner revenue reconstruction with explicit provenance and classifications",
+    "classification_system": {
+      "observed": "Directly from API/data source with no modification",
+      "reconstructed": "Derived from available data with documented methodology",
+      "estimated": "Involves assumptions beyond available data; explicitly documented"
+    },
+    "halving_periods": {
+      "classification": "Reconstructed (subsidy schedule exact from blockchain code; halving block heights known)",
+      "methodology": "Block heights as canonical period boundaries (not calendar years):",
+      "periods": [
+        {
+          "period": "H0: Genesis",
+          "block_height_range": "0 - 209999",
+          "subsidy_btc": 50,
+          "blocks": "210000 (approx. 2009-2012)",
+          "fee_data_classification": "Estimated (no fee data available for 2009-2012 period; fees were negligible in Bitcoin's early days)",
+          "notes": "Subsidy: Observed (exact code). Fee data: Estimated (assumption-based, negligible early fees)."
+        },
+        {
+          "period": "H1: First halving",
+          "block_height_range": "210000 - 419999",
+          "subsidy_btc": 25,
+          "blocks": "210000 (approx. 2012-2016)",
+          "fee_data_classification": "Estimated (very scarce fee data; fees beginning to appear)",
+          "notes": "Subsidy: Observed (halved from 50 BTC). Fee data: Estimated (very scarce)."
+        },
+        {
+          "period": "H2: Second halving",
+          "block_height_range": "420000 - 599999",
+          "subsidy_btc": 12.5,
+          "blocks": "210000 (approx. 2016-2020)",
+          "fee_data_classification": "Estimated (fees growing but data very scarce)",
+          "notes": "Subsidy: Observed (halved from 25 BTC). Fee data: Estimated (scarce)."
+        },
+        {
+          "period": "H3: Third halving",
+          "block_height_range": "630000 - 839999",
+          "subsidy_btc": 6.25,
+          "blocks": "210000 (approx. 2020-2024)",
+          "fee_data_classification": "Partially Reconstructed (some fee data from later in period; SCCR data from 2026 framework)",
+          "notes": "Subsidy: Observed (halved from 12.5 BTC). Fee data: Partially Reconstructed (framework from 2026 SCCR data; earlier fees estimated)."
+        },
+        {
+          "period": "H4: Fourth halving",
+          "block_height_range": "840000 - 1049999",
+          "subsidy_btc": 3.125,
+          "blocks": "210000 (approx. 2024-2028+)",
+          "fee_data_classification": "Observed (2026 fee data available; SCCR framework)",
+          "notes": "Subsidy: Observed (halved from 6.25 BTC). Fee data: Observed for 2026 window; Estimated for earlier in period. This is the current active halving period as of 2026."
+        },
+        {
+          "period": "H5: Fifth halving projected",
+          "block_height_range": "1050000+",
+          "subsidy_btc": 1.5625,
+          "blocks": "210000 (projected 2028+)",
+          "fee_data_classification": "Estimated (future period; no data available - requires additional data collection)",
+          "notes": "Projected fifth halving at block height 1,050,000 (estimated 2028+). Subsidy will decline from 3.125 BTC to 1.5625 BTC. Fee data: Estimated (no data available for future period)."
+        }
+      ],
+      "general_trend_classification": "Reconstructed (subsidy deterministic; fee data scarce before 2026; price volatility Scenario; H5 future projected)",
+      "trend_description": "Subsidy declines geometrically (50 to 25 to 12.5 to 6.25 to 3.125 to 1.5625 BTC); fee share increases as subsidy declines -- but fee data quality varies by period: Estimated (2009-2025), Partially Reconstructed (2026 window), Observed (2026 window only); H5 projected 2028+"
+    },
+    "btc_usd_conversion_historical": {
+      "classification": "Estimated for all periods before real-time price data; Mixed for 2026",
+      "current_2026": {
+        "btc_price_usd": 68063.87,
+        "source": "data/fee_allocation.json",
+        "classified": "Observed for 2026 measurement date; Estimated for other periods",
+        "note": "Price varies: tools/live_data.json shows $49386.28 on 2026-12-26 -- different from fee_allocation $68063.87, demonstrating price volatility"
+      },
+      "historical_methodology": "For periods before available price data, USD values must be classified as Estimated with documented assumption about which price to use (average, start-of-period, end-of-period). No systematic historical price data available from BitcoinSahi infrastructure.",
+      "critical_disclaimer": "USD values are price-dependent and volatile; not profitability. Revenue != profit."
+    },
+    "revenue_vs_profit_boundary": {
+      "classification": "Observed (logical/mathematical boundary; not data-dependent)",
+      "critical_statement": "Miner revenue != miner profit. Revenue is gross income before expenses. Profitability requires knowing all relevant costs, which are not publicly observable on a per-block basis and vary significantly by miner operator, geography, and hardware generation.",
+      "costs_not_publicly_observable": [
+        "Electricity costs (per kWh, per miner model)",
+        "Hardware efficiency (J/TH, miner model specifications)",
+        "Operating costs (cooling, space, bandwidth, personnel)",
+        "Capital expenditure (miner purchase price, depreciation)",
+        "Other relevant expenses (maintenance, insurance, rent)"
+      ],
+      "critical_disclaimer": "Do not infer profitability without reliable data for all relevant costs. Miner revenue is gross income before expenses."
+    }
+  },
+  "category_c_current_scenario_modelled": {
+    "description": "Current-period (2026) scenario/modelled data from fee_allocation.json",
+    "classification": "Mixed -- subsidy arithmetic Exact; prices/energy are Scenario (per fee_allocation.json caveat)",
+    "current_period_2026": {
+      "block_height": 981710,
+      "timestamp": "2026-12-26",
+      "btc_price_usd": 68063.87,
+      "subsidy_btc": 3.125,
+      "revenue_usd_per_block": {
+        "subsidy": 212700.0,
+        "fees_measured": 1423.0,
+        "fees_implied_by_sccr": 608.0,
+        "production_value_total": 236830.0
+      },
+      "fee_share_calculations": {
+        "fee_share_measured": {
+          "calculation": "fees_measured / (subsidy_usd + fees_measured) x 100",
+          "value": "1423 / (212700 + 1423) x 100 approx 0.67%",
+          "classification": "Reconstructed (fees_measured is 30-day mean; subsidy USD is price-dependent)",
+          "note": "This is the observed-ish fee share at current prices with current fee data"
+        },
+        "fee_share_implied_by_sccr": {
+          "calculation": "fees_implied_by_sccr / (subsidy_usd + fees_implied_by_sccr) x 100",
+          "value": "608 / (212700 + 608) x 100 approx 0.28%",
+          "classification": "Reconstructed (fees_implied_by_sccr derived from SCCR formula)",
+          "note": "Uses SCCR = fee_USD / L_net to back out implied fees"
+        }
+      },
+      "coverage_pct": {
+        "fee_basis": "measured fee revenue per block (30-day mean, frozen fee_history)",
+        "security_by_subsidy_pct": 107.1,
+        "security_by_fees_pct": 0.7,
+        "storage_by_fees_pct": 30.4,
+        "network_node_opex_1yr_by_fees_pct": 304.4,
+        "notes": [
+          "Subsidy covers 107.1% of perceived security cost -- subsidy exceeds security cost estimate",
+          "Fees cover 0.7% of perceived security cost -- fees alone barely cover security",
+          "Fees cover 30.4% of storage externality -- fees significantly cover storage cost",
+          "Fees cover 304.4% of network node OPEX -- fees cover ~3x perceived node OPEX",
+          "Critical asymmetry: miners receive fees; validators bear costs"
+        ]
+      },
+      "classification_components": {
+        "subsidy_btc": "Observed (exact, 3.125 BTC per block, fourth halving 2024-2028+)",
+        "btc_price_usd": "Scenario (68063.87 for 2026 measurement; price-volatile)",
+        "revenue_usd_components": "Scenario (price-dependent; not profitability)",
+        "fee_share": "Reconstructed (follows most uncertain component classification)"
+      }
+    }
+  },
+  "data_sources": {
+    "raw_snapshots_preserved": {
+      "tools_fee_history_json": "tools/fee_history.json (30 entries, 2026-11-22 to 2026-12-26) -- fee RATES, NOT revenue",
+      "data_fee_history_json": "data/fee_history.json (1 entry, 2026-12-27) -- insufficient for analysis",
+      "data_fee_allocation_json": "data/fee_allocation.json (bsahi.fee-allocation/1, generated 2026-12-26) -- current-year subsidy/fee/USD",
+      "data_sccr_history_json": "data/sccr_history.json (95 daily entries, 2026-09-23 to 2026-12-26) -- Observed SCCR readings",
+      "tools_live_data_json": "tools/live_data.json (current BTC price $49386.28, block_height 981710, fees as rates)",
+      "research_model_spec_json": "research/model-spec.json v2.1.1 (subsidy schedule, SCCR formula, quantities)",
+      "tools_fee_history_csv": "tools/fee_history.csv (1 entry, 2026-07-28) -- 1 row only"
+    },
+    "processed_outputs": {
+      "initiation3_dataset": "data/initiation3_reproducible_dataset.json (this file, version 1.0.0)",
+      "sccr_json": "data/sccr.json (latest SCCR reading, avg: 0.130041, N=26586)",
+      "fee_allocation": "data/fee_allocation.json (2026 fee allocation, schema: bsahi.fee-allocation/1)"
+    },
+    "git_history_protection": [
+      "All original files preserved in git history",
+      "No files overwritten during dataset creation",
+      "Original scripts and data files unmodified",
+      "Raw data snapshots preserved as append-only where possible"
+    ]
+  },
+  "validation_tests": {
+    "test_1_subsidy_schedule_exact": {
+      "description": "Verify subsidy schedule matches exact Bitcoin protocol halving events",
+      "test": "Check: subsidy_btc values across 5 halving periods; block height boundaries",
+      "pass_criteria": "subsidy_btc: 50 to 25 to 12.5 to 6.25 to 3.125 across 5 halving periods; next halving 2028 -> 1.5625 BTC; block heights 210000; 420000; 630000; 840000; 1050000"
+    },
+    "test_2_fee_rate_vs_revenue_classification": {
+      "description": "Verify fee rates classified as rates, not realized revenue; limitations documented",
+      "test": "Check: fee rates (sat/vB) explicitly noted as not = realized revenue; ~1 month limitation documented; 2009 not claimable",
+      "pass_criteria": "fee rates classified as Observed rates with explicit != revenue note; ~1 month data limitation; 2009 fee data classified as Estimated; no claim of historical fee revenue"
+    },
+    "test_3_classification_system_complete": {
+      "description": "Verify every quantitative claim has classification (Observed/Reconstructed/Estimated)",
+      "test": "Check: Every section has classification field; no unclassified quantitative claims",
+      "pass_criteria": "All quantitative claims have explicit classification; classification system used consistently; no section without classification"
+    },
+    "test_4_revenue_profit_boundary": {
+      "description": "Verify revenue != profit boundary explicitly stated with cost categories",
+      "test": "Check: Critical statement present; 5 cost categories documented; profitability not claimed",
+      "pass_criteria": "Critical statement 'Miner revenue != miner profit' present; 5 cost categories listed; no profitability claimed without cost data"
+    },
+    "test_5_halving_blockheights": {
+      "description": "Verify halving periods use block heights as canonical boundaries",
+      "test": "Check: 210000; 420000; 630000; 840000; 1050000 as halving boundaries; completed vs future distinguished",
+      "pass_criteria": "5 halving periods with correct block height boundaries; H0-H4 completed; H5 future (2028+); subsidy values 50 to 25 to 12.5 to 6.25 to 3.125 to 1.5625"
+    }
+  }
+}

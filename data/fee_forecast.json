@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-27T01:04:49.935843+00:00",
+  "data_points": 2,
+  "first_capture": "2026-12-27_05-31-19",
+  "last_capture": "2026-12-27_06-32-15",
+  "latest_fastest_fee": 1,
+  "slope": 0,
+  "trend": "stable",
+  "forecast": [
+    {
+      "day_offset": 1,
+      "predicted_fastest_fee": 1,
+      "trend": "stable"
+    },
+    {
+      "day_offset": 2,
+      "predicted_fastest_fee": 1,
+      "trend": "stable"
+    },
+    {
+      "day_offset": 3,
+      "predicted_fastest_fee": 1,
+      "trend": "stable"
+    }
+  ],
+  "model": "alpha-only",
+  "params": {
+    "alpha": 0.3,
+    "beta": 0.1,
+    "z_score_threshold": 2,
+    "regime_window": 24
+  },
+  "regime": {
+    "current": "normal",
+    "changes": 0,
+    "window": 24
+  },
+  "quality": {
+    "rmse": 0,
+    "mae": 0,
+    "lastResidual": 0,
+    "algorithm": "alpha-only"
+  },
+  "disclaimer": "Holt linear-trend exponential smoothing on spool capture history (alpha-only). Not financial advice."
+}

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Live BIP-110 signaling tracker: mandatory-signaling window progress, lock-in status, and the governance boundary, recorded hourly from the chain.">
+  <meta property="og:title" content="BIP-110 Fork Tracker — BSAHI">
+  <meta property="og:description" content="Track BIP-110 miner signaling and consensus activation in real time. Signaling percentage, block versions, and lock-in progress for the temporary data soft fork.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bitcoinsahi.com/fork-tracker">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BIP-110 Fork Tracker — BSAHI">
+  <meta name="twitter:description" content="Track BIP-110 miner signaling and consensus activation in real time. Signaling percentage, block versions, and lock-in progress for the temporary data soft fork.">
+  <meta name="theme-color" content="#121110">
+  <link rel="canonical" href="https://bitcoinsahi.com/fork-tracker">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"BIP-110 Fork Tracker","item":"https://bitcoinsahi.com/fork-tracker"}]}
+  </script>
+  <meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin block space, live — bitcoinsahi.com">
+  <meta name="twitter:image" content="https://bitcoinsahi.com/og-image.png">
+<title>BIP-110 Fork Tracker — BSAHI</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);min-height:100vh;line-height:1.5}
+a{color:var(--accent-ink);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent-ink)}
+::selection{background:var(--accent-ink);color:var(--bg)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--line)}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* Header */
+.header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-size:1.125rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;letter-spacing:-0.01em}
+.brand:hover{color:var(--accent-ink)}
+.brand-icon{font-size:1.25rem}
+.nav{display:flex;gap:0;flex-wrap:wrap}
+.nav-item{padding:6px 16px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;transition:all .2s}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+.nav a.nav-item{color:var(--ink-2);text-decoration:none}
+.nav a.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+
+/* Status Bar */
+.status-bar{background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}
+.status-inner{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--ink-2)}
+.status-left{display:flex;align-items:center;gap:10px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;animation:pulse-dot 2s infinite}
+.status-dot.offline{background:var(--err);animation:none}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.status-label{text-transform:uppercase;letter-spacing:.05em;font-weight:500}
+.status-time{font-variant-numeric:tabular-nums}
+.network-badge{background:var(--surface-muted);padding:2px 10px;border-radius:4px;font-weight:500;color:var(--ink);font-size:.7rem;letter-spacing:.04em;border:1px solid var(--line)}
+
+/* Hero */
+.hero{padding:48px 0 32px;text-align:center}
+.hero-title{font-family:var(--disp);font-size:2rem;font-weight:600;letter-spacing:-0.02em;color:var(--ink);margin-bottom:12px}
+.hero-desc{max-width:700px;margin:0 auto 24px;color:var(--ink-2);font-size:.95rem;line-height:1.7}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:100px;font-size:.85rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.hero-badge.inactive{background:rgba(212,118,42,.15);color:var(--warn);border:1px solid rgba(212,118,42,.3)}
+.hero-badge.locked-in{background:rgba(59,163,93,.15);color:var(--ok);border:1px solid rgba(59,163,93,.3)}
+.hero-badge.activated{background:rgba(59,163,93,.15);color:var(--ok);border:1px solid rgba(59,163,93,.3)}
+
+/* Status Cards */
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:40px}
+@media(max-width:600px){.cards-grid{grid-template-columns:repeat(2,1fr)}.header-inner{height:auto;flex-wrap:wrap;gap:4px;padding:10px 12px}.nav{padding:8px 12px}.nav-item{padding:6px 9px;font-size:.78rem}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;transition:all .3s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line);background:var(--surface-muted)}
+.card.pulse{animation:card-pulse .6s ease-out}
+@keyframes card-pulse{0%{box-shadow:0 0 0 0 rgba(212,147,58,.2)}50%{box-shadow:0 0 0 8px rgba(212,147,58,.05)}100%{box-shadow:0 0 0 0 rgba(212,147,58,0)}}
+.card-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+.card-value{font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+.card-value.small{font-size:1.15rem}
+.card-value.green{color:var(--ok)}
+.card-value.orange{color:var(--warn)}
+.card-sub{font-size:.75rem;color:var(--ink-3);margin-top:4px}
+
+/* Signaling Timeline */
+.timeline-section{margin-bottom:40px}
+.timeline-section h2{font-size:1rem;font-weight:600;margin-bottom:16px;color:var(--ink)}
+.timeline-track{position:relative;height:48px;background:var(--bg);border-radius:8px;border:1px solid var(--line);overflow:hidden}
+.timeline-past{position:absolute;left:0;top:0;bottom:0;background:var(--line);transition:width .8s ease;border-radius:7px 0 0 7px}
+.timeline-future{position:absolute;left:0;top:0;bottom:0;right:0;background:transparent}
+.timeline-now{position:absolute;top:-4px;width:3px;height:calc(100% + 8px);background:var(--accent-ink);transition:left .8s ease;z-index:2}
+.timeline-now::after{content:'';position:absolute;top:-4px;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--accent-ink)}
+.timeline-marker{position:absolute;top:0;width:2px;height:100%;background:rgba(212,147,58,.4);z-index:1;transition:left .8s ease}
+.timeline-marker::after{content:'55%';position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--accent-ink);font-weight:600}
+.timeline-labels{display:flex;justify-content:space-between;margin-top:8px;font-size:.7rem;color:var(--ink-3)}
+.timeline-labels span.now-label{color:var(--accent-ink);font-weight:600}
+
+/* Block Table */
+.table-section{margin-bottom:40px}
+.table-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.table-header h2{font-size:1rem;font-weight:600;color:var(--ink)}
+.table-count{font-size:.75rem;color:var(--ink-3);background:var(--surface);padding:2px 10px;border-radius:100px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+thead{background:var(--surface)}
+th{padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface-muted)}
+td.height{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+td.time{color:var(--ink-2);font-variant-numeric:tabular-nums}
+td.version{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+td.signal{text-align:center;font-size:1rem}
+td.fee{font-variant-numeric:tabular-nums;font-weight:500}
+.table-empty td{padding:32px;text-align:center;color:var(--ink-3);font-style:italic}
+
+/* Impact Cards */
+.impact-section{margin-bottom:48px}
+.impact-section h2{font-size:1rem;font-weight:600;margin-bottom:16px;color:var(--ink)}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:600px){.impact-grid{grid-template-columns:1fr}}
+.impact-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;transition:border-color .3s}
+.impact-card:hover{border-color:var(--line)}
+.impact-icon{font-size:1.5rem;margin-bottom:12px}
+.impact-card h3{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.impact-card p{font-size:.82rem;color:var(--ink-2);line-height:1.7}
+
+/* Explainer Box */
+.explain-box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:32px}
+.explain-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.explain-grid{grid-template-columns:1fr}}
+.explain-card{padding:16px;border-radius:10px}
+.explain-card.policy{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.15)}
+.explain-card.consensus{background:rgba(212,147,58,.06);border:1px solid rgba(212,147,58,.15)}
+.explain-card .ec-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:6px}
+.explain-card.policy .ec-label{color:var(--info)}
+.explain-card.consensus .ec-label{color:var(--accent-ink)}
+.explain-card .ec-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.explain-card .ec-desc{font-size:.8rem;color:var(--ink-2);line-height:1.6;margin-bottom:8px}
+.explain-card .ec-detail{font-size:.75rem;color:var(--ink-3);line-height:1.5}
+.explain-card .ec-tag{display:inline-block;font-size:.65rem;padding:2px 8px;border-radius:6px;font-weight:600;margin-top:6px}
+.explain-card.policy .ec-tag{background:rgba(88,166,255,.12);color:var(--info)}
+.explain-card.consensus .ec-tag{background:rgba(212,147,58,.12);color:var(--accent-ink)}
+
+/* Scenario Cards */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+@media(max-width:600px){.scenario-grid{grid-template-columns:1fr}}
+.scenario-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .3s}
+.scenario-card.likely{border-left:3px solid var(--ok)}
+.scenario-card.possible{border-left:3px solid var(--warn)}
+.scenario-card.unlikely{border-left:3px solid var(--err)}
+.scenario-card .sc-icon{font-size:1.3rem;margin-bottom:8px}
+.scenario-card h4{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:6px}
+.scenario-card p{font-size:.8rem;color:var(--ink-2);line-height:1.6;margin-bottom:8px}
+.scenario-card .sc-prob{font-size:.7rem;color:var(--ink-3)}
+
+/* Node Version Badge */
+.version-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:500;background:var(--surface-muted);color:var(--ink-2);border:1px solid var(--line);margin:2px}
+
+/* Loading / Error */
+.loading{text-align:center;padding:40px;color:var(--ink-3)}
+.loading-spinner{display:inline-block;width:24px;height:24px;border:2px solid var(--line);border-top-color:var(--accent-ink);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.error-banner{background:rgba(192,57,43,.12);border:1px solid rgba(192,57,43,.3);border-radius:8px;padding:12px 16px;color:var(--err);font-size:.82rem;margin-bottom:24px;display:none}
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+<script src="/js/beta-nav.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+  /* legacy aliases (pages migrated from the old token scheme) */
+  --card:var(--surface); --border:var(--line); --fg:var(--ink); --muted:var(--ink-2);
+  --gold:var(--accent-ink); --blue:var(--info); --green:var(--ok); --red:var(--err);
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+</head>
+<body>
+
+<script src="/js/site-nav.js"></script>
+<div class="status-bar" id="statusBar">
+<div class="container status-inner">
+<div class="status-left">
+<span class="status-dot" id="statusDot"></span>
+<span class="status-label">Last updated:</span>
+<span class="status-time" id="statusTime">—</span>
+</div>
+<span class="network-badge">Mainnet</span>
+</div>
+</div>
+
+<main class="container">
+
+<div class="error-banner" id="errorBanner"></div>
+
+<section class="hero" id="heroSection">
+<div class="loading" id="heroLoading">
+<div class="loading-spinner"></div>
+<div>Loading fork data...</div>
+</div>
+<div id="heroContent" style="display:none">
+<h1 class="hero-title">BIP-110 — Temporary Data Soft Fork</h1>
+<p class="hero-desc">BIP-110 is a proposed temporary soft fork that introduces additional consensus rules restricting certain data-bearing transaction constructions for approximately one year. Unlike Bitcoin Core v30, which changed default relay policy, BIP-110 changes block validity rules for upgraded nodes. 55% miner signaling required within a 2016-block period for lock-in.</p>
+<span class="hero-badge" id="statusBadge">—</span>
+</div>
+</section>
+
+<div class="container">
+<div class="explain-box">
+<div class="explain-title">🔍 Understanding the Difference</div>
+<div class="explain-grid">
+<div class="explain-card policy">
+<div class="ec-label">Relay Policy (Core30)</div>
+<div class="ec-title">Bitcoin Core v30 — Already Deployed</div>
+<div class="ec-desc">Changed the default <code>datacarriersize</code> from 80 to 100,000 bytes. This raised the <code>OP_RETURN</code> relay limit — a <strong>policy</strong> change, not a consensus rule.</div>
+<div class="ec-detail">Nodes can configure different relay policies without affecting consensus. Blocks remain valid regardless of an individual node's relay policy. This is already active and does not require miner signaling.</div>
+<div class="ec-tag">Policy · Non-consensus</div>
+</div>
+<div class="explain-card consensus">
+<div class="ec-label">Consensus Rule (BIP-110)</div>
+<div class="ec-title">BIP-110 — Proposed Soft Fork</div>
+<div class="ec-desc">Restricts <strong>arbitrary data at the consensus level</strong> for ~1 year. Limits scriptPubKey sizes, witness item sizes, and other data-bearing constructions node operators must enforce.</div>
+<div class="ec-detail">Requires 55% miner signaling within a 2016-block period. Upgraded nodes enforce these additional consensus rules. After activation, blocks violating the new limits are considered invalid by upgraded nodes.</div>
+<div class="ec-tag">Consensus · Requires signaling</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="error-banner" id="dataWarning" style="display:none"></div>
+
+<section class="cards-grid" id="cardsGrid">
+<div class="card" id="cardStatus">
+<div class="card-label">Status</div>
+<div class="card-value" id="cardStatusValue">—</div>
+<div class="card-sub" id="cardStatusSub">Tracking BIP-110</div>
+</div>
+<div class="card" id="cardSignaling">
+<div class="card-label">Signaling</div>
+<div class="card-value" id="cardSignalValue">—</div>
+<div class="card-sub" id="cardSignalSub">of sampled blocks</div>
+</div>
+<div class="card" id="cardRequired">
+<div class="card-label">Required</div>
+<div class="card-value green">55%</div>
+<div class="card-sub">Threshold for lock-in</div>
+</div>
+<div class="card" id="cardRemaining">
+<div class="card-label">Remaining</div>
+<div class="card-value" id="cardRemainValue">—</div>
+<div class="card-sub" id="cardRemainSub">in current period</div>
+</div>
+</section>
+
+<section class="timeline-section" id="timelineSection">
+<h2>Signaling Timeline</h2>
+<div class="loading" id="timelineLoading" style="padding:24px;text-align:center">
+<div class="loading-spinner" style="margin:0 auto 8px"></div>
+</div>
+<div id="timelineContent" style="display:none">
+<div class="timeline-track" id="timelineTrack">
+<div class="timeline-past" id="tlPast" style="width:0%"></div>
+<div class="timeline-marker" id="tlMarker55" style="left:55%"></div>
+<div class="timeline-now" id="tlNow" style="left:0%"></div>
+</div>
+<div class="timeline-labels">
+<span id="tlStartLabel">Start of period</span>
+<span id="tlNowLabel">Now</span>
+<span id="tlEndLabel">End of period</span>
+</div>
+</div>
+</section>
+
+<section class="viz-section" id="dailySignalingSection">
+<div class="viz-section-title" style="font-size:1.1rem;font-weight:700;color:var(--ink);margin:28px 0 6px;">Daily Signaling — Bit 4 Share</div>
+<div class="viz-section-desc" style="font-size:.9rem;color:var(--ink-3);margin-bottom:12px;line-height:1.6;">Observed share of sampled blocks signaling bit 4, per day, with the 55% lock-in threshold. Bars use only captured blocks (no fabricated values). Data: <code>data/bip110_daily.json</code>.</div>
+<canvas id="viz-bip110-daily" style="display:block;width:100%;max-width:1100px;border-radius:12px;background:var(--bg);border:1px solid var(--line);"></canvas>
+</section>
+
+<section class="table-section" id="tableSection">
+<div class="table-header">
+<h2>Recent Blocks</h2>
+<span class="table-count" id="blockCount">0</span>
+</div>
+<div class="loading" id="tableLoading" style="padding:24px;text-align:center">
+<div class="loading-spinner" style="margin:0 auto 8px"></div>
+</div>
+<div class="table-wrap" id="tableContent" style="display:none">
+<table>
+<thead>
+<tr>
+<th>Height</th>
+<th>Time</th>
+<th>Version</th>
+<th>Signal</th>
+<th>Fee Rate</th>
+</tr>
+</thead>
+<tbody id="blockBody"></tbody>
+</table>
+</div>
+</section>
+
+<section class="impact-section" id="impactSection">
+<h2>Impact Analysis</h2>
+<div class="impact-grid">
+<div class="impact-card">
+<div class="impact-icon">⚙️</div>
+<h3>If Activated</h3>
+<p>Transactions using constructions restricted by BIP-110 would become consensus-invalid under the proposal. Applications relying on those constructions would need to modify their transaction format or use alternative approaches.</p>
+</div>
+<div class="impact-card">
+<div class="impact-icon">📈</div>
+<h3>Potential Effects</h3>
+<p>Potential effects include changes to block space demand, transaction fee dynamics, and the behavior of data-bearing protocols. The magnitude and direction of these effects depend on adoption, user behavior, and miner incentives.</p>
+</div>
+<div class="impact-card">
+<div class="impact-icon">⏳</div>
+<h3>Timeline</h3>
+<p>Temporary ~1 year deployment. Includes 2016-block signaling period (55% threshold), 2016-block grace period, then mandatory enforcement if activated. Automatically expires after deployment period.</p>
+</div>
+</div>
+</section>
+
+<section class="impact-section">
+<h2>📋 What Actually Changes?</h2>
+<div style="overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:24px">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem">
+<thead style="background:var(--surface)">
+<tr><th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)">Aspect</th>
+<th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)">Before</th>
+<th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)">After (if activated)</th></tr>
+</thead>
+<tbody>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Relay Policy</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Can differ between nodes</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Consensus rules become stricter for upgraded nodes</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Validity</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Large data transactions remain consensus-valid</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Certain oversized constructions become consensus-invalid</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Block Acceptance</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Miners decide via policy</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Validity determined by new consensus rules</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Duration</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Ongoing</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">~1 year, then automatic expiration</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="impact-section">
+<h2>👤 Who Is Affected?</h2>
+<div style="overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:24px">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem">
+<thead style="background:var(--surface)">
+<tr><th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)">Persona</th>
+<th style="padding:12px 16px;text-align:left;font-weight:600;color:var(--ink-3);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--line)">Possible Impact</th></tr>
+</thead>
+<tbody>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Bitcoin User</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Usually none unless using affected transaction types</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Wallet Developer</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">May need to update transaction creation logic</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Miner</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Decide whether to signal and enforce the proposal</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Node Operator</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Choose whether to upgrade</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Data Protocols</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">May need to adapt transaction formats or migrate activity</td></tr>
+<tr><td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-weight:600;color:var(--ink)">Researcher</td>
+<td style="padding:10px 16px;border-bottom:1px solid var(--surface-muted);color:var(--ink-2)">Monitor adoption, signaling, and economic effects</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="impact-section">
+<h2>📋 Possible Scenarios</h2>
+<div class="scenario-grid">
+<div class="scenario-card" style="border-left:3px solid var(--ok)">
+<div class="sc-icon">📊</div>
+<h4>Lock-in</h4>
+<p>55% signaling threshold reached within a 2016-block period. BIP-110 locks in, grace period begins, then activates for ~1 year before automatic expiration.</p>
+<div class="sc-prob">Depends on miner adoption · Track signaling % above</div>
+</div>
+<div class="scenario-card" style="border-left:3px solid var(--warn)">
+<div class="sc-icon">⏸</div>
+<h4>No Lock-in</h4>
+<p>Threshold not reached during the signaling period. BIP-110 does not activate. Core30 relay policy remains the de facto standard. Debate could continue in subsequent periods.</p>
+<div class="sc-prob">Depends on miner signaling behavior</div>
+</div>
+<div class="scenario-card" style="border-left:3px solid var(--err)">
+<div class="sc-icon">🔀</div>
+<h4>Contentious Activation</h4>
+<p>Activation occurs while a portion of the ecosystem continues using previous rules, potentially resulting in competing chains if economic actors support both.</p>
+<div class="sc-prob">Depends on consensus breadth at activation</div>
+</div>
+</div>
+</section>
+
+<section class="impact-section">
+<h2>❓ Known Unknowns</h2>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;">
+<ul style="list-style:none;padding:0;margin:0">
+<li style="padding:8px 0;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-size:.85rem;line-height:1.6">🔸 <strong style="color:var(--ink)">Miner participation</strong> — which pools will signal and enforce remains uncertain</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-size:.85rem;line-height:1.6">🔸 <strong style="color:var(--ink)">Exchange and wallet support</strong> — adoption by infrastructure providers is unknown</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-size:.85rem;line-height:1.6">🔸 <strong style="color:var(--ink)">Fee market effects</strong> — impact on transaction fees cannot be predicted precisely</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-size:.85rem;line-height:1.6">🔸 <strong style="color:var(--ink)">Ecosystem response</strong> — how applications and users adapt depends on economic incentives</li>
+<li style="padding:8px 0;border-bottom:1px solid var(--surface-muted);color:var(--ink-2);font-size:.85rem;line-height:1.6">🔸 <strong style="color:var(--ink)">Chain split risk</strong> — whether a minority chain persists depends on economic support</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<script src="/tools/viz-bip110.js" defer></script>
+<script>
+(function() {
+const MEMPOOL_API = 'https://mempool.space/api';
+const BLOCKSTREAM_API = 'https://blockstream.info/api';
+const FETCH_INTERVAL = 60000;
+const UPDATE_INTERVAL = 1000;
+const PERIOD_BLOCKS = 2016;
+const SIGNAL_THRESHOLD = 55;
+const BIT4_MASK = 0x10;
+
+let state = {
+tipHeight: 0,
+periodStart: 0,
+blocks: [],
+signalingBlocks: [],
+lastFetch: 0,
+error: null
+};
+
+const $ = id => document.getElementById(id);
+
+function timeAgo(ts) {
+const secs = Math.floor((Date.now() / 1000) - ts);
+if (secs < 0) return 'now';
+if (secs < 60) return secs + 's ago';
+const mins = Math.floor(secs / 60);
+if (mins < 60) return mins + 'm ago';
+const hrs = Math.floor(mins / 60);
+if (hrs < 24) return hrs + 'h ago';
+return Math.floor(hrs / 24) + 'd ago';
+}
+
+function formatTimeSince(timestampMs) {
+const diff = Math.floor((Date.now() - timestampMs) / 1000);
+if (diff < 5) return 'just now';
+if (diff < 60) return diff + 's ago';
+const mins = Math.floor(diff / 60);
+if (mins < 60) return mins + 'm ' + (diff % 60) + 's ago';
+return mins + 'm ago';
+}
+
+function formatNumber(n) {
+return n.toLocaleString();
+}
+
+function isSignaling(version) {
+return (version & BIT4_MASK) !== 0;
+}
+
+async function fetchJSON(url, timeout = 10000) {
+const controller = new AbortController();
+const id = setTimeout(() => controller.abort(), timeout);
+try {
+const resp = await fetch(url, { signal: controller.signal });
+clearTimeout(id);
+if (!resp.ok) throw new Error('HTTP ' + resp.status);
+return await resp.json();
+} catch(e) {
+clearTimeout(id);
+throw e;
+}
+}
+
+async function fetchTipHeight() {
+const h = await fetchJSON(MEMPOOL_API + '/blocks/tip/height');
+return parseInt(h, 10);
+}
+
+async function fetchRecentBlocks(count = 20) {
+const tip = await fetchTipHeight();
+const blocks = [];
+let remaining = count;
+
+async function fetchBatch(startHeight) {
+const url = BLOCKSTREAM_API + '/blocks/' + startHeight;
+const batch = await fetchJSON(url);
+return batch;
+}
+
+const firstBatch = await fetchBatch(tip);
+blocks.push(...firstBatch);
+remaining -= firstBatch.length;
+
+while (remaining > 0 && blocks.length > 0) {
+const last = blocks[blocks.length - 1];
+const nextHeight = last.height - 1;
+if (nextHeight < 0) break;
+const batch = await fetchBatch(nextHeight);
+if (batch.length === 0) break;
+const dup = batch.findIndex(b => b.height === last.height);
+const newBlocks = dup >= 0 ? batch.slice(dup + 1) : batch;
+if (newBlocks.length === 0) break;
+blocks.push(...newBlocks);
+remaining -= newBlocks.length;
+}
+
+return { tip, blocks: blocks.slice(0, count) };
+}
+
+async function fetchFeeData() {
+return await fetchJSON(MEMPOOL_API + '/v1/mining/blocks/fees/24h');
+}
+
+function computeStats(blocks, tipHeight) {
+const periodStart = Math.floor(tipHeight / PERIOD_BLOCKS) * PERIOD_BLOCKS;
+const periodProgress = tipHeight - periodStart;
+const blocksRemaining = PERIOD_BLOCKS - periodProgress;
+
+const periodBlocks = blocks.filter(b => b.height > periodStart && b.height <= tipHeight);
+let signaling = 0;
+const signalDetails = [];
+for (const b of periodBlocks) {
+const sig = isSignaling(b.version);
+if (sig) signaling++;
+signalDetails.push({ height: b.height, version: b.version, signaling: sig, timestamp: b.timestamp });
+}
+const total = periodBlocks.length;
+const pct = total > 0 ? (signaling / total) * 100 : 0;
+
+let status = 'inactive';
+if (pct >= SIGNAL_THRESHOLD && total >= 144) status = 'locked-in';
+
+const sorted = [...blocks].sort((a, b) => b.height - a.height);
+
+return {
+tipHeight,
+periodStart,
+periodProgress,
+blocksRemaining,
+signalingBlocks: signalDetails,
+totalSampled: total,
+signalingCount: signaling,
+signalPct: pct,
+status,
+blocks: sorted
+};
+}
+
+function showError(msg) {
+const banner = $('errorBanner');
+if (!banner) return;
+banner.textContent = msg;
+banner.style.display = 'block';
+setTimeout(() => { banner.style.display = 'none'; }, 8000);
+}
+
+function showDataWarning(msg) {
+const banner = $('dataWarning');
+if (!banner) return;
+banner.textContent = msg;
+banner.style.display = 'block';
+}
+
+function renderHero(stats) {
+const badge = $('statusBadge');
+$('heroLoading').style.display = 'none';
+$('heroContent').style.display = '';
+
+badge.className = 'hero-badge';
+if (stats.status === 'inactive') {
+badge.classList.add('inactive');
+badge.textContent = '● Inactive';
+} else if (stats.status === 'locked-in') {
+badge.classList.add('locked-in');
+badge.textContent = '● Locked In';
+} else {
+badge.classList.add('activated');
+badge.textContent = '● Activated';
+}
+}
+
+function renderCards(stats) {
+const cards = document.querySelectorAll('.card');
+cards.forEach(c => { c.classList.remove('pulse'); void c.offsetWidth; c.classList.add('pulse'); });
+
+const statusEl = $('cardStatusValue');
+if (stats.status === 'inactive') {
+statusEl.textContent = 'Inactive';
+statusEl.className = 'card-value orange';
+$('cardStatusSub').textContent = 'Not yet signaling';
+} else {
+statusEl.textContent = 'Locked In';
+statusEl.className = 'card-value green';
+$('cardStatusSub').textContent = 'Threshold reached';
+}
+
+const signalEl = $('cardSignalValue');
+signalEl.textContent = stats.totalSampled > 0 ? stats.signalPct.toFixed(1) + '%' : '—';
+signalEl.className = 'card-value ' + (stats.signalPct >= SIGNAL_THRESHOLD ? 'green' : 'orange');
+$('cardSignalSub').textContent = stats.totalSampled > 0 ? stats.signalingCount + ' of ' + stats.totalSampled + ' blocks' : 'No data';
+
+const remainEl = $('cardRemainValue');
+remainEl.textContent = '~' + formatNumber(stats.blocksRemaining) + ' blocks';
+remainEl.className = 'card-value small';
+$('cardRemainSub').textContent = 'Period ends at height ' + formatNumber(stats.periodStart + PERIOD_BLOCKS);
+}
+
+function renderTimeline(stats) {
+$('timelineLoading').style.display = 'none';
+$('timelineContent').style.display = '';
+
+const pct = stats.periodProgress / PERIOD_BLOCKS * 100;
+$('tlPast').style.width = pct + '%';
+$('tlNow').style.left = pct + '%';
+$('tlStartLabel').textContent = formatNumber(stats.periodStart);
+$('tlNowLabel').textContent = 'Now (' + formatNumber(stats.tipHeight) + ')';
+$('tlEndLabel').textContent = formatNumber(stats.periodStart + PERIOD_BLOCKS);
+}
+
+function renderBlockList(stats) {
+const loading = $('tableLoading');
+const content = $('tableContent');
+loading.style.display = 'none';
+content.style.display = '';
+
+const tbody = $('blockBody');
+const count = $('blockCount');
+
+const rows = stats.blocks.slice(0, 20);
+count.textContent = rows.length;
+
+if (rows.length === 0) {
+tbody.innerHTML = '<tr class="table-empty"><td colspan="5">No block data available</td></tr>';
+return;
+}
+
+tbody.innerHTML = rows.map(b => {
+const sig = isSignaling(b.version);
+const timeStr = b.timestamp ? timeAgo(b.timestamp) : '—';
+const verStr = '0x' + (b.version >>> 0).toString(16).padStart(8, '0');
+return '<tr>' +
+'<td class="height">' + formatNumber(b.height) + '</td>' +
+'<td class="time">' + timeStr + '</td>' +
+'<td class="version">' + verStr + '</td>' +
+'<td class="signal">' + (sig ? '✅' : '❌') + '</td>' +
+'<td class="fee">' + (b.avgFeeRate != null ? b.avgFeeRate + ' sat/vB' : '—') + '</td>' +
+'</tr>';
+}).join('');
+}
+
+function updateStatusBar() {
+const timeEl = $('statusTime');
+if (state.lastFetch > 0) {
+timeEl.textContent = formatTimeSince(state.lastFetch);
+} else {
+timeEl.textContent = '—';
+}
+}
+
+function mergeFeeData(blocks, feeData) {
+const feeMap = {};
+if (Array.isArray(feeData)) {
+for (const entry of feeData) {
+if (entry.height != null) {
+feeMap[entry.height] = entry.avgFeeRate;
+}
+}
+}
+for (const b of blocks) {
+if (feeMap[b.height] != null) {
+b.avgFeeRate = feeMap[b.height];
+}
+}
+return blocks;
+}
+
+async function fetchData() {
+try {
+const rawBlocks = await fetchRecentBlocks(20);
+let blocks = rawBlocks.blocks;
+const tipHeight = rawBlocks.tip;
+
+try {
+const feeData = await fetchFeeData();
+blocks = mergeFeeData(blocks, feeData);
+} catch(e) {
+showDataWarning('Fee rate data unavailable; some columns may show "—"');
+}
+
+const stats = computeStats(blocks, tipHeight);
+state = { ...state, tipHeight: stats.tipHeight, periodStart: stats.periodStart, blocks: stats.blocks, signalingBlocks: stats.signalingBlocks, lastFetch: Date.now(), error: null };
+
+renderHero(stats);
+renderCards(stats);
+renderTimeline(stats);
+renderBlockList(stats);
+updateStatusBar();
+
+$('dataWarning').style.display = 'none';
+
+// Provenance: render the bip110 observedAt + window context under the chart.
+try {
+  const bp = await (await fetch('/data/bip110.json')).json();
+  const desc = document.querySelector('.viz-section-desc');
+  if (desc && bp && bp.observedAt) {
+    const win = bp.window ? ' · window ' + bp.window.start + '–' + bp.window.end + ' (lock-in ≤' + bp.window.lockIn + ')' : '';
+    desc.textContent = 'Observed share of sampled blocks signaling bit 4, per day, with the 55% lock-in threshold. Bars use only captured blocks (no fabricated values). Data: data/bip110_daily.json · observed ' + bp.observedAt.slice(0,16).replace('T',' ') + ' UTC' + win;
+  }
+} catch(e) { /* provenance line is best-effort */ }
+
+} catch(e) {
+state.error = e.message || 'Unknown error';
+showError('Failed to fetch data: ' + state.error + '. Will retry.');
+console.error('Fork tracker error:', e);
+}
+}
+
+let updateTimer = null;
+let fetchTimer = null;
+
+function startTimers() {
+if (updateTimer) clearInterval(updateTimer);
+updateTimer = setInterval(updateStatusBar, UPDATE_INTERVAL);
+if (fetchTimer) clearInterval(fetchTimer);
+fetchTimer = setInterval(fetchData, FETCH_INTERVAL);
+}
+
+// Pause polling when the tab is hidden (battery/network courtesy).
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) {
+    if (updateTimer) clearInterval(updateTimer);
+    if (fetchTimer) clearInterval(fetchTimer);
+  } else {
+    startTimers();
+    fetchData();
+  }
+});
+
+function safeInit(name, canvasId) {
+  try {
+    var m = window[name];
+    if (m && typeof m.init === 'function') m.init(canvasId);
+  } catch (e) { console.error(name + ' init failed', e); }
+}
+
+function init() {
+try { fetchData(); } catch (e) { console.error('fork-tracker fetchData:', e); }
+startTimers();
+safeInit('VIZ_Bip110', 'viz-bip110-daily');
+}
+
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', init);
+} else {
+init();
+}
+
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+</script>
+</body>
+</html>

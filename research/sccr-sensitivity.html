@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mining energy cost vs production value by era: the ratio rose from 0.32 (2017) to 0.84 (2026) while fees fell from 35.7% to 0.7% of production cost.">
+<meta property="og:title" content="SCCR sensitivity, confidence intervals, and a stress test">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/sccr-sensitivity">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/sccr-sensitivity">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"SCCR Sensitivity","item":"https://bitcoinsahi.com/research/sccr-sensitivity"}]}
+</script>
+<title>SCCR Sensitivity Bands and Confidence Intervals</title>
+<style>:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.datacard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;margin:14px 0}
+.datacard b{color:var(--ink)}
+.kv{color:var(--ink-2);font-size:.92rem;line-height:1.9}
+.kv code{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"SCCR sensitivity, confidence intervals, and a stress test","name":"SCCR sensitivity, confidence intervals, and a stress test","url":"https://bitcoinsahi.com/research/sccr-sensitivity","mainEntityOfPage":"https://bitcoinsahi.com/research/sccr-sensitivity","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","about":["Bitcoin","SCCR","sensitivity analysis"],"datePublished":"2026-09-17","dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>SCCR sensitivity, confidence intervals, and a stress test</h1>
+<p><strong>BSAHI — SCCR hardening (P2)</strong> <em>Refreshed: 2026-09-17 · Instrument: <code>tools/research/sccr_sensitivity.py</code></em></p>
+<h2>Headline</h2>
+<p>The current reading is <strong>SCCR ≤ 0.1300</strong> — an <strong>upper bound</strong>, for the reason below (2026-12-26, 142 blocks, N=26,586, T=10, C=$925). Across the assumption grid the index spans <strong>0.030 – 3.565</strong> (median 0.356), and stays <strong>below 1.0 in 22 of 27 combinations (81.5%)</strong> — it crosses only at the corner most favourable to coverage (high N, long T, high C).</p>
+<p><strong>The node count N dominates the uncertainty</strong> (10.0× across the tested range), so the honest statement is &quot;SCCR is below 1× across essentially all plausible assumptions, dominated by uncertainty in N&quot;.</p>
+<h2>Why the sensitivity is exact, not simulated</h2>
+<p>The SCCR is analytic in its assumptions:</p>
+<pre><code>R_blocks = 365.25 × 24 × 6               (blocks/year)
+L_net    = N × T × C / R_blocks           (USD/block)
+SCCR     = fee_USD_per_block / L_net</code></pre>
+<p>So SCCR is <strong>inverse-linear in N, T and C</strong>, and linear in the fee. The bands are exact for the stated ranges; no Monte-Carlo approximation is needed for the <em>grid</em>. (A bootstrap is used only for the <em>distribution</em> CI below, where it is the right tool.)</p>
+<h2>1. Assumption grid (N × T × C)</h2>
+<div class="table-wrap">
+<table>
+<tr><th>N (nodes)</th><th>T (yr)</th><th>C (USD)</th><th>L_net (USD/block)</th><th>SCCR</th><th>vs 1×</th></tr>
+<tr><td>10,000</td><td>5</td><td>$500</td><td>475</td><td><strong>3.565</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>5</td><td>$925</td><td>879</td><td><strong>1.927</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>5</td><td>$1,500</td><td>1,426</td><td><strong>1.188</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>10</td><td>$500</td><td>951</td><td><strong>1.782</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>10</td><td>$925</td><td>1,759</td><td><strong>0.963</strong></td><td>below</td></tr>
+<tr><td>10,000</td><td>10</td><td>$1,500</td><td>2,852</td><td><strong>0.594</strong></td><td>below</td></tr>
+<tr><td>10,000</td><td>20</td><td>$500</td><td>1,901</td><td><strong>0.891</strong></td><td>below</td></tr>
+<tr><td>10,000</td><td>20</td><td>$925</td><td>3,517</td><td><strong>0.482</strong></td><td>below</td></tr>
+<tr><td>10,000</td><td>20</td><td>$1,500</td><td>5,704</td><td><strong>0.297</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>5</td><td>$500</td><td>1,264</td><td><strong>1.341</strong></td><td><strong>above</strong></td></tr>
+<tr><td>26,586</td><td>5</td><td>$925</td><td>2,338</td><td><strong>0.725</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>5</td><td>$1,500</td><td>3,791</td><td><strong>0.447</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>10</td><td>$500</td><td>2,527</td><td><strong>0.670</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>10</td><td>$925</td><td>4,676</td><td><strong>0.362</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>10</td><td>$1,500</td><td>7,582</td><td><strong>0.224</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>20</td><td>$500</td><td>5,055</td><td><strong>0.335</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>20</td><td>$925</td><td>9,351</td><td><strong>0.181</strong></td><td>below</td></tr>
+<tr><td>26,586</td><td>20</td><td>$1,500</td><td>15,164</td><td><strong>0.112</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>5</td><td>$500</td><td>4,753</td><td><strong>0.356</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>5</td><td>$925</td><td>8,793</td><td><strong>0.193</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>5</td><td>$1,500</td><td>14,260</td><td><strong>0.119</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>10</td><td>$500</td><td>9,506</td><td><strong>0.178</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>10</td><td>$925</td><td>17,587</td><td><strong>0.096</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>10</td><td>$1,500</td><td>28,519</td><td><strong>0.059</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>20</td><td>$500</td><td>19,013</td><td><strong>0.089</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>20</td><td>$925</td><td>35,174</td><td><strong>0.048</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>20</td><td>$1,500</td><td>57,039</td><td><strong>0.030</strong></td><td>below</td></tr>
+</table>
+</div>
+<h2>2. Distribution and confidence interval</h2>
+<p>From the frozen reproduction capture — <strong>155 real blocks</strong> (not a model):</p>
+<div class="table-wrap">
+<table>
+<tr><th>statistic</th><th>value</th></tr>
+<tr><td>mean</td><td>0.2896</td></tr>
+<tr><td>median</td><td>0.2326</td></tr>
+<tr><td>IQR</td><td>0.1394 – 0.3555</td></tr>
+<tr><td>P5–P95</td><td>0.0827 – 0.7019</td></tr>
+<tr><td>min–max</td><td>0.0590 – 1.2948</td></tr>
+<tr><td><strong>bootstrap 95% CI for the mean</strong></td><td><strong>0.2565 – 0.3259</strong></td></tr>
+</table>
+</div>
+<h2>3. Stress test — which assumption dominates</h2>
+<div class="table-wrap">
+<table>
+<tr><th>assumption</th><th>range tested</th><th>SCCR at low</th><th>SCCR at high</th><th>spread</th></tr>
+<tr><td>N</td><td>10,000–100,000</td><td>0.9634</td><td>0.0963</td><td><strong>10.0×</strong></td></tr>
+<tr><td>T</td><td>5–20</td><td>0.7248</td><td>0.1812</td><td><strong>4.0×</strong></td></tr>
+<tr><td>C</td><td>500–1,500</td><td>0.6704</td><td>0.2235</td><td><strong>3.0×</strong></td></tr>
+</table>
+</div>
+<p><strong>Verdict:</strong> SCCR is below 1.0 in 22/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C).</p>
+<h2>Reproduction (copy-paste)</h2>
+<pre><code># the full sensitivity + CI + stress test, deterministic
+python3 tools/research/sccr_sensitivity.py
+# the per-block reproduction that feeds the distribution (JS = Python = C)
+bash research/reproduce/cross_check.sh</code></pre>
+<p>The script reads <code>data/sccr.json</code> (the dated reading) and the frozen kit output, so both the grid and the CI are reproducible from the repository alone.</p>
+<h2>Unpublicised-node sensitivity (baseline = strict floor)</h2>
+<p>Baseline <code>N = 26,586</code> is <strong>Grade B</strong> (measured reachable). Unpublicised nodes are <strong>Grade D</strong> and excluded from the index; they are shown here as an explicit band. Excluding them makes <code>L_net</code> a lower bound and the SCCR an upper bound — the baseline is <strong>conservative</strong>.</p>
+<div class="table-wrap">
+<table>
+<tr><th>N</th><th>layer</th><th>L_net (USD/block)</th><th>SCCR</th><th>fee coverage</th><th>externality vs baseline</th></tr>
+<tr><td>---:</td><td>---</td><td>---:</td><td>---:</td><td>---:</td><td>---:</td></tr>
+<tr><td>26,586</td><td>B</td><td>$4,676</td><td>0.3624</td><td>36.2%</td><td>1.00×</td></tr>
+<tr><td>32,000</td><td>C</td><td>$5,628</td><td>0.3011</td><td>30.1%</td><td>1.20×</td></tr>
+<tr><td>50,000</td><td>D</td><td>$8,793</td><td>0.1927</td><td>19.3%</td><td>1.88×</td></tr>
+<tr><td>80,000</td><td>D</td><td>$14,070</td><td>0.1204</td><td>12.0%</td><td>3.01×</td></tr>
+<tr><td>100,000</td><td>D</td><td>$17,587</td><td>0.0963</td><td>9.6%</td><td>3.76×</td></tr>
+<tr><td>150,000</td><td>D</td><td>$26,380</td><td>0.0642</td><td>6.4%</td><td>5.64×</td></tr>
+<tr><td>200,000</td><td>D</td><td>$35,174</td><td>0.0482</td><td>4.8%</td><td>7.52×</td></tr>
+<tr><td>265,860</td><td>D</td><td>$46,756</td><td>0.0362</td><td>3.6%</td><td>10.00×</td></tr>
+</table>
+</div>
+<p><strong>What the baseline means.</strong> <code>N = 26,586</code> is the <strong>observed reachable</strong> population. Because SCCR = fees ÷ (N × cost), any additional cost-bearing node (private, NAT&#x27;d, Tor-hidden) enlarges the denominator and <strong>lowers</strong> SCCR. The measured floor is therefore an <strong>upper bound</strong> — <code>SCCR ≤ 0.3624</code> — and the externality is a <strong>lower bound</strong>. This holds unconditionally: it requires only that non-listening nodes bear <em>some</em> positive cost, not that they match the per-node cost model.</p>
+<h3>Population scenarios — a band, not a measured total</h3>
+<p>The figures below are <strong>scenarios</strong>, and they are deliberately not presented as an established interval. <code>~265,860</code> is <em>not a measured Bitcoin node count</em>: it applies a <strong>historical 9:1 private-to-public topology assumption</strong> to today&#x27;s observed reachable population.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Population</th><th>Evidence status</th><th>Role</th><th>What would move it</th></tr>
+<tr><td>---:</td><td>---</td><td>---</td><td>---</td></tr>
+<tr><td>26,586</td><td>Grade B — observed reachable (crawler)</td><td>Primary measured scenario</td><td>a larger independent crawl, or the first-party inbound measurement</td></tr>
+<tr><td>32,000</td><td>Grade C — deprecated addrman <em>address</em> sample</td><td>Historical correction</td><td>retired — addresses, not nodes</td></tr>
+<tr><td>50,000</td><td>Grade D — modelled</td><td>Sensitivity scenario</td><td>an independent reachable-node estimate</td></tr>
+<tr><td>80,000</td><td>Grade D — modelled</td><td>Sensitivity scenario</td><td>an independent reachable-node estimate</td></tr>
+<tr><td>100,000</td><td>Grade D — modelled</td><td>Sensitivity scenario</td><td>an independent reachable-node estimate</td></tr>
+<tr><td>150,000</td><td>Grade D — scenario (private:public ≈ 4.6:1)</td><td>Sensitivity scenario</td><td>the R = P·(i/o − 1) estimator</td></tr>
+<tr><td>200,000</td><td>Grade D — scenario (private:public ≈ 6.5:1)</td><td>Sensitivity scenario</td><td>the R = P·(i/o − 1) estimator</td></tr>
+<tr><td>265,860</td><td>Grade D — 2019-derived 9:1 assumption</td><td>Sensitivity scenario, <strong>not a measurement</strong></td><td>re-measure the private:public ratio; the estimator&#x27;s i-test below</td></tr>
+</table>
+</div>
+<blockquote><strong>The ~265,860 scenario is not a measured node count.</strong> It applies a historical (2019) 9:1 private-to-public topology assumption to today&#x27;s observed reachable population. BSAHI does not treat it as the current total-node count, and it does not revise the primary <code>N</code>. Erlay&#x27;s &quot;private&quot; is defined by connectivity (no inbound), which approximates — but is not identical to — this project&#x27;s unobservable quantity C.</blockquote>
+<p><strong>Literature source.</strong> Erlay: Efficient Transaction Relay for Bitcoin (Naumenko, Maxwell, Wuille, Fedorova, Beschastnikh; CCS&#x27;19 / arXiv:1905.10518) reports <strong>private:public ≈ 9:1</strong> for the network at the time (6,000 public + 54,000 private). It is a topology parameter from a simulation, not a census. Note the public set has since grown from ~6,000 to 26,586 — assuming private grew proportionally is <strong>unjustified</strong>, so if anything the ratio has likely compressed.</p>
+<h3>The open research question (and how to close it)</h3>
+<blockquote><strong>Can BSAHI empirically estimate the ratio between independently reachable/listening nodes and non-listening/private nodes — and does the historical 9:1 assumption still hold in 2026?</strong></blockquote>
+<p>The evidence ladder, with the rung that promotes each level:</p>
+<div class="table-wrap">
+<table>
+<tr><th>Rung</th><th>Estimate</th><th>Grade</th><th>How it is promoted</th></tr>
+<tr><td>1</td><td>Observed reachable <code>N = 26,586</code></td><td>B</td><td>— (measured)</td></tr>
+<tr><td>2</td><td>Historical prior (9:1)</td><td>D</td><td>cite only; never the headline</td></tr>
+<tr><td>3</td><td>Estimator <code>R = P·(i/o − 1)</code> from a reachable node</td><td>B–C</td><td>measure a typical node&#x27;s inbound count <code>i</code></td></tr>
+<tr><td>4</td><td>Cross-validated (crawler + addrman + inbound agree)</td><td>A</td><td>independent agreement</td></tr>
+</table>
+</div>
+<p>The estimator yields a <strong>falsifiable prediction</strong>: Erlay&#x27;s 9:1 is algebraically equivalent to a typical listening node holding <strong><code>i ≈ 80</code></strong> inbound connections (<code>R/P = i/o − 1</code> with <code>o = 8</code>). Measuring <code>i</code> either corroborates the 2019 ratio on 2026 data or shows the network has become far more listening-heavy (i ≈ 20–40 ⇒ ratio 1.5:1–4:1). See <code>research/private-population-estimator.md</code>.</p>
+<blockquote>The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher — and the localized fee coverage (SCCR) lower — than reported. The baseline is therefore conservative.</blockquote>
+<h2>What this does and does not claim</h2>
+<ul>
+<li><strong>Does:</strong> quantify exactly how the index moves with each assumption; give a legitimate CI for the mean of the measured per-block sample.</li>
+<li><strong>Does not:</strong> describe the population of all blocks (the CI is for the sample mean), or claim an SCCR point estimate independent of N — N is the dominant unknown, and that is stated, not hidden.</li>
+</ul>
+<div class="datacard"><div class="kv">Data source: <code>data/sccr_sensitivity.json</code> — deterministic, frozen-input instrument; re-runnable offline.</div></div>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

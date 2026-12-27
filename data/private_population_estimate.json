@@ -1,0 +1,33 @@
+{
+  "schema": "bsahi.private-population/1",
+  "layer": "modelled",
+  "generated_at": "2026-09-21T02:18:35.513155+00:00",
+  "source": "capture-recapture over first-party inbound observations (data/inbound_samples.jsonl + any --vantage logs)",
+  "method": "Lincoln-Petersen / Chapman (2 occasions) and Chao1 richness; CI = point \u00b1 1.96 SE",
+  "status": "NEEDS_SECOND_OCCASION",
+  "estimate": null,
+  "ci95": null,
+  "floor": 0,
+  "distinct_observed": 0,
+  "occasions": [],
+  "estimators": {},
+  "frequency": {
+    "seen_once": 0,
+    "seen_twice": 0
+  },
+  "note": "Only 0 local address(es) have caught anything; capture-recapture needs two. The second address (\u2026::3) is live and advertised \u2014 it needs inbound arrivals, which depend on peers learning it.",
+  "reachable_nodes": 26586,
+  "total_if_estimate_holds": null,
+  "assumptions": [
+    "closure: no arrivals/departures between occasions (violated \u2014 nodes churn)",
+    "equal catchability: every non-listening node equally likely to dial us (violated \u2014 reconnecting/NAT-heavy nodes are over-caught)",
+    "independence of occasions (partly violated when occasions are time-slices of one vantage)",
+    "distinct IP = distinct node (violated under NAT/CGNAT \u2014 biases the estimate DOWN)"
+  ],
+  "caveats": [
+    "The protocol cannot yield a census: there is no registry, no heartbeat, and getaddr returns a bounded, filtered subset of one node's addrman.",
+    "Nodes that only ever connect to other non-listening nodes are invisible to every vantage and can never be estimated from inbound data.",
+    "Chao1 and any recapture estimate are LOWER bounds under heterogeneous catchability.",
+    "One vantage is a floor. Recapture across independent vantages (--mode vantage) is a genuine estimate and needs a second always-on reachable host."
+  ]
+}

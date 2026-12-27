@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Short answer: No. Pruned nodes must still download and verify every block before pruning. The bandwidth + CPU cost of processing inscription data is unavoidable">
+<meta property="og:title" content="The Two Questions — Answered">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/pruning_externality_analysis">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/pruning_externality_analysis">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"The Two Questions \u2014 Answered","item":"https://bitcoinsahi.com/research/pruning_externality_analysis"}]}
+</script>
+<title>The Two Questions — Answered — BSAHI Research</title>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The Two Questions \u2014 Answered","name":"The Two Questions \u2014 Answered","url":"https://bitcoinsahi.com/research/pruning_externality_analysis","mainEntityOfPage":"https://bitcoinsahi.com/research/pruning_externality_analysis","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","about":["Bitcoin","block space","fee market","storage cost"],"dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>The Two Questions — Answered</h1>
+<p><strong>Published:</strong> 2026-08-10 · <strong>Program:</strong> Bitcoin Resource Accounting · <strong>Author:</strong> Prateek Poswal</p>
+<h2>Question 1: Do pruned nodes eliminate the externality?</h2>
+<p><strong>Short answer:</strong> No. Pruned nodes must still download and verify every block before pruning. The bandwidth + CPU cost of processing inscription data is unavoidable regardless of pruning mode.</p>
+<p><strong>The breakdown per node type:</strong></p>
+<div class="table-wrap">
+<table>
+<tr><th>Node Type</th><th>HW/yr</th><th>BW/yr</th><th>Elec/yr</th><th>Total/yr</th><th>10yr/insc cost</th><th>Paid voluntarily?</th></tr>
+<tr><td>Hobbyist (RPi, pruned)</td><td>$40</td><td>$360</td><td>$16</td><td><strong>$416</strong></td><td>$0.0035</td><td>Partially (download+verify cannot be avoided)</td></tr>
+<tr><td>Hobbyist (RPi, archival)</td><td>$40</td><td>$360</td><td>$16</td><td><strong>$416</strong></td><td>$0.0035</td><td>Yes — chooses to store full chain</td></tr>
+<tr><td>Mini PC (pruned)</td><td>$56</td><td>$600</td><td>$63</td><td><strong>$719</strong></td><td>$0.0060</td><td>Partially</td></tr>
+<tr><td>Desktop (archival)</td><td>$160</td><td>$600</td><td>$158</td><td><strong>$918</strong></td><td>$0.0076</td><td>Yes</td></tr>
+</table>
+</div>
+<p><strong>Key finding:</strong> Pruning avoids ~70% of storage overhead (disk I/O, space), but the node still pays 100% of bandwidth + CPU to download and validate every inscription before deciding to keep or discard it. At a hobbyist scale ($416/yr), the unavoidable inscription burden is ~<strong>$0.18/yr per node</strong>.</p>
+<h2>Question 2: Does download+verify before pruning create an unavoidable cost?</h2>
+<p><strong>Short answer:</strong> Yes. Every Bitcoin full node — pruned or archival — must download every byte of every block and verify every signature. Inscription data cannot be skipped during validation.</p>
+<p><strong>The math:</strong></p>
+<ul>
+<li>400 bytes per inscription × 100K/month = 40 MB/month of inscription data</li>
+<li>Every node downloads this at their bandwidth cost</li>
+<li>Every node CPU-verifies it (signature checks, script execution)</li>
+<li>Pruned nodes then discard the historical data beyond their prune window</li>
+<li>But the download + CPU cost has already been paid</li>
+</ul>
+<p><strong>The unavoidable cost (per node, per year):</strong></p>
+<ul>
+<li>Bandwidth: 40 MB/month × 12 = 480 MB/yr. At typical bandwidth costs (~$0.05/GB), that&#x27;s <strong>~$0.02/yr</strong> in incremental bandwidth</li>
+<li>CPU: negligible for 400-byte inscriptions (fractions of a cent)</li>
+<li><strong>Total unavoidable: ~$0.02–$0.05/yr per node</strong> — truly negligible</li>
+</ul>
+<h2>Verdict</h2>
+<p>The externality exists <strong>theoretically</strong> but is <strong>not economically significant</strong> at current volumes.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Argument</th><th>Our Finding</th></tr>
+<tr><td>&quot;Pruned nodes avoid the cost&quot;</td><td>Only partially — 70% avoided, 30% unavoidable (download+verify)</td></tr>
+<tr><td>&quot;The unavoidable cost is real&quot;</td><td>Yes, but <strong>$0.02–$0.05/yr per node</strong> is negligible</td></tr>
+<tr><td>&quot;At scale it matters&quot;</td><td>At 50K reachable nodes: <strong>$1K–$2.5K/yr aggregate</strong>. Still negligible</td></tr>
+<tr><td>&quot;At 50x volume it matters&quot;</td><td>At 5M inscriptions/mo: <strong>$50–$125K/yr aggregate</strong>. Possibly significant</td></tr>
+</table>
+</div>
+<p><strong>The honest answer:</strong> At current inscription volumes (~100K/mo), the externality is too small to matter for any individual node operator. The SegWit discount question is structurally interesting but practically irrelevant today. If inscription volume increases 50–100x, it becomes a real consideration — but by then, the fee market would also adjust (congestion pricing would rise).</p>
+<p><strong>Where the research still adds value:</strong></p>
+<ol>
+<li>The structural gap (congestion vs permanence) is real even if the dollar amount is small</li>
+<li>The model provides a framework for re-evaluating as volumes change</li>
+<li>The BIP-110 debate needs this data to calibrate proportional responses</li>
+</ol>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

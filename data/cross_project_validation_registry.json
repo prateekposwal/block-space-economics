@@ -1,0 +1,283 @@
+{
+  "schema": "bsahi.cross-project-validation-registry/1",
+  "version": "1.0.0",
+  "generated_at": "2026-12-27T05:00:00+00:00",
+  "description": "Cross-project validation test registry for BitcoinSahi 2027 Research Programme",
+  "total_initiatives": 3,
+  "total_tests": 15,
+  "tests_by_initiative": {
+    "Initiative 1": {
+      "test_1_populations_distinct": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_1_populations_distinct",
+        "test_name": "test_1_populations_distinct",
+        "initiative": "Initiative 1",
+        "description": "Test that all four populations are distinct and not conflated",
+        "test_logic": "",
+        "pass_criteria": "All four populations have distinct values/grades; Pop C and D have None values with grade D explicit documentation",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_2_sccr_n_value": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_2_sccr_n_value",
+        "test_name": "test_2_sccr_n_value",
+        "initiative": "Initiative 1",
+        "description": "Test that SCCR uses N = 26,586 from quantities.N, not 32,000",
+        "test_logic": "",
+        "pass_criteria": "SCCR calculation traces to quantities.N = 26,586; N=32,000 explicitly retired as addrman address sample",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_3_no_total_node_count": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_3_no_total_node_count",
+        "test_name": "test_3_no_total_node_count",
+        "initiative": "Initiative 1",
+        "description": "Test that no total node count is claimed or implied",
+        "test_logic": "",
+        "pass_criteria": "Populations C and D have no assigned values; Framework statement present; No total claimed",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_4_grade_documentation": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_4_grade_documentation",
+        "test_name": "test_4_grade_documentation",
+        "initiative": "Initiative 1",
+        "description": "Test that every quantitative claim has a grade and source",
+        "test_logic": "",
+        "pass_criteria": "Every quantitative claim has explicit grade and traced source",
+        "classification": "Grade D",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_5_re_basing_documented": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_5_re_basing_documented",
+        "test_name": "test_5_re_basing_documented",
+        "initiative": "Initiative 1",
+        "description": "Test that N re-basing from 32,000 to 26,586 is documented",
+        "test_logic": "",
+        "pass_criteria": "N re-basing fully documented with factor and rationale; previous N=32,000 identified as addrman sample, not node count",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      }
+    },
+    "Initiative 2": {
+      "test_1_classification_system": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_1_classification_system",
+        "test_name": "test_1_classification_system",
+        "initiative": "Initiative 2",
+        "description": "Verify every section has classification (Observed/Reconstructed/Estimated)",
+        "test_logic": "",
+        "pass_criteria": "All quantitative claims have explicit classification; classification system used consistently; no section without classification",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_2_016_044_issue_preserved": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_2_016_044_issue_preserved",
+        "test_name": "test_2_016_044_issue_preserved",
+        "initiative": "Initiative 2",
+        "description": "Verify the 0.16\u21920.44 issue is preserved as open, not resolved",
+        "test_logic": "",
+        "pass_criteria": "Issue documented with full analysis; N re-basing factor correctly computed; remaining factor acknowledged; status explicitly PRESERVED OPEN; no false resolution claimed",
+        "classification": "Observed (issue documented)",
+        "unresolved_issues": [
+          "0.16\u21920.44 SCCR reconciliation"
+        ],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_3_era_categories_complete": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_3_era_categories_complete",
+        "test_name": "test_3_era_categories_complete",
+        "initiative": "Initiative 2",
+        "description": "Verify all three era categories are present and properly classified",
+        "test_logic": "",
+        "pass_criteria": "All three era categories present; each has valid classification (Observed/Reconstructed/Estimated); no category misclassified",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_4_formula_documentation": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_4_formula_documentation",
+        "test_name": "test_4_formula_documentation",
+        "initiative": "Initiative 2",
+        "description": "Verify SCCR formula and L_net formula are documented",
+        "test_logic": "",
+        "pass_criteria": "SCCR formula documented; L_net formulas (both current and historical series) documented; all canonical constants documented with sources",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_5_era_reconstruction_methodology": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_5_era_reconstruction_methodology",
+        "test_name": "test_5_era_reconstruction_methodology",
+        "initiative": "Initiative 2",
+        "description": "Verify era reconstruction methodology is documented (5 steps)",
+        "test_logic": "",
+        "pass_criteria": "All 5 steps documented; each step has description; classification system referenced in methodology",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      }
+    },
+    "Initiative 3": {
+      "test_1_subsidy_schedule_exact": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_1_subsidy_schedule_exact",
+        "test_name": "test_1_subsidy_schedule_exact",
+        "initiative": "Initiative 3",
+        "description": "Verify subsidy schedule matches exact Bitcoin protocol halving events",
+        "test_logic": "",
+        "pass_criteria": "subsidy_btc: 50 to 25 to 12.5 to 6.25 to 3.125 across 5 halving periods; next halving 2028 -> 1.5625 BTC; block heights 210000; 420000; 630000; 840000; 1050000",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [
+          "Halving period classification continuity"
+        ],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_2_fee_rate_vs_revenue_classification": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_2_fee_rate_vs_revenue_classification",
+        "test_name": "test_2_fee_rate_vs_revenue_classification",
+        "initiative": "Initiative 3",
+        "description": "Verify fee rates classified as rates, not realized revenue; limitations documented",
+        "test_logic": "",
+        "pass_criteria": "fee rates classified as Observed rates with explicit != revenue note; ~1 month data limitation; 2009 fee data classified as Estimated; no claim of historical fee revenue",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [
+          "Fee rate \u2260 realized miner revenue operationalization"
+        ],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_3_classification_system_complete": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_3_classification_system_complete",
+        "test_name": "test_3_classification_system_complete",
+        "initiative": "Initiative 3",
+        "description": "Verify every quantitative claim has classification (Observed/Reconstructed/Estimated)",
+        "test_logic": "",
+        "pass_criteria": "All quantitative claims have explicit classification; classification system used consistently; no section without classification",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_4_revenue_profit_boundary": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_4_revenue_profit_boundary",
+        "test_name": "test_4_revenue_profit_boundary",
+        "initiative": "Initiative 3",
+        "description": "Verify revenue != profit boundary explicitly stated with cost categories",
+        "test_logic": "",
+        "pass_criteria": "Critical statement 'Miner revenue != miner profit' present; 5 cost categories listed; no profitability claimed without cost data",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [
+          "Fee rate \u2260 realized miner revenue operationalization",
+          "Revenue \u2260 profit boundary operationalization"
+        ],
+        "version": "1.0.0",
+        "generated_at": ""
+      },
+      "test_5_halving_blockheights": {
+        "schema": "bsahi.validation-test/1",
+        "test_id": "test_5_halving_blockheights",
+        "test_name": "test_5_halving_blockheights",
+        "initiative": "Initiative 3",
+        "description": "Verify halving periods use block heights as canonical boundaries",
+        "test_logic": "",
+        "pass_criteria": "5 halving periods with correct block height boundaries; H0-H4 completed; H5 future (2028+); subsidy values 50 to 25 to 12.5 to 6.25 to 3.125 to 1.5625",
+        "classification": "Observed/Reconstructed/Estimated",
+        "unresolved_issues": [
+          "Halving period classification continuity"
+        ],
+        "version": "1.0.0",
+        "generated_at": ""
+      }
+    }
+  },
+  "tests_by_classification": {
+    "Observed": 0,
+    "Reconstructed": 0,
+    "Estimated": 0,
+    "Grade A": 0,
+    "Grade B": 0,
+    "Grade C": 0,
+    "Grade D": 1
+  },
+  "unreserved_questions": [
+    {
+      "issue": "0.16\u21920.44 SCCR reconciliation",
+      "description": "N re-basing (32,000\u219226,586, +20.4%) accounts for only ~44% of the 0.44/0.16 = 2.75x movement; remaining ~56% has unidentified source inputs",
+      "initiatives_related": [
+        "Initiative 2"
+      ],
+      "status": "PRESERVED OPEN \u2014 cannot be resolved without source input reconciliation",
+      "resolution_requirement": "Source input data reconciliation required"
+    },
+    {
+      "issue": "Fee rate \u2260 realized miner revenue operationalization",
+      "description": "How to consistently distinguish fee rates (sat/vB) from realized transaction fees in practice; current infrastructure has fee rates but not per-block transaction totals",
+      "initiatives_related": [
+        "Initiative 3"
+      ],
+      "status": "DEFINED AND DOCUMENTED \u2014 correction integrated into methodology",
+      "resolution_requirement": "None needed \u2014 correction is documented and classified"
+    },
+    {
+      "issue": "Revenue \u2260 profit boundary operationalization",
+      "description": "How to consistently communicate that miner revenue is gross income before expenses; 5 cost categories identified but not all publicly observable per block",
+      "initiatives_related": [
+        "Initiative 3"
+      ],
+      "status": "DEFINED AND DOCUMENTED \u2014 disclaimer integrated into methodology",
+      "resolution_requirement": "None needed \u2014 disclaimer is documented and explicit"
+    },
+    {
+      "issue": "Historical SCCR series 2009\u20132028 completeness",
+      "description": "Building a complete historical SCCR series from genesis to present; only 95 Observed entries from 2026 available; earlier periods classified as Reconstructed or Estimated",
+      "initiatives_related": [
+        "Initiative 2"
+      ],
+      "status": "IN PROGRESS \u2014 methodology established; data gaps identified",
+      "resolution_requirement": "Additional data collection and era-appropriate constant determination"
+    }
+  ],
+  "test_template": {
+    "schema": "bsahi.validation-test/1",
+    "test_id": "",
+    "test_name": "",
+    "initiative": "",
+    "description": "",
+    "test_logic": "",
+    "pass_criteria": "",
+    "classification": "",
+    "unresolved_issues": [],
+    "version": "1.0.0",
+    "generated_at": ""
+  },
+  "classification_vocabulary": "Observed/Reconstructed/Estimated"
+}

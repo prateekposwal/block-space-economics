@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.bsahi.site-health</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/node</string>
+        <string>/Users/prateekposwal/block-space-economics/tools/agents/20-site-health-agent.js</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/prateekposwal/block-space-economics</string>
+    <key>StartInterval</key>
+    <integer>900</integer>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/Users/prateekposwal/block-space-economics/captured-data/site-health.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/prateekposwal/block-space-economics/captured-data/site-health.err.log</string>
+</dict>
+</plist>

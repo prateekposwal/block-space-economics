@@ -1,0 +1,48 @@
+{
+  "schema": "bsahi.validation-cost/1",
+  "layer": "observed",
+  "generated_at": "2026-12-27T01:51:56.682664+00:00",
+  "source": "local Bitcoin Core debug.log UpdateTip wall-clock timings during a full -reindex (single machine, first-party)",
+  "hardware": {
+    "model": "MacBookAir10,1",
+    "cpu": "Apple M1",
+    "cores": "8",
+    "mem_gb": 8.6
+  },
+  "pass": {
+    "start_utc": "2026-11-03T15:39:54+00:00",
+    "end_utc": "2026-12-13T20:31:27+00:00",
+    "from_height": 974399,
+    "to_height": 980028,
+    "blocks": 5629,
+    "txs": 22417075,
+    "wall_seconds": 3473493,
+    "blocks_per_sec": 0.002,
+    "ms_per_block": 617071.061,
+    "still_reindexing": false
+  },
+  "by_era": [
+    {
+      "era": "2026",
+      "blocks": 5629,
+      "wall_seconds": 3473493,
+      "height_from": 974399,
+      "height_to": 980028,
+      "txs": 22417075,
+      "blocks_per_sec": 0.002,
+      "ms_per_block": 617071.061,
+      "tx_per_sec": 6.5,
+      "us_per_tx": 154948.54,
+      "cost_index_vs_base": 1.0
+    }
+  ],
+  "cost_index_base_era": "2026",
+  "resources": [],
+  "caveats": [
+    "Single machine and disk: one hardware sample, not the network average.",
+    "A -reindex is not live validation (no gossip/relay/parallel validation).",
+    "Early eras include reindex startup and coins-cache flush overhead; treat the first era as anomalous and read RELATIVE movement across eras.",
+    "UpdateTip timestamps are second-granular.",
+    "Measured node-side cost \u2014 the cost side of the SCCR/VCI thesis, otherwise modelled."
+  ]
+}

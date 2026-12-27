@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="The Bitcoin fee market prices congestion (inclusion in the next block) but not permanence (lifetime storage in every full node&#x27;s blockchain history). This note ">
+<meta property="og:title" content="UTXO Storage Cost Model — Research Note">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/utxo_cost_note">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/utxo_cost_note">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"UTXO Storage Cost Model \u2014 Research Note","item":"https://bitcoinsahi.com/research/utxo_cost_note"}]}
+</script>
+<title>UTXO Storage Cost Model — Research Note — BSAHI Research</title>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"UTXO Storage Cost Model \u2014 Research Note","name":"UTXO Storage Cost Model \u2014 Research Note","url":"https://bitcoinsahi.com/research/utxo_cost_note","mainEntityOfPage":"https://bitcoinsahi.com/research/utxo_cost_note","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","about":["Bitcoin","block space","fee market","storage cost"],"datePublished":"2026-07-28","dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>UTXO Storage Cost Model — Research Note</h1>
+<p><strong>Project:</strong> Bitcoin Priority Oracle <strong>Phase:</strong> R2 — UTXO Cost Function <strong>Date:</strong> 2026-07-28</p>
+<hr>
+<h2>Summary</h2>
+<p>The Bitcoin fee market prices <strong>congestion</strong> (inclusion in the next block) but not <strong>permanence</strong> (lifetime storage in every full node&#x27;s blockchain history). This note quantifies the gap.</p>
+<p>A full Bitcoin node costs approximately <strong>$925/year</strong> to operate (hardware depreciation + bandwidth + electricity). At the current inscription rate of ~100K/month, each average 400-byte inscription adds ~0.45 GB/year of UTXO growth across the network. The modeled storage cost is <strong>≈1.93e-6 $/byte/year</strong> (1.925729e-6, marginal inscription attribution) — or roughly <strong>$0.0077 per inscription over a 10-year lifetime</strong>.</p>
+<p>Current inscription fees ($5–50) are 650–6,500× above the modeled storage cost, but they are a <strong>one-time congestion payment</strong>, not a recurring storage payment.</p>
+<hr>
+<h2>Cost Model Formula</h2>
+<pre><code>NodeCostPerYear = HW_depreciation + Bandwidth_annual + Electricity_annual
+
+CostPerBytePerYear = NodeCostPerYear / (UTXO_bytes_added_per_year)
+
+InscriptionStorageCost = CostPerBytePerYear * inscription_bytes * assumed_lifetime_years</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>HW_depreciation = $500 / 3 years = $166.67/yr</code></li>
+<li><code>Bandwidth_annual = $50/mo × 12 = $600/yr</code></li>
+<li><code>Electricity_annual = (150W × 24h × 365) / 1000 × $0.12/kWh = $157.68/yr</code></li>
+<li><code>UTXO_bytes_added_per_year = 400 bytes × 100,000 inscriptions × 12 = 480,000,000 bytes</code></li>
+</ul>
+<hr>
+<h2>Key Numbers</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Metric</th><th>Value</th></tr>
+<tr><td>Annual node cost (hardware)</td><td>$166.67</td></tr>
+<tr><td>Annual node cost (bandwidth)</td><td>$600.00</td></tr>
+<tr><td>Annual node cost (electricity)</td><td>$157.68</td></tr>
+<tr><td><strong>Total annual node cost</strong></td><td><strong>$924.35</strong></td></tr>
+<tr><td>UTXO growth from inscriptions</td><td>480 MB/yr (0.45 GB/yr)</td></tr>
+<tr><td><strong>Cost per byte per year</strong></td><td><strong>≈1.93e-6 $/byte/yr</strong> (1.925729e-6)</td></tr>
+<tr><td>Cost per inscription per year</td><td>$0.00077</td></tr>
+<tr><td><strong>Cost per inscription (10yr lifetime)</strong></td><td><strong>$0.0077</strong></td></tr>
+<tr><td>Cost for 100K inscriptions (10yr)</td><td>$770</td></tr>
+</table>
+</div>
+<hr>
+<h2>SegWit Weight Formula Impact</h2>
+<p>BIP-141 defines block weight as:</p>
+<pre><code>block_weight = base_size × 3 + total_size ≤ 4,000,000</code></pre>
+<p>This means:</p>
+<ul>
+<li><strong>Non-witness data:</strong> 4 weight units (WU) per byte</li>
+<li><strong>Witness data:</strong> 1 WU per byte</li>
+<li><strong>Ratio:</strong> 4:1 — witness data is 75% cheaper</li>
+</ul>
+<p>Inscriptions store data in the witness using <code>OP_FALSE OP_IF &lt;data&gt; OP_ENDIF</code>, benefiting from this discount. A 400-byte inscription&#x27;s data occupies only ~100 vbytes of block space. This means:</p>
+<ol>
+<li><strong>The marginal cost to include inscription data in a block is artificially low</strong> — the SegWit discount was designed to fix malleability, not to subsidize data storage.</li>
+<li><strong>The gap between congestion cost and storage cost is widened</strong> — the discount makes it cheap to write data, but every node must store the full (non-discounted) blockchain data long-term.</li>
+<li><strong>A data-conscious relay policy</strong> would need to account for the full byte cost, not the discounted vbyte cost, when assessing state impact.</li>
+</ol>
+<hr>
+<h2>Fee Market Comparison</h2>
+<div class="table-wrap">
+<table>
+<tr><th></th><th>Congestion pricing (current market)</th><th>Storage cost (modeled)</th></tr>
+<tr><td>What it prices</td><td>Space in next block (~10 min)</td><td>Lifetime storage in every node</td></tr>
+<tr><td>Inscription fee</td><td>$5–$50 (one-time)</td><td>$0.0077 (10yr)</td></tr>
+<tr><td>Payer</td><td>Sender (once)</td><td>All future node operators (long-term)</td></tr>
+<tr><td>Market mechanism</td><td>Competitive fee auction</td><td>None — unpriced externality</td></tr>
+<tr><td>Orders of magnitude</td><td>6–7× higher per tx</td><td>—</td></tr>
+</table>
+</div>
+<p><strong>Key observation:</strong> The current fee market is functioning well for congestion, but there is no mechanism for storage cost recovery. Even if the absolute numbers are small today, the externality scales with inscription volume. At 10× current rates (1M inscriptions/mo), the annual storage externality reaches ~$92K/yr across the network.</p>
+<hr>
+<h2>Open Questions</h2>
+<ol>
+<li><strong>Is the externality economically significant?</strong> At current volumes, the modeled storage cost per inscription is small ($0.0077 over 10yr). But UTXO set growth compounds, and nodes are not compensated for carrying historical state.</li>
+<li><strong>Do node operators run pruned nodes?</strong> If most nodes prune, they don&#x27;t bear the full UTXO set cost. However, archival nodes and miners validating new blocks do carry the full set. The distribution matters.</li>
+<li><strong>Should SegWit&#x27;s discount be revisited for data transactions?</strong> The 4:1 witness discount was designed for signature data (malleability fix), not arbitrary data storage. A state-conscious relay policy might treat witness data differently than script data.</li>
+<li><strong>What would a storage cost oracle look like?</strong> Any oracle would need to estimate node costs, UTXO growth rates, and projected lifetimes — all noisy parameters. The model is useful for directional insight but not for precise fee setting.</li>
+<li><strong>Is the externality better addressed by UTXO-aware relay policy than by protocol change?</strong> Direction A from the TODO (state-density multipliers on <code>minrelaytxfee</code>) could work without a soft fork, by giving node operators a configurable tool to price state impact at the relay layer.</li>
+</ol>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

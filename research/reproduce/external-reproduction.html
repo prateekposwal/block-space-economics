@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>External Reproduction — Bitcoin Resource Accounting</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<style>body{font-family:-apple-system,sans-serif;max-width:820px;margin:0 auto;padding:2rem 1.25rem;line-height:1.6;color:#1d2733}
+h1{font-size:1.6rem} h2{font-size:1.3rem} h3{font-size:1.1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #d0d7de;padding:6px 10px;text-align:left;font-size:.9rem}
+th{background:#f6f8fa} pre{background:#f6f8fa;padding:1rem;overflow-x:auto;border-radius:6px}
+blockquote{border-left:3px solid #d4933a;margin:0;padding-left:1rem;color:#444}
+a{color:#b3541e} .back{font-size:.85rem}</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://bitcoinsahi.com/research/reproduce/external-reproduction">
+<meta name="description" content="How to reproduce the Storage Cost Coverage Ratio (SCCR) yourself: the frozen input capture, the Python, C and JS implementations, and the expected result.">
+</head><body>
+<p class="back"><a href="/research/">← Research</a></p>
+<h1>External Reproduction Log</h1>
+<p><strong>Status: in progress.</strong> The kit reproduces from a clean clone — that has been verified twice, most recently against the 2026-09-16 frozen snapshot. An actual external reproducer has not run it yet. Sending that one message is the last human step, and it is Prateek&#x27;s to take.</p>
+<h2>Read this first: the re-base</h2>
+<p>Every SCCR figure in the historical rows below was produced <em>before</em> the Phase-C node-count re-base on 2026-09-17 (N 32,000 → 26,586). SCCR is inverse-linear in N, so the same runs now read <strong>1.2036×</strong> higher: the frozen capture that logged 0.240641 now returns 0.289645.</p>
+<p>The rows are left exactly as they were written — they are the record of what those runs produced at the time. The numbers to reproduce <em>today</em> are in the &quot;Reference result&quot; section below.</p>
+<hr>
+<h2>Reference result (the current contract)</h2>
+<p>From the frozen snapshot of 2026-09-16 — 155 blocks, heights 967,138→967,292, model-spec v2.1.1, N = 26,586, L_net $4,675.65/block:</p>
+<p><strong>avg 0.2896 · min 0.0590 · max 1.2948 · 152 of 155 below 1× (98.1%)</strong></p>
+<div class="table-wrap">
+<table>
+<tr><th>Path tested</th><th>Result</th></tr>
+<tr><td><code>bash research/reproduce/cross_check.sh</code></td><td>Pass — JS, Python and C agree to 1e-6</td></tr>
+<tr><td><code>python3 tools/research/reproduce.py</code></td><td>Pass — exit 0, reads the frozen input by default, prints avg 0.2896</td></tr>
+<tr><td><code>gcc -O2 -o reproduce_sccr reproduce_sccr.c -lm</code></td><td>Pass — compiles clean on macOS, agrees</td></tr>
+<tr><td>Input</td><td>Committed and versioned in <code>input/fee_history_capture.json</code>; no database needed</td></tr>
+<tr><td>Determinism</td><td><code>git status</code> stays clean after every run</td></tr>
+</table>
+</div>
+<p>The kit reads N from <code>model-spec.json</code>, so a fresh clone reproduces this value with no edits. The SCCR on the live dashboard is a different, daily-refreshed reading — see <code>/data/sccr.json</code>.</p>
+<hr>
+<h2>Clean-clone verification, 2026-09-16</h2>
+<p>The 2026-08-02 capture was never committed, and the GitHub Actions pipeline used to refresh the kit input in place — so the documented 0.2186 could not be reached from a clean clone. Fixed at the root: the pipeline no longer writes into <code>research/reproduce/input/</code>; live refreshes go to <code>captured-data/sccr-live/</code>. After that change, a fresh clone reproduces the current numbers (table above).</p>
+<hr>
+<h2>Historical record: the 2026-08-03 fresh-clone simulation</h2>
+<p>This was the first run, against the original 171-block snapshot (heights 960,562→960,732). It logged <strong>avg 0.2186</strong>, which is the pre-re-base value for that input. That specific input file was later superseded; the rows are kept as the log of what the simulation found.</p>
+<p>The method was a plain fresh clone into a clean temp directory, following only the published instructions — <code>README.md</code> (&quot;Reproduce in 30 seconds&quot;) and <code>research/reproduce/README.md</code> (&quot;Run all three&quot;). No insider knowledge, no extra files.</p>
+<div class="table-wrap">
+<table>
+<tr><th>Path tested</th><th>Result</th></tr>
+<tr><td><code>python3 tools/research/reproduce.py</code></td><td>Pass — avg 0.2186, min 0.0584, max 0.8320, 171/171 below 1×</td></tr>
+<tr><td><code>bash research/reproduce/cross_check.sh</code></td><td>Pass — JS, Python and C agree (avg 0.218605), verdict: all three agree</td></tr>
+<tr><td><code>gcc -O2 -o reproduce_sccr reproduce_sccr.c -lm</code></td><td>Pass — compiles clean on macOS</td></tr>
+<tr><td>Python 3.9 (system, no pip)</td><td>Works — stdlib only for the compute; the chart is skipped if matplotlib is absent</td></tr>
+<tr><td>Input</td><td>171 entries, committed to <code>input/fee_history_capture.json</code></td></tr>
+<tr><td>Node</td><td>Works from a clone</td></tr>
+<tr><td>Re-test against the live repo at <code>59573b0</code></td><td>Pass — all three agree, working tree clean afterwards</td></tr>
+</table>
+</div>
+<h3>What the simulation caught</h3>
+<p>Three defects that a stranger would have hit, all fixed and committed:</p>
+<ol>
+<li><strong>The C binary was missing from clones.</strong> <code>cross_check.sh</code> called <code>./research/reproduce/reproduce_sccr</code>, but the binary is gitignored, so anyone following &quot;Run all three&quot; got <code>No such file or directory</code> and an exit code of 1. The script now compiles the C source when the binary is absent.</li>
+<li><strong>Scary sqlite errors in the JS step.</strong> In frozen-input mode, <code>storage-ratio.js</code> still ran database queries (<code>no such table: block_stats / research_findings</code>) and overwrote the committed report file. Frozen-input mode is now fully database-free and writes no files; the live-database behaviour is unchanged.</li>
+<li><strong>Heights were present but unsorted.</strong> A stranger checking the contiguous set got <code>False</code> even though all 171 heights were there. The capture file is now in ascending order. The computation is order-invariant, so the values did not change.</li>
+</ol>
+<hr>
+<h2>What to send</h2>
+<ul>
+<li><strong>Repository:</strong> https://github.com/prateekposwal/block-space-economics (public; live at bitcoinsahi.com)</li>
+<li><strong>Protocol:</strong> <code>research/reproduce/README.md</code> → <em>External reproduction protocol (3 steps)</em></li>
+<li><strong>Input:</strong> <code>research/reproduce/input/fee_history_capture.json</code></li>
+<li><strong>Expected output:</strong> avg <strong>0.2896</strong>, min 0.0590, max 1.2948, 152 of 155 below 1×</li>
+<li><strong>Message to send:</strong> <code>research/reproduce/recruit-message.md</code> (copy-paste ready)</li>
+</ul>
+<h2>The remaining step</h2>
+<p>An uninvolved person has to run the three-step protocol. Two gates sit in front of the outreach, and both are Prateek&#x27;s:</p>
+<ol>
+<li><strong>The preprint is not live yet.</strong> The community venues on the outreach list (Optech, Delving, bitcoin-dev, Chaincode, r/BitcoinEngineering) are sequenced after a preprint URL exists, and arXiv is waiting on Prateek&#x27;s account, ORCID and licence.</li>
+<li><strong>The publisher uses Prateek&#x27;s Nostr key.</strong> Posting through <code>tools/marketing/publisher.js</code> would speak in his name, which is not something to do automatically.</li>
+</ol>
+<p><strong>What Prateek does (about 5 minutes):</strong> open <code>research/reproduce/recruit-message.md</code>, copy it into an email or DM to one person — a friend, a colleague, anyone technically literate — and send it. Then record the reply below.</p>
+<h2>Result table</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Reproducer</th><th>Environment</th><th>Result</th><th>Notes</th></tr>
+<tr><td>Prateek (reference run)</td><td>macOS; Python 3.9 + Node + gcc</td><td>0.2896</td><td>The published numbers; confirmed by the 2026-09-16 clean-clone verification</td></tr>
+<tr><td>External #1</td><td>pending</td><td>pending</td><td></td></tr>
+<tr><td>External #2</td><td>pending</td><td>pending</td><td></td></tr>
+<tr><td>External #3</td><td>pending</td><td>pending</td><td></td></tr>
+</table>
+</div>
+<h2>Three outcomes, not two</h2>
+<p>An external run lands in exactly one of these. The middle one matters: reproducing the number while disagreeing with the framing is a successful reproduction, not a failed one. The disagreement is scientific feedback about a documented assumption (working-paper §7.1).</p>
+<div class="table-wrap">
+<table>
+<tr><th>Outcome</th><th>Meaning</th><th>Effect on the milestone</th></tr>
+<tr><td>Reproduced</td><td>Number matches from a clean clone</td><td>Milestone met</td></tr>
+<tr><td>Reproduced, with a framing objection</td><td>Number matches, but the reproducer disputes a documented assumption (C = $925/yr bundling, T = 10 years, storage-as-first-resource, the externality reading)</td><td>Milestone met — the objection goes to the community-feedback triage, not the failure column</td></tr>
+<tr><td>Failed to reproduce</td><td>Materially different number from a clean clone, not reconciled</td><td>Milestone not met — submission stays blocked until the discrepancy is explained</td></tr>
+</table>
+</div>
+<p><strong>Recording rule:</strong> a correctly reproduced number meets the milestone even if the reproducer challenges the assumptions. The objection is logged as feedback.</p>
+<h2>Wording</h2>
+<p>Say &quot;independently reproduced by external participants following the published reproduction protocol&quot;. Do not say &quot;externally verified&quot;.</p>
+<h2>Detail row (fill when a result lands)</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Date</th><th>Reproducer</th><th>Language/Env</th><th>Avg SCCR</th><th>Min</th><th>Max</th><th>Below 1×</th><th>Per-block max dev</th><th>Verdict</th></tr>
+<tr><td>pending</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+</div>
+<h2>When to stop polishing and submit</h2>
+<p>The milestone is met when an external participant replies with the equivalent of &quot;I cloned it, ran one command, and got 0.2896&quot; — an uninvolved human confirming the published numbers from a clean clone.</p>
+<p>When that reply arrives, the submission gate opens: stop polishing and submit. Record the reply here (quote, date, reproducer — anonymous is fine), then submit.</p>
+<p>Two clarifications:</p>
+<ul>
+<li>A reproducer who confirms the number but disputes a documented assumption has still met the milestone. Log the objection in the community-feedback triage (<code>research/community-review-plan.md</code> §4 → <code>research/community-feedback.md</code>) and fold it into the next revision. It does not block submission.</li>
+<li>A reproducer who cannot reproduce the number — materially different result, unreconciled — blocks submission until it is explained. That is falsifier 1 of working-paper §7.1.</li>
+</ul>
+<p>Until a reproduction-of-the-number reply lands, the gate stays closed.</p>
+<p><strong>Recruit assets (2026-08-03):</strong> <code>recruit-message.md</code> · personalized variants <code>recruit-message-personalized.md</code> · verified contact list <code>external-reproducer-contacts.md</code> (8 verified channels; no fabricated emails).</p>
+<hr>
+<p><em>Bitcoin Sahi Research — external reproduction log. Working paper v2.2.0, model-spec v2.1.1. Simulation and fixes 2026-08-03; re-based 2026-09-17.</em></p>
+</body></html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BSAHI Privacy Policy — how we handle beta registration data, research data, and what we collect.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="BSAHI — Privacy">
+<meta property="og:url" content="https://bitcoinsahi.com/privacy">
+<link rel="canonical" href="https://bitcoinsahi.com/privacy">
+<title>BSAHI — Privacy Policy</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);line-height:1.8}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 24px}
+.header-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{padding:6px 12px;font-size:.8rem;color:var(--muted);text-decoration:none;border-radius:6px}
+.nav a:hover{color:var(--fg);background:var(--surface-muted)}
+.container{max-width:900px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:2rem;font-weight:600;margin-bottom:8px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:30px}
+h2{color:var(--fg);font-size:1.15rem;margin:28px 0 10px}
+p{color:var(--muted);margin-bottom:14px}
+ul{color:var(--muted);padding-left:22px;margin-bottom:14px}
+li{margin-bottom:8px}
+.updated{color:var(--muted);font-size:.82rem;border-top:1px solid var(--border);padding-top:20px;margin-top:40px}
+a{color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-size:.8rem;color:var(--muted)}
+</style>
+<script src="/js/beta-nav.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+  /* legacy aliases (pages migrated from the old token scheme) */
+  --card:var(--surface); --border:var(--line); --fg:var(--ink); --muted:var(--ink-2);
+  --gold:var(--accent-ink); --blue:var(--info); --green:var(--ok); --red:var(--err);
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+  <h1>BSAHI Privacy Policy</h1>
+  <p class="sub">Effective: 2026-08-11. What we collect, why, and how it's handled.</p>
+
+  <h2>1. What we collect</h2>
+  <ul>
+    <li><strong>Beta registration</strong>: your name, email address, and chosen product, provided when you register.</li>
+    <li><strong>Public research data</strong>: Bitcoin network data (fees, mempool, blocks) from public sources and our own Bitcoin Core node. This is not personal data.</li>
+    <li><strong>Usage signals</strong>: when you use the beta products (e.g., widget fetches), basic technical data (page views, timestamps) may be collected for service operation.</li>
+  </ul>
+
+  <h2>2. Why we collect it</h2>
+  <ul>
+    <li>To manage the beta's 100-user cap and your six-month free access.</li>
+    <li>To issue and verify your beta access key.</li>
+    <li>To operate, improve, and secure the products.</li>
+    <li>To contact you about your beta access and product updates.</li>
+  </ul>
+
+  <h2>3. How we store it</h2>
+  <ul>
+    <li>Beta registration data is stored in <code>data/beta-users.json</code> in the public BSAHI repository.</li>
+    <li><strong>Note:</strong> because the beta uses GitHub Issues for registration and the public repository for its data record, registration details (name and email) are visible in the public repository and on the public GitHub issue you create. By registering, you acknowledge this.</li>
+    <li>The research data is published openly as part of the research platform.</li>
+  </ul>
+
+  <h2>4. What we don't do</h2>
+  <ul>
+    <li>We don't sell your personal data.</li>
+    <li>We don't use your email for marketing unrelated to the beta without your consent.</li>
+    <li>We don't collect payment information (the beta is free, no card required).</li>
+  </ul>
+
+  <h2>5. Sharing</h2>
+  <p>We don't share your personal data with third parties except: (a) as needed to operate the beta (e.g., GitHub for the issue-based registration), or (b) where required by law.</p>
+
+  <h2>6. Your choices</h2>
+  <ul>
+    <li>You may request deletion of your beta registration by emailing <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</li>
+    <li>You may stop using the beta at any time.</li>
+  </ul>
+
+  <h2>7. Contact</h2>
+  <p>For privacy questions: <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</p>
+
+  <p class="updated">Last updated: 2026-08-11.</p>
+</div>
+
+<footer>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy · <a href="/terms" style="color:var(--muted)">Terms</a> · <a href="/privacy" style="color:var(--muted)">Privacy</a> · <a href="/about">About</a></footer>
+</body>
+</html>

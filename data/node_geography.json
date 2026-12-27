@@ -1,0 +1,122 @@
+{
+  "schema": "bsahi.node-geography/1",
+  "layer": "observed",
+  "generated_at": "2026-12-27T00:02:02.557875+00:00",
+  "source": "btcnodes.io crawler aggregates: /api/v1/snapshots/latest/?field=top and ?field=coordinates (crawler ~2x/day)",
+  "snapshot_ts": 1798327682,
+  "latest_height": 981753,
+  "network_class": {
+    "reachable_nodes": 23527,
+    "validated_nodes": 6560,
+    "total_nodes": 23197,
+    "tor": 11848,
+    "i2p": 4793,
+    "overlay": 16641,
+    "clearnet_top_asns_sum": 2048,
+    "overlay_share_pct": 71.74,
+    "tor_share_pct": 51.08,
+    "note": "Overlay = Tor + I2P: nodes that announce NO location. Clearnet count is only the sum of the top ASNs shown, a lower bound on clearnet nodes (the tail is not listed)."
+  },
+  "top_asns": [
+    [
+      "AS24940",
+      659
+    ],
+    [
+      "AS16276",
+      327
+    ],
+    [
+      "AS7922",
+      236
+    ],
+    [
+      "AS7018",
+      179
+    ],
+    [
+      "n/a",
+      174
+    ],
+    [
+      "AS14061",
+      164
+    ],
+    [
+      "AS701",
+      157
+    ],
+    [
+      "AS3320",
+      152
+    ]
+  ],
+  "top_user_agents": [
+    [
+      "/Satoshi:32.1.0/",
+      43.7,
+      981753
+    ],
+    [
+      "/Satoshi:31.1.0/",
+      7.04,
+      981753
+    ],
+    [
+      "/Satoshi:29.3.0/Knots:20260507/",
+      4.1,
+      981753
+    ],
+    [
+      "/Satoshi:31.0.0/",
+      3.75,
+      981753
+    ],
+    [
+      "/Satoshi:29.2.0/",
+      3.59,
+      981753
+    ],
+    [
+      "/Satoshi:26.0.0/",
+      2.62,
+      981753
+    ],
+    [
+      "/Satoshi:29.3.0/",
+      2.47,
+      981753
+    ],
+    [
+      "/Satoshi:28.1.0/",
+      2.46,
+      981753
+    ],
+    [
+      "/Satoshi:31.2.0/",
+      2.41,
+      981753
+    ],
+    [
+      "/Satoshi:29.0.0/",
+      2.13,
+      981753
+    ]
+  ],
+  "geography": {
+    "unique_coordinate_pairs": 3049,
+    "unique_pairs_share_pct": 13.14,
+    "region_counts": {
+      "North America": 1444,
+      "Europe": 1235,
+      "Asia": 190,
+      "Oceania": 76,
+      "South America": 67,
+      "Africa": 27,
+      "Other/unknown": 10
+    },
+    "region_method": "coarse lat/lon boxes over unique coordinate pairs; approximate",
+    "note": "btcnodes returns UNIQUE [lat,lon] pairs, not per-node rows: nodes collocated in one city/datacenter count ONCE, so region_counts are distinct locations, not node counts. Only clearnet nodes carry coordinates; Tor/I2P are locationless by design."
+  },
+  "note": "Reachable = answered a bitcoin handshake (LISTENING nodes). Nodes behind NAT/non-listening are invisible to every crawler, so every count here is a FLOOR, never the network's true size."
+}

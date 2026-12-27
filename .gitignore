@@ -1,0 +1,101 @@
+*.DS_Store
+*.db
+*.sqlite
+*.sqlite-journal
+node_modules
+.env
+.env.*
+credentials*
+secret*
+captured-data/backfill/*.json
+captured-data/tracker/*.json
+captured-data/btc-rpc/*.json
+.DS_Store
+.vercel
+profiles/
+sessions/
+relay-data/
+captured-data/post-log.json
+
+# Secrets + runtime DB — keep local only, never push
+captured-data/nostr-key.json
+captured-data/bsahi.db
+captured-data/keys/
+
+# Legacy pre-M3 capture snapshots — regenerable, never commit
+captured-data/2026-*.json
+captured-data/backfill/2026-*/
+captured-data/tracker/2026-*/
+captured-data/btc-rpc/2026-*/
+
+# Spool runtime state — live local state, NOT artifacts (schemas.json IS kept)
+captured-data/spool/queue.jsonl
+captured-data/spool/acks.jsonl
+captured-data/spool/leases.jsonl
+captured-data/spool/history.jsonl
+captured-data/spool/dead-letter.jsonl
+captured-data/spool/corrupt.log
+captured-data/spool/spool-meta.json
+captured-data/spool/ingested.log
+captured-data/spool/schema-violations.log
+captured-data/spool/cursors/
+captured-data/spool/index/
+captured-data/spool/tmp/
+
+# Runtime state written by 24/7 launchd agents — live local state, not artifacts
+captured-data/engagement.log
+captured-data/ops-health.json
+captured-data/ops-health.log
+captured-data/ops-health.out.log
+captured-data/ops-health.err.log
+captured-data/site-health.json
+captured-data/site-health.log
+captured-data/site-health.out.log
+captured-data/site-health.err.log
+captured-data/snapshot.out.log
+captured-data/snapshot.err.log
+captured-data/orchestrator-heartbeat.json
+captured-data/orchestrator.log
+captured-data/orchestrator.err.log
+captured-data/orchestrator.pid
+captured-data/alert-dispatcher-state.json
+captured-data/web-snapshot-state.json
+captured-data/report-agent-state.json
+
+# Reproduction kit compiled artifacts (source is canonical)
+research/reproduce/reproduce_sccr
+
+# Regenerable runtime reports (agents own these)
+reports/marketing/queue/
+reports/architect/
+reports/data-engineering/daily-*.md
+reports/research/2026-*.md
+reports/research/storage-ratio-2026-*.md
+captured-data/monitor-error-history.pre-fix.bak.json
+reports/digest/reddit-2026-*.md
+.env.local
+
+# Secrets (never committed)
+.env.local
+
+# Runtime state (agents own these; canonical store = GitHub Releases dataset snapshot)
+captured-data/*.json
+captured-data/*.log
+captured-data/*.state
+captured-data/spool/
+captured-data/btc-rpc/
+captured-data/staging/
+captured-data/__pycache__/
+tools/alerts.json
+tools/fee_forecast.json
+tools/monte_carlo_output.json
+# Beta roster (data/beta-users.json) is tracked but PII-FREE: it stores only a
+# SHA-256 hash of each access key — no email, name, or raw key. The private PII
+# ledger lives in private/ and is never committed or deployed.
+private/
+data/roi.json
+
+# Local-only admin + launchd secrets — never public
+local-admin.html
+com.bsahi.de-server.plist
+__pycache__/

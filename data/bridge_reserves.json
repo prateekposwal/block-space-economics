@@ -1,0 +1,260 @@
+{
+  "schema": "bsahi.bridge-reserves/1",
+  "layer": "observed",
+  "generated_at": "2026-12-27T01:51:55.130418+00:00",
+  "source": "Bitcoin custody balances measured via Esplora; token supply via eth_call totalSupply() across independent public RPCs. Custodian address lists are the issuers' published disclosures.",
+  "method": "backing_ratio = measured BTC reserves / token supply. Both exploit families drive the ratio below 1: a custody drain lowers the numerator, an unbacked mint raises the denominator.",
+  "scope": "Solvency/backing monitor. It observes the CONSEQUENCE of an unbacked mint (supply detaching from reserves), not the contract bug. It cannot see the mint itself, which happens on another chain.",
+  "bands": {
+    "ok": 0.999,
+    "watch": 0.98,
+    "supply_step_alert_pct": 5.0
+  },
+  "wrappers": [
+    {
+      "id": "wbtc",
+      "name": "Wrapped BTC (WBTC)",
+      "layer": "observed",
+      "kind": "reserve_backed",
+      "token": {
+        "chain": "ethereum",
+        "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+        "decimals": 8
+      },
+      "supply_tokens": 117484.62297102,
+      "supply_breakdown": null,
+      "supply_sources_agreeing": 2,
+      "supply_sources_errors": {
+        "https://eth-mainnet.public.blastapi.io": "FetchError",
+        "https://1rpc.io/eth": "RuntimeError",
+        "https://eth.merkle.io": "FetchError"
+      },
+      "supply_snapshot_prev": 117484.62297102,
+      "supply_change_pct": 0.0,
+      "reserves_btc_confirmed": 3.5056,
+      "reserves_btc_unconfirmed": 0.0,
+      "reserves_btc_measured": 3.5056,
+      "custody_addresses": [
+        {
+          "address": "3PRCCQMdWwjEKy89iVdL8LouknsgygwWpL",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3NfBFZRgKfHVJy7rSTutZyGpa5M2GpRdwu",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3EmKqHZhXic3TymhuY8NLS7Bdk91erm4V7",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3QdyHj1i4y5CywEFWJ5PwoqGzDxGyJGPeb",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3MnCLWSq31hetgbVA1Xn1VxVVb31SPeSKa",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3HHLh4HSK8wj1w3YW9i4Chdnuybgadhpz1",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "31sW8NHLr9MELRdoGPWrEk6wBd1pj2uzkB",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "36jGhq48YgvjJWtEpqrc57QzXcBJQyCsS7",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "36ZsF5YgJDW25eZKS6gnZMqW4gr6wv9xp1",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3KWe9k7TG2j7xNw8BP9YHXBeHy1knC1xGS",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3ARRJS9VNVkMdiESpxq2AGfpZUQRUvdGgd",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3FDtvkk7hpZq5GuEJxt3Ps95vjtdDEfJ4T",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "36h9DtMdqYWTxSg1yys2exZPFQoQXv8QRL",
+          "btc": 3.5056,
+          "unconfirmed_btc": 0.0,
+          "utxos": 2
+        },
+        {
+          "address": "31oMgrBjhbAr1ZZjFUFYfDT1ZYvx3Qp9qL",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3CDy1xZavmpd27jV6TZm5teH8U6hrdXRES",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3Muz5dT5EguQgTiXgQ1eqJYNkjjQuSMgsb",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3MkzCjZjodyaBXz7W8i9NTjduEdykdkd89",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "35bXvntqjj5LnEpRVqU9bLcAPtT9crggYj",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3PyK2LYBfYMUXsa8sMhTSHQZ8StQy3Xoz8",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        },
+        {
+          "address": "3FVsTChmR7WYgfnU3CAmrrD3kqmaRMaJCC",
+          "btc": 0.0,
+          "unconfirmed_btc": 0.0,
+          "utxos": 0
+        }
+      ],
+      "unmeasured_chains_btc": {
+        "solana": 104.83,
+        "tron": 99.84,
+        "kava": 76.3787,
+        "osmosis": 85.9553,
+        "bsc": 0.0,
+        "base": 0.005
+      },
+      "unmeasured_total_btc": 367.009,
+      "published_reserves_btc": 116511.9929,
+      "custody_coverage": 0.0,
+      "backing_ratio": 3e-05,
+      "backing_ratio_lower_bound": 3e-05,
+      "status": "INCOMPLETE_CUSTODY_LIST",
+      "flags": [
+        "CUSTODY_COVERAGE_0.0%",
+        "NO_SOLVENCY_VERDICT"
+      ],
+      "custody_source": "https://www.wbtc.network/transparency",
+      "note": "backing_ratio_lower_bound counts the unmeasured chains' published supply as real, so it is the conservative (solvency-safe) view. custody_coverage = measured reserves / the issuer's claimed total; below 1.0 the address list is incomplete and NO solvency verdict is issued, because a partial reserve fakes exactly the shortfall this tool exists to detect."
+    },
+    {
+      "id": "lbtc",
+      "name": "Liquid Bitcoin (L-BTC)",
+      "layer": "observed",
+      "kind": "supply_only",
+      "token": {
+        "chain": "liquid",
+        "address": "L-BTC",
+        "decimals": 8
+      },
+      "supply_tokens": 1122.55323981,
+      "supply_breakdown": {
+        "peg_in_amount": 19290.58082074,
+        "peg_out_amount": 18157.72438618,
+        "burned_amount": 10.30319475,
+        "peg_in_count": 118937,
+        "peg_out_count": 10503
+      },
+      "supply_sources_agreeing": 1,
+      "supply_sources_errors": {},
+      "supply_snapshot_prev": 1122.55323981,
+      "supply_change_pct": -0.0,
+      "reserves_btc_confirmed": 0.0,
+      "reserves_btc_unconfirmed": 0.0,
+      "reserves_btc_measured": 0.0,
+      "custody_addresses": [],
+      "unmeasured_chains_btc": {},
+      "unmeasured_total_btc": 0,
+      "published_reserves_btc": null,
+      "custody_coverage": null,
+      "backing_ratio": null,
+      "backing_ratio_lower_bound": null,
+      "status": "SUPPLY_ONLY",
+      "flags": [
+        "NO_RESERVE_LEG"
+      ],
+      "custody_source": "11-of-15 federation multisig; peg addresses are derived per peg-in, so no static list. Reserve leg not wired.",
+      "note": "backing_ratio_lower_bound counts the unmeasured chains' published supply as real, so it is the conservative (solvency-safe) view. custody_coverage = measured reserves / the issuer's claimed total; below 1.0 the address list is incomplete and NO solvency verdict is issued, because a partial reserve fakes exactly the shortfall this tool exists to detect."
+    }
+  ],
+  "replays": [
+    {
+      "id": "symbiosis-2026-09-11",
+      "name": "Symbiosis BridgeV2 (syBTC)",
+      "layer": "replay",
+      "mechanism": "unbacked mint",
+      "supply_before_tokens": 13.91,
+      "supply_after_tokens": 46100000000.0,
+      "reserves_before_btc": 15.0,
+      "reserves_after_btc": 15.0,
+      "ratio_before": 1.0783608914450036,
+      "ratio_after": 3.253796095444685e-10,
+      "status_before": "OK",
+      "status_after": "ALERT",
+      "detected": true,
+      "supply_step_pct": 331416247204.0978,
+      "reported": "330 satoshi deposit -> 46.1B syBTC in ~4 minutes, 12 txs",
+      "source": "Blockaid alert; Symbiosis post-mortem; CoinDesk/Cryptonomist coverage"
+    },
+    {
+      "id": "liquid-2026-09-06",
+      "name": "Liquid Network (L-BTC)",
+      "layer": "replay",
+      "mechanism": "custody drain",
+      "supply_before_tokens": 4200.0,
+      "supply_after_tokens": 4200.0,
+      "reserves_before_btc": 4200.0,
+      "reserves_after_btc": 200.0,
+      "ratio_before": 1.0,
+      "ratio_after": 0.047619047619047616,
+      "status_before": "OK",
+      "status_after": "ALERT",
+      "detected": true,
+      "supply_step_pct": 0.0,
+      "reported": "~4,000 of 4,200 BTC withdrawn; ~85% later returned",
+      "source": "Blockstream disclosure; Liquid Network incident reports"
+    }
+  ],
+  "alerts": [],
+  "alert_policy": "ALERT on: backing ratio below 0.98 once custody coverage is complete; a supply step of >= 5.0% between snapshots; or an undercollateralised flag. INCOMPLETE_CUSTODY_LIST and SUPPLY_ONLY are reported but never alerted, because neither can support a solvency claim."
+}

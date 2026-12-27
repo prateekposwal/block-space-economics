@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How much value does Bitcoin settle per block and per day? Live capacity, settlement, and transaction-value analysis from the Bitcoin network.">
+  <meta property="og:title" content="Bitcoin Capacity — BSAHI">
+  <meta property="og:description" content="How much value does Bitcoin settle per block and per day? Live capacity, settlement, and transaction-value analysis from the Bitcoin network.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bitcoinsahi.com/capacity">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bitcoin Capacity — BSAHI">
+  <meta name="twitter:description" content="How much value does Bitcoin settle per block and per day? Live capacity, settlement, and transaction-value analysis from the Bitcoin network.">
+  <meta name="theme-color" content="#121110">
+  <link rel="canonical" href="https://bitcoinsahi.com/capacity">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Bitcoin Capacity & Settlement","item":"https://bitcoinsahi.com/capacity"}]}
+  </script>
+  <meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bitcoin block space, live — bitcoinsahi.com">
+  <meta name="twitter:image" content="https://bitcoinsahi.com/og-image.png">
+<title>Bitcoin Capacity & Settlement — BSAHI</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent-ink);color:var(--bg)}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{color:var(--accent-ink)}
+
+.header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:56px}
+.brand{font-size:1.125rem;font-weight:700;color:var(--accent-ink);display:flex;align-items:center;gap:8px}
+.brand:hover{color:var(--accent-ink)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{padding:6px 16px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;transition:all .2s}
+.nav a:hover{color:var(--ink);background:var(--surface-muted)}
+.nav a.active{color:var(--ink);background:var(--surface-muted)}
+
+.hero{padding:60px 24px 40px;text-align:center}
+.hero h1{font-family:var(--disp);font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:600;letter-spacing:-0.02em;margin-bottom:12px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent-ink),var(--accent-ink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--ink-2);max-width:700px;margin:0 auto;line-height:1.7}
+
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.section-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+.gauge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:40px}
+.gauge-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
+.gauge-value{font-size:2rem;font-weight:800;font-family:var(--mono);font-variant-numeric:tabular-nums;margin:8px 0}
+.gauge-label{font-size:.75rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.gauge-sub{font-size:.8rem;color:var(--ink-3);margin-top:4px}
+.gauge-bar{height:4px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:2px;transition:width .5s ease}
+
+.stat-row{display:flex;gap:16px;margin-bottom:40px;flex-wrap:wrap}
+.stat-card{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat-card .stat-label{font-size:.7rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px}
+.stat-card .stat-value{font-size:1.5rem;font-weight:700;color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.compact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+
+.adoption-section{margin-bottom:40px}
+.adoption-bar{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:12px 0}
+.adoption-seg{display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600;transition:width .5s}
+.adoption-seg.segwit{background:var(--info);color:var(--bg)}
+.adoption-seg.taproot{background:var(--ok);color:var(--bg)}
+.adoption-seg.legacy{background:var(--line);color:var(--ink-2)}
+
+.mempool-section{margin-bottom:40px}
+.mempool-viz{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;height:200px;position:relative;overflow:hidden}
+
+.chart-section{margin-bottom:40px}
+.chart-container{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;height:250px;position:relative}
+
+.canvas-fill{width:100%;height:100%;display:block;border-radius:8px}
+
+.ln-section{margin-bottom:40px}
+.ln-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ln-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
+.ln-card .ln-value{font-size:1.8rem;font-weight:700;color:var(--ink);font-family:var(--mono);font-variant-numeric:tabular-nums}
+.ln-card .ln-label{font-size:.7rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-top:4px}
+
+.footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3);margin-top:40px}
+
+#settlement-canvas{width:100%;height:auto;min-height:200px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:24px}
+
+@media(max-width:600px){
+  .compact-grid{grid-template-columns:repeat(2,1fr)}
+  .ln-grid{grid-template-columns:1fr}
+  .gauge-grid{grid-template-columns:1fr 1fr}
+  .hero{padding:40px 16px 24px}
+  .header-inner{height:auto;flex-wrap:wrap;gap:6px;padding:10px 16px}
+  .nav{padding:8px 12px}
+  .nav a{padding:6px 10px;font-size:.78rem}
+  .stat-card{min-width:45% !important;flex:1 1 45% !important;flex-basis:45% !important}
+}
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+<script src="/js/beta-nav.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+  /* legacy aliases (pages migrated from the old token scheme) */
+  --card:var(--surface); --border:var(--line); --fg:var(--ink); --muted:var(--ink-2);
+  --gold:var(--accent-ink); --blue:var(--info); --green:var(--ok); --red:var(--err);
+}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script>var REDUCED_MOTION = !!(typeof window!=="undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);</script>
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<section class="hero">
+<h1>Bitcoin's <span>Settlement Engine</span></h1>
+<p>Bitcoin moves <strong id="settlement-hero">--</strong> <span style="font-size:.8rem;color:var(--ink-3);">per second</span> — not by processing millions of micro-transactions, but by settling high-value transfers. Every block is a batch settlement. This is the story of Bitcoin's economic throughput.</p>
+</section>
+
+<div class="container">
+
+<canvas id="settlement-canvas" style="display:block;width:100%;max-width:100%;box-sizing:border-box;height:auto;min-height:200px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin-bottom:24px;"></canvas>
+
+<div class="stat-row" style="margin-bottom:24px;">
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--accent-ink);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Settled / Sec</div>
+    <div class="stat-value" id="settlement-per-sec" style="font-size:1.6rem;font-weight:800;color:var(--accent-ink);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--ok);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Per Block</div>
+    <div class="stat-value" id="settlement-per-block" style="font-size:1.6rem;font-weight:800;color:var(--ok);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--info);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Avg TX Value</div>
+    <div class="stat-value" id="avg-tx-value" style="font-size:1.6rem;font-weight:700;color:var(--info);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid #BC8CFF;border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">TX / Day</div>
+    <div class="stat-value" id="settlement-txs" style="font-size:1.6rem;font-weight:700;color:#BC8CFF;font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--warn);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Nodes (Reachable)</div>
+    <div class="stat-value" id="settlement-nodes" style="font-size:1.3rem;font-weight:700;color:var(--warn);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--info);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Countries</div>
+    <div class="stat-value" id="settlement-countries" style="font-size:1.3rem;font-weight:700;color:var(--info);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+</div>
+
+<div class="stat-row" style="margin-bottom:24px;">
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Daily Settlement</div>
+    <div class="stat-value" id="settlement-volume" style="font-size:1.4rem;font-weight:800;color:var(--accent-ink);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+    <div class="stat-sub" style="font-size:.7rem;color:var(--ink-3);">Estimated total on-chain value</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">LN Capacity</div>
+    <div class="stat-value" id="ln-capacity-val" style="font-size:1.4rem;font-weight:700;color:var(--info);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+  <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;">
+    <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Miner Revenue</div>
+    <div class="stat-value" id="settlement-miner" style="font-size:1.4rem;font-weight:700;color:var(--warn);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
+  </div>
+</div>
+
+<div class="compact-grid" id="metric-grid">
+  <div class="stat-card"><div class="stat-label">On-Chain Throughput</div><div class="stat-value" style="font-size:1.2rem;">~3-7 tx/s</div></div>
+  <div class="stat-card"><div class="stat-label">Inflow Rate</div><div class="stat-value" id="m-inflow" style="color:var(--info);">-- <span style="font-size:.8rem;">tx/min</span></div></div>
+  <div class="stat-card"><div class="stat-label">Block Weight Usage</div><div class="stat-value" id="m-weight-pct">--</div></div>
+  <div class="stat-card"><div class="stat-label">Avg Tx Size</div><div class="stat-value" id="m-avg-tx">--</div></div>
+</div>
+
+<div class="gauge-grid" id="gauge-grid"></div>
+
+<div class="adoption-section">
+<h2 class="section-title">🔄 SegWit &amp; Taproot Adoption</h2>
+<div class="adoption-bar" id="adoption-bar"></div>
+<div class="compact-grid">
+  <div class="stat-card"><div class="stat-label">SegWit Usage</div><div class="stat-value" id="segwit-pct">--</div></div>
+  <div class="stat-card"><div class="stat-label">Taproot Usage</div><div class="stat-value" id="taproot-pct">--</div></div>
+  <div class="stat-card"><div class="stat-label">Legacy</div><div class="stat-value" id="legacy-pct">--</div></div>
+  <div class="stat-card"><div class="stat-label">Effective Capacity</div><div class="stat-value" id="eff-capacity">--</div></div>
+</div>
+</div>
+
+<div class="ln-section">
+<h2 class="section-title">🌩 Lightning Network — Layer 2 Capacity</h2>
+<div class="ln-grid">
+  <div class="ln-card"><div class="ln-value" id="ln-nodes-cap">--</div><div class="ln-label">Nodes</div></div>
+  <div class="ln-card"><div class="ln-value" id="ln-channels-cap">--</div><div class="ln-label">Channels</div></div>
+  <div class="ln-card"><div class="ln-value" id="ln-capacity-cap">--</div><div class="ln-label">BTC Locked</div></div>
+</div>
+</div>
+
+<div class="chart-section">
+<h2 class="section-title">📊 Block Weight Trend (Recent Blocks)</h2>
+<canvas id="weight-chart" class="canvas-fill"></canvas>
+</div>
+
+</div>
+
+<footer class="footer">
+<p>Bitcoin Sahi — understanding Bitcoin's capacity, one block at a time</p>
+ · <a href="/about">About</a></footer>
+
+<script src="tools/data-engine.js"></script>
+<script>
+var MAX_BLOCK_WEIGHT = 4000000;
+var MAX_TPS = 7;
+
+function $(id) { return document.getElementById(id); }
+
+// Adoption — REAL SegWit/Taproot/Legacy usage from the data/adoption.json
+// mirror (generated from the block_adoption spool capture; hourly). The old
+// Math.random() fabrication was removed 2026-08-13; this renders measured
+// values only. No mirror / no data -> honest pending state, never fake 0%.
+var ADOPTION_MIRROR = null;
+
+function renderAdoption(a) {
+  var segwitPct = 0, has = false, effTps = null;
+  if (a && a.available === true && typeof a.segwit_pct === 'number') {
+    segwitPct = a.segwit_pct;
+    effTps = (typeof a.effective_tps === 'number') ? a.effective_tps : null;
+    has = true;
+  }
+  var elS = $('segwit-pct'), elT = $('taproot-pct'), elL = $('legacy-pct'), elE = $('eff-capacity');
+  if (!has) {
+    if (elS) elS.textContent = '--';
+    if (elT) elT.textContent = '--';
+    if (elL) elL.textContent = '--';
+    if (elE) { elE.textContent = '--'; elE.setAttribute('title', 'Effective capacity pending — real weight data not captured yet'); }
+    $('adoption-bar').innerHTML = '<div class="adoption-seg legacy" style="width:100%">Adoption data not yet captured — pipeline TODO</div>';
+    return { has: false, segwitPct: 0 };
+  }
+  var taprootPct = (typeof a.taproot_pct === 'number') ? a.taproot_pct : 0;
+  var legacyPct = (typeof a.legacy_pct === 'number') ? a.legacy_pct : Math.round((100 - segwitPct) * 10) / 10;
+  // Bar: Legacy | SegWit (non-Taproot) | Taproot — Taproot spends are SegWit v1,
+  // so Taproot renders INSIDE the SegWit segment; the three widths sum to 100%.
+  var sw = Math.round(segwitPct), tp = Math.min(Math.round(taprootPct), sw), lg = Math.round(legacyPct);
+  var segNonTr = Math.max(0, sw - tp);
+  var barHtml = '';
+  if (lg > 0) barHtml += '<div class="adoption-seg legacy" style="width:' + lg + '%">Legacy ' + lg + '%</div>';
+  if (segNonTr > 0) barHtml += '<div class="adoption-seg segwit" style="width:' + segNonTr + '%">SegWit ' + sw + '%</div>';
+  if (tp > 0) barHtml += '<div class="adoption-seg taproot" style="width:' + tp + '%">Taproot ' + tp + '%</div>';
+  $('adoption-bar').innerHTML = barHtml;
+  if (elS) elS.textContent = segwitPct.toFixed(1) + '%';
+  if (elT) {
+    elT.textContent = taprootPct.toFixed(1) + '% (sampled)';
+    elT.setAttribute('title', a.note || 'Taproot share from a bounded uniform sample of spends');
+  }
+  if (elL) elL.textContent = legacyPct.toFixed(1) + '%';
+  if (elE) {
+    elE.textContent = effTps !== null ? effTps.toFixed(1) + ' TPS' : '--';
+    elE.setAttribute('title', 'Effective TPS observed from ' + (a.blocks_sampled || 0) + ' real blocks: total tx / (N x avg block interval). Theoretical max ' + (a.theoretical_max_tps || 7) + ' TPS at 4M WU.');
+  }
+  return { has: has, segwitPct: segwitPct };
+}
+
+function fetchAdoption() {
+  fetch('data/adoption.json').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (a) {
+    ADOPTION_MIRROR = a;
+    renderAdoption(a);
+  }).catch(function () {
+    ADOPTION_MIRROR = null;
+    renderAdoption(null);
+  });
+}
+fetchAdoption();
+setInterval(fetchAdoption, 10 * 60 * 1000); // mirror regenerated hourly by the snapshot agent
+
+DATA_ENGINE.start();
+DATA_ENGINE.onUpdate(function() {
+  var d = DATA_ENGINE.get();
+  if (!d || !d.fees) return;
+  var fees = d.fees;
+  var blocks = d.blocks || [];
+  var fh = d.fee_history || [];
+  var ln = d.lightning || {};
+  var mempool = d.mempool || {};
+
+  // Inflow rate from mempool size / 600s (avg block time) × 60 = tx/min
+  var mpCount = mempool.count || 0;
+  var inflowRate = mpCount > 0 ? Math.round(mpCount / 600 * 60) : 0;
+  var btcPrice = (typeof d.btc_price === 'number') ? d.btc_price : null;
+
+  // Block weight from latest block
+  var lastBlock = blocks.length > 0 ? blocks[0] : null;
+  var lastWeight = lastBlock ? lastBlock.weight : 0;
+  var weightPct = lastWeight > 0 ? (lastWeight / MAX_BLOCK_WEIGHT * 100).toFixed(1) : '--';
+
+  // Avg tx size from latest block
+  var avgTxSize = (lastBlock && lastBlock.tx_count > 0) ? Math.round(lastBlock.size / lastBlock.tx_count) : '--';
+
+  // Settlement capacity — real data only. (2026-08-14 honesty fix: the old code
+  // added a fabricated 2500 txs/block constant per fee-history entry, which
+  // inflated TX/Day and avg-tx-value. Daily tx count now comes from the real
+  // captured block tx_counts.)
+  var totalFeesBlock = 0;
+  for (var si = 0; si < fh.length; si++) { totalFeesBlock += fh[si].avgFees || 0; }
+  var avgFeePerBlock = fh.length > 0 ? totalFeesBlock / fh.length : 0;
+  var blocksPerDay = 144;
+  var dailyBtcMined = 3.125 * blocksPerDay;
+  var dailyFeesBtc = (avgFeePerBlock * blocksPerDay) / 100000000;
+  var dailySettlement = (dailyBtcMined + dailyFeesBtc) * btcPrice;
+  var blockTxs = 0, blockN = 0;
+  for (var bi = 0; bi < blocks.length; bi++) {
+    if (blocks[bi] && blocks[bi].tx_count > 0) { blockTxs += blocks[bi].tx_count; blockN++; }
+  }
+  var avgTxsPerBlock = blockN > 0 ? blockTxs / blockN : 0;
+  var totalTxs = Math.round(avgTxsPerBlock * blocksPerDay);
+  var avgTxValue = dailySettlement / (totalTxs || 1);
+
+  fmtCurrency = function(v) {
+    if (v >= 1000000000) return '$' + (v / 1000000000).toFixed(1) + 'B';
+    if (v >= 1000000) return '$' + (v / 1000000).toFixed(1) + 'M';
+    if (v >= 1000) return '$' + (v / 1000).toFixed(1) + 'K';
+    return '$' + v.toFixed(0);
+  };
+
+  var totalTxCount = totalTxs || 0;
+  var settlementPerSec = dailySettlement / 86400;
+  var settlementPerBlock = dailySettlement / 144;
+  var fmt = function(v) {
+    if (v >= 1000000000) return '$' + (v / 1000000000).toFixed(1) + 'B';
+    if (v >= 1000000) return '$' + (v / 1000000).toFixed(1) + 'M';
+    if (v >= 1000) return '$' + (v / 1000).toFixed(1) + 'K';
+    return '$' + (v >= 1 ? v.toFixed(0) : v.toFixed(2));
+  };
+  var fmtSmall = function(v) {
+    if (v >= 1000000) return '$' + (v / 1000000).toFixed(1) + 'M';
+    if (v >= 1000) return '$' + (v / 1000).toFixed(1) + 'K';
+    return '$' + v.toFixed(0);
+  };
+
+  // Hero settlement value (element exists in the page intro).
+  var heroEl = document.getElementById('settlement-hero');
+
+  // Honest settlement rendering: when BTC price is missing, show "--" (never a
+  // plausible $ value derived from a fake price).
+  if (btcPrice === null) {
+    ['settlement-volume', 'settlement-hero', 'settlement-per-sec', 'settlement-per-block', 'avg-tx-value', 'settlement-miner'].forEach(function(id) {
+      var elS = document.getElementById(id);
+      if (elS) elS.textContent = '--';
+    });
+    if (heroEl) heroEl.textContent = '--/sec';
+  } else {
+    $('settlement-volume').textContent = fmt(dailySettlement);
+    if (heroEl) heroEl.textContent = fmtSmall(settlementPerSec) + '/sec';
+    $('settlement-per-sec').textContent = fmtSmall(settlementPerSec);
+    $('settlement-per-block').textContent = fmtSmall(settlementPerBlock);
+    $('avg-tx-value').textContent = fmtSmall(avgTxValue);
+    $('settlement-miner').textContent = fmt(dailySettlement);
+  }
+  $('settlement-txs').textContent = (totalTxCount || 0).toLocaleString();
+  $('ln-capacity-val').textContent = ((ln.total_capacity || 0) / 100000000).toFixed(0) + ' BTC';
+  // Node count: see data/node_census.json (addrman sample)
+  $('settlement-nodes').textContent = (typeof ln.node_count === 'number') ? ln.node_count.toLocaleString() : '--';
+  $('settlement-countries').textContent = (typeof ln.countries === 'number') ? ln.countries + '+' : '--';
+
+  // Update compact grid
+  $('m-inflow').textContent = inflowRate + ' tx/min';
+  $('m-weight-pct').textContent = weightPct !== '--' ? weightPct + '%' : '--';
+  $('m-avg-tx').textContent = avgTxSize !== '--' ? avgTxSize + ' vB' : '--';
+
+  // Adoption — REAL SegWit/Taproot/Legacy usage from the data/adoption.json
+  // mirror (rendered by renderAdoption(); missing mirror -> honest pending).
+  var adoptionState = renderAdoption(ADOPTION_MIRROR);
+
+  // Lightning stats
+  $('ln-nodes-cap').textContent = (ln.node_count || 0).toLocaleString();
+  $('ln-channels-cap').textContent = (ln.channel_count || 0).toLocaleString();
+  $('ln-capacity-cap').textContent = ((ln.total_capacity || 0) / 100000000).toFixed(0) + ' BTC';
+
+  // Gauges — SegWit gauge feeds the REAL adoption mirror; null -> '--', never 0%.
+  var gauges = [
+    { id: 'gauge-inflow', label: 'Inflow Rate', value: Math.min(100, Math.round(inflowRate / 200 * 100)), max: 100, unit: 'tx/min', color: '#58A6FF' },
+    { id: 'gauge-weight', label: 'Block Weight', value: weightPct !== '--' ? Math.round(parseFloat(weightPct)) : null, max: 100, unit: '%', color: '#D4933A' },
+    { id: 'gauge-segwit', label: 'SegWit Adoption', value: adoptionState.has ? Math.round(adoptionState.segwitPct) : null, max: 100, unit: '%', color: '#3BA35D' },
+    { id: 'gauge-mempool', label: 'Mempool Pressure', value: Math.min(100, Math.round(mpCount / 50000 * 100)), max: 100, unit: '%', color: mpCount > 30000 ? '#C0392B' : mpCount > 10000 ? '#D4762A' : '#3BA35D' },
+  ];
+
+  var gridHtml = '';
+  gauges.forEach(function(g) {
+    var showVal = (g.value === null || g.value === undefined) ? '--' : g.value + g.unit;
+    var fillW = (g.value === null || g.value === undefined) ? 0 : Math.min(100, g.value);
+    gridHtml += '<div class="gauge-card">' +
+      '<div class="gauge-label">' + g.label + '</div>' +
+      '<div class="gauge-value" style="color:' + g.color + '">' + showVal + '</div>' +
+      '<div class="gauge-bar"><div class="gauge-fill" style="width:' + fillW + '%;background:' + g.color + '"></div></div>' +
+      '</div>';
+  });
+  $('gauge-grid').innerHTML = gridHtml;
+
+  // Draw weight trend (real block weights; no more fee-derived estimates)
+  drawWeightChart(fh, blocks);
+});
+
+// Animated hero visualization
+var setCanvas = $('settlement-canvas');
+var setCtx = setCanvas.getContext('2d');
+var setW, setH;
+var blocks = [];
+var settlements = [];
+var settlementAnimTotal = 0;
+
+function resizeSet() {
+  var r = setCanvas.parentElement.getBoundingClientRect();
+  var dpr = window.devicePixelRatio || 1;
+  var cssW = r.width || 900;
+  // Proportional height: the settlement canvas is wide-format (900x480 = 1.875:1).
+  // On narrow/mobile viewports scale height proportionally so the graph never distorts.
+  var cssH = Math.max(200, Math.round(cssW / 1.875));
+  setW = setCanvas.width = Math.round(cssW * dpr);
+  setH = setCanvas.height = Math.round(cssH * dpr);
+  setCanvas.style.width = cssW + 'px';
+  setCanvas.style.height = cssH + 'px';
+  setCtx.scale(dpr, dpr);
+}
+
+function drawSettlement() {
+  var w = setW / (window.devicePixelRatio || 1);
+  var h = setH / (window.devicePixelRatio || 1);
+  var t = Date.now() / 1000;
+  setCtx.fillStyle = '#1A1612';
+  setCtx.fillRect(0, 0, w, h);
+
+  // Title
+  setCtx.font = 'bold 18px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(234,220,200,0.7)';
+  setCtx.textAlign = 'left';
+  setCtx.fillText('⬡ Settlement Flow', 30, 30);
+  setCtx.font = '12px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(107,93,78,0.6)';
+  setCtx.fillText('Every ~10 minutes, a block settles millions of dollars', 30, 54);
+
+  // Block being built (center-left)
+  var cx = w * 0.35, cy = h * 0.5;
+  var blockW = 80, blockH = 60;
+  var pulse = Math.sin(t * 1.5) * 3;
+  var grad = setCtx.createLinearGradient(cx - blockW/2, cy - blockH/2, cx + blockW/2, cy + blockH/2);
+  grad.addColorStop(0, 'rgba(212,147,58,0.15)');
+  grad.addColorStop(0.5, 'rgba(212,147,58,0.25)');
+  grad.addColorStop(1, 'rgba(212,147,58,0.1)');
+  setCtx.fillStyle = grad;
+  setCtx.strokeStyle = 'rgba(212,147,58,' + (0.3 + Math.sin(t) * 0.1) + ')';
+  setCtx.lineWidth = 2;
+  setCtx.beginPath();
+  roundRect(setCtx, cx - blockW/2 - pulse, cy - blockH/2 - pulse, blockW + pulse*2, blockH + pulse*2, 8);
+  setCtx.fill();
+  setCtx.stroke();
+
+  setCtx.fillStyle = '#EADCC8';
+  setCtx.font = 'bold 11px -apple-system,sans-serif';
+  setCtx.textAlign = 'center';
+  setCtx.textBaseline = 'middle';
+  setCtx.fillText('⧫', cx, cy - 8);
+  setCtx.font = '9px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(107,93,78,0.6)';
+  setCtx.fillText('BLOCK', cx, cy + 12);
+
+  // Settlement pool (center-right) — glowing circle
+  var poolX = w * 0.7, poolY = h * 0.5;
+  var poolR = 70 + Math.sin(t * 0.3) * 3;
+  setCtx.shadowColor = 'rgba(212,147,58,0.3)';
+  setCtx.shadowBlur = 30;
+  setCtx.fillStyle = 'rgba(212,147,58,0.06)';
+  setCtx.beginPath();
+  setCtx.arc(poolX, poolY, poolR, 0, Math.PI * 2);
+  setCtx.fill();
+  setCtx.shadowBlur = 15;
+  setCtx.fillStyle = 'rgba(212,147,58,0.04)';
+  setCtx.beginPath();
+  setCtx.arc(poolX, poolY, poolR * 0.7, 0, Math.PI * 2);
+  setCtx.fill();
+  setCtx.shadowBlur = 0;
+
+  // Dollar amount in pool — REAL price only (2026-08-14 honesty fix: the old
+  // code fell back to a hardcoded $64,000 and added a fabricated 0.05 BTC fee
+  // constant). Now: 3.125 BTC block subsidy x live price; '--' when price is
+  // missing. Never a plausible number from an invented input.
+  var d = typeof DATA_ENGINE !== 'undefined' ? DATA_ENGINE.get() : null;
+  var price = d && d.btc_price ? d.btc_price : null;
+  var blockValue = price ? 3.125 * price : null;
+  var valueText = blockValue === null ? '--' : '$' + (blockValue >= 1000000 ? (blockValue / 1000000).toFixed(1) + 'M' : Math.round(blockValue / 1000).toFixed(0) + 'K');
+  setCtx.fillStyle = '#D4933A';
+  setCtx.font = 'bold 16px -apple-system,sans-serif';
+  setCtx.textAlign = 'center';
+  setCtx.textBaseline = 'middle';
+  setCtx.fillText(valueText, poolX, poolY - 6);
+  setCtx.font = '10px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(107,93,78,0.6)';
+  setCtx.fillText(price ? 'block subsidy' : 'price pending', poolX, poolY + 14);
+
+  // Flowing particles: blocks moving from left to pool
+  for (var i = 0; i < 5; i++) {
+    var phase = ((t * 0.15 + i * 0.2) % 1);
+    var fx = cx + blockW/2 + 20 + (poolX - cx - blockW/2 - 40) * phase;
+    var fy = cy + Math.sin(phase * Math.PI * 3 + i) * 30;
+    var alpha = phase < 0.1 ? phase * 10 : phase > 0.9 ? (1 - phase) * 10 : 1;
+    setCtx.globalAlpha = Math.min(1, alpha * 0.6);
+    setCtx.fillStyle = '#D4933A';
+    setCtx.beginPath();
+    setCtx.arc(fx, fy, 3 + phase * 2, 0, Math.PI * 2);
+    setCtx.fill();
+  }
+  setCtx.globalAlpha = 1;
+
+  // Connection line from block to pool
+  setCtx.strokeStyle = 'rgba(212,147,58,0.08)';
+  setCtx.lineWidth = 1;
+  setCtx.setLineDash([4, 6]);
+  setCtx.beginPath();
+  setCtx.moveTo(cx + blockW/2, cy);
+  setCtx.lineTo(poolX - poolR, poolY);
+  setCtx.stroke();
+  setCtx.setLineDash([]);
+
+  // Metric labels on right
+  var mlX = w * 0.7, mlY = poolY + poolR + 30;
+  setCtx.font = '11px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(107,93,78,0.5)';
+  setCtx.textAlign = 'center';
+  var lnD = (d && d.lightning) ? d.lightning : {};
+  var nodeTxt = (typeof lnD.node_count === 'number') ? lnD.node_count.toLocaleString() + ' nodes' : 'nodes --';
+  var countryTxt = (typeof lnD.countries === 'number') ? lnD.countries + '+ countries' : 'countries --';
+  var priceTxt = price ? '$' + price.toLocaleString() + ' BTC' : 'price --';
+  setCtx.fillText(nodeTxt + ' · ' + countryTxt + ' · ' + priceTxt, w / 2, h - 20);
+
+  // Per-second counter at bottom
+  var d = typeof DATA_ENGINE !== 'undefined' ? DATA_ENGINE.get() : null;
+  var fees = d && d.fees ? d.fees : { fastestFee: null };
+  setCtx.font = 'bold 13px -apple-system,sans-serif';
+  setCtx.fillStyle = 'rgba(234,220,200,0.5)';
+  setCtx.textAlign = 'center';
+  setCtx.fillText('⚡ ' + (fees.fastestFee || '--') + ' sat/vB fastest · ~' + ((d && d.mempool ? Math.round((d.mempool.count||0) / 600 * 60 * 60) : 0)).toLocaleString() + ' tx/hour', w / 2, h - 44);
+
+  if (!REDUCED_MOTION) settleRaf = requestAnimationFrame(drawSettlement);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+// Weight trend chart
+var weightCanvas, weightCtx, weightW, weightH;
+
+function drawWeightChart(fh, blks) {
+  weightCanvas = $('weight-chart');
+  if (!weightCanvas) return;
+  weightCtx = weightCanvas.getContext('2d');
+  var r = weightCanvas.parentElement.getBoundingClientRect();
+  var dprW = Math.min(window.devicePixelRatio || 1, 3);
+  var cssW = (r.width || 800);
+  var cssH = 250;
+  weightW = weightCanvas.width = Math.round(cssW * dprW);
+  weightH = weightCanvas.height = Math.round(cssH * dprW);
+  weightCanvas.style.width = cssW + 'px';
+  weightCanvas.style.height = cssH + 'px';
+  weightCtx.setTransform(dprW, 0, 0, dprW, 0, 0);
+
+  var w = cssW, h = cssH;
+  weightCtx.fillStyle = '#1A1612';
+  weightCtx.fillRect(0, 0, weightW, weightH);
+
+  // REAL block weights (2026-08-14 honesty fix: the chart previously drew
+  // avgFees/10 as a fabricated 'estimated weight' — now it plots the actual
+  // captured block weights, oldest -> newest).
+  var series = [];
+  if (blks && blks.length >= 2) {
+    for (var ri = blks.length - 1; ri >= 0; ri--) {
+      if (blks[ri] && blks[ri].weight > 0) series.push(blks[ri].weight);
+    }
+  }
+  if (series.length < 2) {
+    weightCtx.fillStyle = '#6A5D4E';
+    weightCtx.font = '14px -apple-system,sans-serif';
+    weightCtx.textAlign = 'center';
+    weightCtx.fillText('Waiting for block data...', w / 2, h / 2);
+    return;
+  }
+
+  var pad = { top: 30, right: 20, bottom: 30, left: 50 };
+  var plotW = w - pad.left - pad.right;
+  var plotH = h - pad.top - pad.bottom;
+
+  var maxWeight = MAX_BLOCK_WEIGHT;
+  var minWeight = 0;
+  // Get actual max from the real weights (never below the 4M WU consensus cap)
+  for (var i = 0; i < series.length; i++) {
+    if (series[i] > maxWeight * 0.3 && series[i] < maxWeight * 1.1) maxWeight = Math.max(maxWeight, series[i]);
+  }
+
+  // Grid lines
+  weightCtx.strokeStyle = 'rgba(58,50,40,0.3)';
+  weightCtx.lineWidth = 1;
+  for (var i = 0; i <= 4; i++) {
+    var y = pad.top + (i / 4) * plotH;
+    weightCtx.beginPath();
+    weightCtx.moveTo(pad.left, y);
+    weightCtx.lineTo(pad.left + plotW, y);
+    weightCtx.stroke();
+    weightCtx.fillStyle = '#6A5D4E';
+    weightCtx.font = '9px -apple-system,sans-serif';
+    weightCtx.textAlign = 'right';
+    weightCtx.fillText(Math.round(maxWeight * (1 - i / 4) / 1000) + 'K', pad.left - 6, y + 3);
+  }
+
+  // Area
+  weightCtx.beginPath();
+  for (var i = 0; i < series.length; i++) {
+    var x = pad.left + (i / (series.length - 1)) * plotW;
+    var y = pad.top + plotH - Math.min(1, series[i] / maxWeight) * plotH;
+    if (i === 0) weightCtx.moveTo(x, y);
+    else weightCtx.lineTo(x, y);
+  }
+  weightCtx.lineTo(pad.left + plotW, pad.top + plotH);
+  weightCtx.lineTo(pad.left, pad.top + plotH);
+  weightCtx.closePath();
+  weightCtx.fillStyle = 'rgba(212,147,58,0.08)';
+  weightCtx.fill();
+
+  // Line
+  weightCtx.beginPath();
+  weightCtx.strokeStyle = '#D4933A';
+  weightCtx.lineWidth = 2;
+  for (var i = 0; i < series.length; i++) {
+    var x = pad.left + (i / (series.length - 1)) * plotW;
+    var y = pad.top + plotH - Math.min(1, series[i] / maxWeight) * plotH;
+    if (i === 0) weightCtx.moveTo(x, y);
+    else weightCtx.lineTo(x, y);
+  }
+  weightCtx.stroke();
+
+  // 4M WU reference line
+  var refY = pad.top + plotH - (MAX_BLOCK_WEIGHT / maxWeight) * plotH;
+  weightCtx.setLineDash([4, 4]);
+  weightCtx.strokeStyle = 'rgba(212,147,58,0.3)';
+  weightCtx.lineWidth = 1;
+  weightCtx.beginPath();
+  weightCtx.moveTo(pad.left, refY);
+  weightCtx.lineTo(pad.left + plotW, refY);
+  weightCtx.stroke();
+  weightCtx.setLineDash([]);
+  weightCtx.fillStyle = 'rgba(212,147,58,0.4)';
+  weightCtx.font = '9px -apple-system,sans-serif';
+  weightCtx.textAlign = 'left';
+  weightCtx.fillText('4M WU limit', pad.left + 4, refY - 4);
+
+  // Labels
+  weightCtx.fillStyle = '#EADCC8';
+  weightCtx.font = 'bold 12px -apple-system,sans-serif';
+  weightCtx.textAlign = 'left';
+  weightCtx.fillText('Block Weight (last ' + series.length + ' blocks, real)', pad.left, 16);
+  weightCtx.font = '9px -apple-system,sans-serif';
+  weightCtx.fillStyle = '#6A5D4E';
+  weightCtx.textAlign = 'center';
+  weightCtx.fillText('← oldest', pad.left, pad.top + plotH + 18);
+  weightCtx.fillText('newest →', pad.left + plotW, pad.top + plotH + 18);
+}
+
+window.addEventListener('load', function() {
+  resizeSet();
+  drawSettlement();
+});
+window.addEventListener('resize', resizeSet);
+// Flash animations for capacity page
+(function() {
+  var blockFlashActive = 0, feeFlashActive = 0, lastFee = 0;
+  var ws = new WebSocket('wss://mempool.space/api/v1/ws');
+  ws.onmessage = function(e) { try {
+    var m = JSON.parse(e.data);
+    if (m && m.action === 'newBlock') { blockFlashActive = 60; if (typeof DATA_ENGINE !== 'undefined') DATA_ENGINE.start(); }
+  } catch (err) {} };
+  if (typeof DATA_ENGINE !== 'undefined') {
+    var orig = DATA_ENGINE.onUpdate;
+    DATA_ENGINE.onUpdate = function(cb) {
+      var wrapped = function(d) {
+        try {
+          if (d && d.fees) { var f = d.fees.fastestFee || 0; if (lastFee > 0 && f > lastFee * 2 && f > 5) feeFlashActive = 40; lastFee = f; }
+        } catch (e) {}
+        cb(d);
+      };
+      if (typeof orig === 'function') orig(wrapped);
+    };
+  }
+  (function flashLoop() {
+    if (blockFlashActive > 0) {
+      blockFlashActive--;
+      var bi = blockFlashActive / 60;
+      document.querySelectorAll('.stat-card, .gauge-card').forEach(function(el) {
+        el.style.transition = 'box-shadow 0.1s';
+        el.style.boxShadow = 'inset 0 0 ' + (blockFlashActive > 55 ? 40 : bi * 30) + 'px rgba(212,147,58,' + (bi * 0.2) + ')';
+        if (blockFlashActive === 0) setTimeout(function() { el.style.boxShadow = ''; el.style.transition = ''; }, 150);
+      });
+    }
+    if (feeFlashActive > 0) {
+      feeFlashActive--;
+      var fi = feeFlashActive / 40;
+      document.querySelectorAll('#m-inflow, #m-weight-pct').forEach(function(el) {
+        el.style.transition = 'box-shadow 0.1s';
+        el.style.boxShadow = '0 0 ' + (fi * 15) + 'px rgba(248,81,73,' + (fi * 0.3) + ')';
+        if (feeFlashActive === 0) setTimeout(function() { el.style.boxShadow = ''; el.style.transition = ''; }, 150);
+      });
+    }
+    if (!REDUCED_MOTION) flashRaf = requestAnimationFrame(flashLoop);
+var settleRaf = null;
+var flashRaf = null;
+var REDUCED_MOTION = (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+document.addEventListener('visibilitychange', function() {
+  if (document.hidden) {
+    if (settleRaf) cancelAnimationFrame(settleRaf);
+    if (flashRaf) cancelAnimationFrame(flashRaf);
+  } else {
+    if (REDUCED_MOTION) { drawSettlement(); return; } // one static frame
+    settleRaf = requestAnimationFrame(drawSettlement);
+    requestAnimationFrame(flashLoop);
+  }
+});
+
+  })();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(function(){}); }
+</script>
+</body>
+</html>

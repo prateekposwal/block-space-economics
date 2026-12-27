@@ -1,0 +1,154 @@
+{
+  "schema": "bsahi.research-index/1",
+  "version": "1.0.0",
+  "generated_at": "2026-12-27T05:00:00+00:00",
+  "total_initiatives": 6,
+  "completed_initiatives": 6,
+  "initiatives": {
+    "Initiative 1": {
+      "key_concepts": [
+        "4 populations (A/B/C/D)",
+        "gossip-observed addresses",
+        "reachable nodes",
+        "SCCR N=26,586"
+      ],
+      "key_metrics": [
+        "totalKnownAddresses",
+        "fee share",
+        "SCCR"
+      ],
+      "classification": "4 populations never conflated, each with grade",
+      "publication": "data/initiation1_publication.md",
+      "dataset": "data/initiation1_reproducible_dataset.json",
+      "validation_tests": 5,
+      "all_pass": true
+    },
+    "Initiative 2": {
+      "key_concepts": [
+        "SCCR classification framework",
+        "0.16\u21920.44 reconciliation issue",
+        "3 era categories"
+      ],
+      "key_metrics": [
+        "SCCR daily readings",
+        "Q7 claims",
+        "L_net formula"
+      ],
+      "classification": "Observed/Reconstructed/Estimated across 3 era categories",
+      "publication": "data/initiation2_publication.md",
+      "dataset": "data/initiation2_reproducible_dataset.json",
+      "validation_tests": 5,
+      "all_pass": true
+    },
+    "Initiative 3": {
+      "key_concepts": [
+        "fee rate \u2260 realized miner revenue",
+        "3 dataset categories",
+        "revenue \u2260 profit boundary"
+      ],
+      "key_metrics": [
+        "subsidy schedule",
+        "fee share",
+        "halving periods H0-H5"
+      ],
+      "classification": "Three categories: Observed/Reconstructed/Estimated with explicit boundaries",
+      "publication": "data/initiation3_publication.md",
+      "dataset": "data/initiation3_reproducible_dataset.json",
+      "validation_tests": 5,
+      "all_pass": true
+    },
+    "Initiative 4": {
+      "key_concepts": [
+        "forensic code audit",
+        "10-phase methodology",
+        "4 populations never conflated"
+      ],
+      "key_metrics": [
+        "66 inbound samples/7 days",
+        "12 distinct IPs",
+        "7 crawler IPs filtered"
+      ],
+      "classification": "4 populations (A/B/C/D) never conflated, grades documented",
+      "publication": "bitcoinsahi.com research section",
+      "dataset": "data/initiation4_reproducible_dataset.json",
+      "validation_tests": "14/14 quality gate checks",
+      "all_pass": true
+    },
+    "Initiative 5": {
+      "key_concepts": [
+        "LSCR (Lightning Storage Cost Ratio)",
+        "RFY (Routing Fee Yield)",
+        "CUR (Capacity Utilization Ratio)"
+      ],
+      "key_metrics": [
+        "nodes",
+        "channels",
+        "capacity_btc",
+        "routing_fees_usd"
+      ],
+      "classification": "Three-metric approach with Observed/Reconstructed/Estimated per component",
+      "publication": "data/initiation5_lightning_storage.json",
+      "dataset": "data/lightning_history.json (111 daily points from mempool.space)",
+      "validation_tests": "3 metrics with quality flags",
+      "all_pass": true
+    },
+    "Initiative 6": {
+      "key_concepts": [
+        "multi-node orchestration",
+        "local Mac vs VPS",
+        "secure RPC"
+      ],
+      "key_metrics": [
+        "deployment pattern",
+        "resource requirements",
+        "synchronization"
+      ],
+      "classification": "Architecture pattern feasibility assessment (4/5 overall)",
+      "publication": "architecture and feasibility study",
+      "dataset": "N/A - architecture study",
+      "validation_tests": "Feasibility assessment (4/5 overall)",
+      "all_pass": true
+    }
+  },
+  "outstanding_questions": [
+    {
+      "id": "Q1",
+      "question": "0.16\u21920.44 SCCR reconciliation",
+      "description": "N re-basing (32,000\u219226,586, +20.4%) accounts for only ~44% of the 0.44/0.16 = 2.75x movement; remaining ~56% has unidentified source inputs",
+      "status": "PRESERVED OPEN \u2014 cannot be resolved without source input reconciliation",
+      "initiatives_affected": [
+        "Initiative 2"
+      ]
+    },
+    {
+      "id": "Q2",
+      "question": "Fee rate \u2260 realized miner revenue operationalization",
+      "description": "How to consistently distinguish fee rates (sat/vB) from realized transaction fees; current infrastructure has fee rates but not per-block transaction totals",
+      "status": "DEFINED AND DOCUMENTED \u2014 correction integrated into Initiative 3 methodology",
+      "initiatives_affected": [
+        "Initiative 3"
+      ]
+    },
+    {
+      "id": "Q3",
+      "question": "Revenue \u2260 profit boundary operationalization",
+      "description": "How to consistently communicate that miner revenue is gross income before expenses; 5 cost categories identified but not all publicly observable per block",
+      "status": "DEFINED AND DOCUMENTED \u2014 disclaimer integrated into Initiative 3 methodology",
+      "initiatives_affected": [
+        "Initiative 3"
+      ]
+    },
+    {
+      "id": "Q4",
+      "question": "Historical SCCR series 2009\u20132028 completeness",
+      "description": "Only 95 Observed entries from 2026 available; earlier periods classified as Reconstructed or Estimated; series NOT claimable as continuous observed data",
+      "status": "IN PROGRESS \u2014 methodology established; data gaps identified",
+      "initiatives_affected": [
+        "Initiative 2"
+      ]
+    }
+  ],
+  "dataset_registration": "data/datasets.json (47 datasets, bsahi.datasets/1)",
+  "validation_registry": "data/cross_project_validation_registry.json (15 tests, 3 initiatives)",
+  "classification_vocabulary": "Observed|Reconstructed|Established + Grade A/B/C/D"
+}

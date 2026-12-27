@@ -1,0 +1,103 @@
+name: Beta Registration (serverless)
+
+# The public, serverless registration endpoint. A user opens a "Beta Registration"
+# issue; this workflow processes it, records the user into data/beta-users.json
+# via the same beta-manager logic, commits, and closes + labels the issue.
+# No local server required — GitHub Actions is the endpoint.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    if: startsWith(github.event.issue.title, 'Beta:') || contains(github.event.issue.labels.*.name, 'beta')
+    steps:
+      - uses: actions/checkout@v4
+        # No PAT (2026-08-30): SNAPSHOT_PAT expired/revoked; GITHUB_TOKEN
+        # (workflow `permissions: contents: write`) is sufficient.
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Process beta registration
+        id: process
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          # Extract name, email, product — skip blank lines after the heading
+          # (GitHub issue forms insert a blank line between heading and value).
+          NAME=$(echo "$ISSUE_BODY" | awk '/^### Your name/{f=1;next} f && NF{print;exit}')
+          EMAIL=$(echo "$ISSUE_BODY" | awk '/^### Your email/{f=1;next} f && NF{print;exit}')
+          PRODUCT=$(echo "$ISSUE_BODY" | awk '/^### Which product/{f=1;next} f && NF{print;exit}' | tr '[:upper:]' '[:lower:]' | tr ' ' '-')
+          # Trim
+          NAME=$(echo "$NAME" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | cut -c1-80)
+          EMAIL=$(echo "$EMAIL" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+          PRODUCT=$(echo "$PRODUCT" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+          # Validate email format
+          if ! echo "$EMAIL" | grep -qE '^[^@]+@[^@]+\.[^@]+$'; then
+            echo "result=invalid-email" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "email=$EMAIL" >> "$GITHUB_OUTPUT"
+          echo "product=$PRODUCT" >> "$GITHUB_OUTPUT"
+          echo "result=valid" >> "$GITHUB_OUTPUT"
+
+      - name: Record user via beta-manager
+        id: record
+        if: steps.process.outputs.result == 'valid'
+        run: |
+          node tools/agents/27-beta-manager.js --register "${{ steps.process.outputs.email }}" "${{ steps.process.outputs.name }}" "${{ steps.process.outputs.product }}" "github-issue" > /tmp/beta-result.json
+          cat /tmp/beta-result.json
+          # Surface spot / expiry / key / status so later steps can build the user-facing comment.
+          STATUS=$(node -e "var r=require('/tmp/beta-result.json');console.log(r.status||'error')")
+          SPOT=$(node -e "var r=require('/tmp/beta-result.json');console.log(r.spot!=null?r.spot:'')")
+          EXPIRY=$(node -e "var r=require('/tmp/beta-result.json');console.log(r.expiry?String(r.expiry).slice(0,10):'')")
+          KEY=$(node -e "var r=require('/tmp/beta-result.json');console.log(r.key||'')")
+          # Duplicates return a spot but no key — re-derive the deterministic key.
+          if [ "$STATUS" == "duplicate" ] && [ -z "$KEY" ] && [ -n "$SPOT" ]; then
+            KEY=$(node -e "var bm=require(process.cwd()+'/tools/agents/27-beta-manager.js');console.log(bm.makeKey('${{ steps.process.outputs.email }}', '$SPOT'))")
+          fi
+          echo "status=$STATUS" >> "$GITHUB_OUTPUT"
+          echo "spot=$SPOT" >> "$GITHUB_OUTPUT"
+          echo "expiry=$EXPIRY" >> "$GITHUB_OUTPUT"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+
+      - name: Commit + push the registration
+        if: steps.process.outputs.result == 'valid'
+        run: |
+          git config user.name "bsahi-snapshot-bot"
+          git config user.email "snapshot@bitcoinsahi.com"
+          git add data/beta-users.json data/beta-status.json
+          git diff --cached --quiet || { git commit -m "chore: beta registration (issue #${{ github.event.issue.number }})"; git pull --rebase origin main || true; git push; }
+
+      - name: Close + label the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.process.outputs.result }}" == "valid" ]; then
+            if [ "${{ steps.record.outputs.status }}" == "duplicate" ]; then
+              gh issue close ${{ github.event.issue.number }} --comment "✅ You're already in the BSAHI beta (spot #${{ steps.record.outputs.spot }}). Lost your key? Here it is again:
+              Beta access key: \`${{ steps.record.outputs.key }}\`
+              Log in at https://bitcoinsahi.com/beta-login.html"
+            else
+              gh issue close ${{ github.event.issue.number }} --comment "✅ You're in the BSAHI beta!
+              Spot: #${{ steps.record.outputs.spot }}
+              Free until: ${{ steps.record.outputs.expiry }}
+              Beta access key: \`${{ steps.record.outputs.key }}\`
+              Log in at https://bitcoinsahi.com/beta-login.html"
+            fi
+          else
+            gh issue close ${{ github.event.issue.number }} --comment "❌ Invalid email — please reopen with a valid email address." --reason "not planned"
+          fi

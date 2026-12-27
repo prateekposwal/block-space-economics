@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="A block-space-economics reading of Bitcoin&#x27;s history. Every episode below is Bitcoin block space economics research from BSAHI — live fee, mempool, and settleme">
+<meta property="og:title" content="History of Bitcoin — Research Note">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/history-of-bitcoin">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/history-of-bitcoin">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"History of Bitcoin \u2014 Research Note","item":"https://bitcoinsahi.com/research/history-of-bitcoin"}]}
+</script>
+<title>History of Bitcoin — Research Note — BSAHI Research</title>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght;500;600;700;800&family=Newsreader:ital,opsz,wght,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght;500;600;700;800&family=Newsreader:ital,opsz,wght,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght;500&display=swap"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"History of Bitcoin \u2014 Research Note","name":"History of Bitcoin \u2014 Research Note","url":"https://bitcoinsahi.com/research/history-of-bitcoin","mainEntityOfPage":"https://bitcoinsahi.com/research/history-of-bitcoin","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","about":["Bitcoin","block space","fee market","storage cost"],"dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>History of Bitcoin — Research Note</h1>
+<p>A block-space-economics reading of Bitcoin&#x27;s history. Every episode below is selected for what it teaches about the pricing of block space, congestion, and permanence — the axes BSAHI studies.</p>
+<h2>Origins: the cypherpunk prehistory</h2>
+<ul>
+<li><strong>David Chaum, DigiCash/ecash (1989)</strong> — issuer-based blind-signature cash; anonymous but centralized. Failed commercially (&quot;no banks wanted to sign on&quot;). Lesson: centralized issuance killed ecash; Bitcoin&#x27;s permissionless replicated state is what created the storage commons.</li>
+<li><strong>Dwork &amp; Naor, &quot;Pricing via Processing&quot; (1992)</strong> — computational puzzles as a price on resource use; the seed of proof-of-work.</li>
+<li><strong>Adam Back, Hashcash (1997)</strong> — practical PoW for anti-spam; Satoshi cites it directly in §4.</li>
+<li><strong>Wei Dai, b-money (1998)</strong> — first distributed digital cash; anonymous, PoW-issued.</li>
+<li><strong>Nick Szabo, bit gold (1998/2005)</strong> — chained PoW as collectible scarcity; closest direct ancestor.</li>
+<li><strong>Hal Finney, RPOW (2004)</strong> — reusable PoW tokens.</li>
+</ul>
+<h2>Launch (2008-2009)</h2>
+<ul>
+<li><strong>Oct 31 2008</strong> — whitepaper posted to the cryptography mailing list.</li>
+<li><strong>Jan 3 2009</strong> — genesis block (50 BTC) embeds the Times headline: &quot;Chancellor on brink of second bailout for banks.&quot;</li>
+<li><strong>Jan 12 2009</strong> — Hal Finney receives the first transaction (10 BTC).</li>
+</ul>
+<h2>Early market (2010-2012)</h2>
+<ul>
+<li><strong>May 22 2010 — Pizza Day</strong>: 10,000 BTC ≈ $41 for two pizzas; first price ~$0.004.</li>
+<li><strong>Nov 28 2012 — Halving #1</strong> (block 210,000): subsidy 50 → 25.</li>
+</ul>
+<h2>The scaling debate → the forks (2015-2017) — the battle over block space</h2>
+<p>The single most important episode for BSAHI: the 1 MB block-size cap (a 2010 anti-DoS guardrail) became the first political economy of block space.</p>
+<ul>
+<li><strong>Big-block camp</strong> (XT 8MB, Classic 2MB, Unlimited no-limit): block space isn&#x27;t scarce; raise the cap and the fee market vanishes.</li>
+<li><strong>Small-block camp</strong> (Core): block space stays scarce; the fee market funds security; scale on layer 2 (Lightning) and via SegWit.</li>
+<li><strong>Feb 2017 Hong Kong Agreement</strong> (SegWit + 2MB) collapses within months.</li>
+<li><strong>May 2017 New York Agreement (SegWit2x)</strong> — ~80% hash power signs; the 2MB half <strong>canceled Nov 8 2017</strong> — consensus, not hash power, decides.</li>
+<li><strong>SegWit (BIP 141) activates Aug 24 2017 (block 481,824)</strong> — witness data at 1/4 weight → effective capacity 1→~4 MB without a hard fork. Designed for malleability (enabling Lightning); capacity was the real purpose; <strong>state pricing was explicitly not</strong> (BSAHI&#x27;s bip141_analysis.md).</li>
+<li><strong>Aug 1 2017 — Bitcoin Cash splits</strong> (8 MB blocks, later 32 MB) at block 478,558.</li>
+<li><strong>Nov 15 2018 — Bitcoin SV splits</strong> BCH (128 MB blocks) — the fork of a fork.</li>
+</ul>
+<p>Three chains, three answers to &quot;how big should a block be.&quot;</p>
+<h2>The halvings (subsidy → fee transition)</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Halving</th><th>Block</th><th>Date</th><th>Subsidy</th></tr>
+<tr><td>#1</td><td>210,000</td><td>Nov 28 2012</td><td>50 → 25</td></tr>
+<tr><td>#2</td><td>420,000</td><td>Jul 9 2016</td><td>25 → 12.5</td></tr>
+<tr><td>#3</td><td>630,000</td><td>May 11 2020</td><td>12.5 → 6.25</td></tr>
+<tr><td>#4</td><td>840,000</td><td>Apr 20 2024</td><td>6.25 → 3.125</td></tr>
+<tr><td>#5 (est)</td><td>1,050,000</td><td>~2028</td><td>3.125 → 1.5625</td></tr>
+</table>
+</div>
+<p>#4 is the first halving where fees (inscriptions/Runes-driven) are a material share of miner revenue — the subsidy→fee transition becomes visible in real time.</p>
+<h2>2021: Taproot, El Salvador, the $69K bull run</h2>
+<ul>
+<li><strong>Taproot activates Nov 14 2021 (block 709,632)</strong> — BIP 340 Schnorr, BIP 341 Taproot (MAST), BIP 342 Tapscript. Lowered per-input cost; enabled complex contracts; made future data-bearing outputs cheaper — which mattered once Ordinals arrived.</li>
+<li><strong>El Salvador: BTC legal tender Sept 7 2021</strong> — the first national test.</li>
+<li>Cycle ATH ~$69K (Nov 2021); 2022 crash via Terra/3AC/FTX.</li>
+</ul>
+<h2>2023-2025: Ordinals, ETFs, Halving #4, six figures</h2>
+<ul>
+<li><strong>Jan 2023 — Ordinals go live</strong> (Casey Rodarmor): inscriptions embed data via <code>OP_FALSE OP_IF ... OP_ENDIF</code> in witness data, exploiting the 4× SegWit weight discount. BRC-20 (Mar 2023), Runes at the halving (Apr 2024). The storage externality becomes measurable in the fee market.</li>
+<li><strong>Jan 10 2024 — SEC approves 11 spot ETFs.</strong> Demand-side institutional gateway that does not touch on-chain fees.</li>
+<li><strong>Apr 20 2024 — Halving #4</strong> at block 840,000.</li>
+<li><strong>Dec 5 2024 — price crosses $100,000.</strong></li>
+</ul>
+<h2>New research angles for BSAHI</h2>
+<ol>
+<li><strong>SegWit discount as history (F2)</strong> — a dated narrative: 2017 malleability decision → 2023 inscriptions. The history IS the argument.</li>
+<li><strong>Block-size limits as political economy</strong> — a &quot;who said what&quot; timeline (XT/Classic/Unlimited/NYA/UASF) framed as competing claims about whether block space is priced resource or free utility.</li>
+<li><strong>Subsidy vs fee share per halving era</strong> — chart from block_stats (subsidy_btc, avg_fee_sats) across 2012/2016/2020/2024 windows. Testable prediction: inscriptions pushed fee share to a historical high post-2024.</li>
+<li><strong>Permanence vs congestion historically</strong> — Mt. Gox-era blocks (~1.5 KB, nearly empty) vs today&#x27;s inscription-heavy blocks. Block composition over time (payments vs data vs settlement).</li>
+<li><strong>Lightning&#x27;s effect on the externality — refuted naïvely</strong> — L2 increases per-payment on-chain cost ratio (channel opens/closes) while decreasing fee revenue; channel churn can worsen the externality.</li>
+<li><strong>Fork economics as controlled experiment</strong> — run the storage-ratio model against BCH (8-32 MB) and BSV (128 MB) data: their per-byte cost falls on fewer nodes, fee-per-byte collapses. Three-way comparison.</li>
+<li><strong>The causal chain</strong> — malleability fix → 4× weight discount → witness-as-data → Ordinals → fee pressure → storage externality materializes. The history explains why BSAHI&#x27;s storage cost coverage ratio finding exists (corrected to v2.0.0 — see research/verification_appendix.md).</li>
+</ol>
+<p>_Research note — compiled from the History of Bitcoin (Wikipedia) and linked sub-articles, read in full._</p>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

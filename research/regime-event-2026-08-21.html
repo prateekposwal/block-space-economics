@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SCCR rose from ~0.16 to ~0.44 in about five days — storage coverage nearly tripled, measured live. The first sustained break above the ~0.22-0.29 baseline.">
+<meta property="og:title" content="Regime Event — SCCR 0.16 → 0.44">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/regime-event-2026-08-21">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/regime-event-2026-08-21">
+<title>Regime Event — SCCR 0.16 → 0.44 · BSAHI Research</title>
+<style>
+:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0;line-height:1.6}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+nav a{color:var(--accent-ink);text-decoration:none;margin-right:14px}
+main{max-width:820px;margin:0 auto;padding:24px}
+h1{font-family:var(--disp);color:var(--ink);font-size:1.7rem}
+h2{font-family:var(--disp);color:var(--accent-ink);font-size:1.15rem;margin-top:28px}
+table{border-collapse:collapse;width:100%;margin:16px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:.9rem}
+th{background:var(--surface)}
+.meta{color:var(--ink-2);font-size:.85rem}
+blockquote{border-left:3px solid var(--accent-ink);margin:16px 0;padding:4px 16px;background:var(--surface);color:var(--ink)}
+code{background:var(--surface);padding:2px 5px;border-radius:3px;font-size:.85rem}
+strong{color:var(--ink)}
+a{color:var(--accent-ink)}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+</head>
+<body>
+
+<script src="/js/site-nav.js"></script>
+
+<main>
+<h1>Regime Event — SCCR 0.16 → 0.44: The Fee Market's Storage Coverage, Measured Live</h1>
+<p class="meta">Published 2026-08-21 · Source: live <code>/data/sccr_history.json</code> + <code>/data/sccr_latest.json</code> (spec v2.1.0; N=32,000 at the time of writing — since re-based to the measured reachable count 26,586, T=10yr)</p>
+
+<blockquote><strong>SCCR rose from ~0.16 to ~0.44 in roughly 4–5 days</strong> — the fee market's
+storage coverage doubled-then-nearly-tripled, measured live on real blocks.</blockquote>
+
+<p>"Storage Cost Coverage Ratio" = transaction fees ÷ modeled 10-year storage cost across the measured
+reachable node set (32,000 at the time of writing; re-based to 26,586 on 2026-09-17). Below 1.0 = fees do not cover what the data costs the network. It is a <strong>live,
+dated</strong> quantity — and it just moved sharply.</p>
+
+<h2>The measured series (last 8 points, from the live record)</h2>
+<div class="table-wrap">
+<table>
+<tr><th>Date</th><th>avg_SCCR</th><th>blocks</th><th>below 1×</th></tr>
+<tr><td>2026-08-14</td><td>0.2378</td><td>148</td><td>99.3%</td></tr>
+<tr><td>2026-08-15</td><td>0.2095</td><td>147</td><td>99.3%</td></tr>
+<tr><td>2026-08-16</td><td><strong>0.1574</strong> (recent low)</td><td>154</td><td>100%</td></tr>
+<tr><td>2026-08-17</td><td>0.1830</td><td>164</td><td>100%</td></tr>
+<tr><td>2026-08-18</td><td>0.2232</td><td>149</td><td>100%</td></tr>
+<tr><td>2026-08-19</td><td>0.3187</td><td>119</td><td>100%</td></tr>
+<tr><td>2026-08-20</td><td>0.4059</td><td>126</td><td>98.4%</td></tr>
+<tr><td>2026-08-21</td><td><strong>0.4433</strong></td><td>133</td><td><strong>96.2%</strong></td></tr>
+</table>
+</div>
+
+<p><strong>Bottom line:</strong> avg SCCR is up <strong>~2.8×</strong> from its 5-day low
+(0.1574 → 0.4433). The share of blocks below the full-coverage 1× threshold has dropped from
+100% to <strong>96.2%</strong> — the fee market is now pricing a larger fraction of the storage
+externality than a week ago, while coverage climbs.</p>
+
+<h2>Why it matters (factual reading, no spin)</h2>
+<ul>
+<li>This is the first <strong>sustained break above the ~0.22–0.29 band</strong> that characterized
+the Aug 02–15 record, into a new, higher regime. That band was the historical baseline for the
+unpriced-storage-externality thesis; today's reading is material evidence the gap is
+<strong>fee-market-driven and time-varying</strong>, not a fixed constant.</li>
+<li>All figures reference the real record: <code>data/sccr_history.json</code> (14 points,
+08-02→08-21) and <code>data/sccr_latest.json</code> (avg 0.443333, below_1x 128/133 = 96.24%).</li>
+<li>Methodological honesty: N is a measured reachable <strong>lower bound</strong> (the 32,000 figure at the time of writing was an addrman <em>address</em> sample, not a node count; re-based to 26,586 on 2026-09-17); T=10yr is an
+assumption; the ratio reflects fee pressure, not a change in storage physics.</li>
+</ul>
+
+<h2>Provenance</h2>
+<pre><code>source  : /data/sccr_history.json + /data/sccr_latest.json (live, bitcoinsahi.com)
+writer  : .github/workflows/research-data.yml → tools/generate_research_data.js --only sccr
+model   : sccr_live.py --frozen, spec v2.1.0
+verified: curl https://bitcoinsahi.com/data/sccr_history.json → count 14, matches origin/main</code></pre>
+</main>
+</body>
+</html>

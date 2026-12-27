@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mining energy cost vs production value by era: the ratio rose from 0.32 (2017) to 0.84 (2026) while fees fell from 35.7% to 0.7% of production cost.">
+<meta property="og:title" content="Research Changelog">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bitcoinsahi.com/research/changelog">
+<meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://bitcoinsahi.com/research/changelog">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"},{"@type":"ListItem","position":3,"name":"CHANGELOG","item":"https://bitcoinsahi.com/research/changelog"}]}
+</script>
+<title>Research Changelog — BSAHI</title>
+<style>:root{
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
+.datacard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;margin:14px 0}
+.datacard b{color:var(--ink)}
+.kv{color:var(--ink-2);font-size:.92rem;line-height:1.9}
+.kv code{color:var(--accent-ink)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
+
+p,li,dd,blockquote{overflow-wrap:anywhere}
+</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"Research Changelog","name":"Research Changelog","url":"https://bitcoinsahi.com/research/changelog","mainEntityOfPage":"https://bitcoinsahi.com/research/changelog","author":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"isPartOf":{"@id":"https://bitcoinsahi.com/#website"},"license":"https://creativecommons.org/licenses/by/4.0/","inLanguage":"en","datePublished":"2026-09-17","dateModified":"2026-09-17"}
+</script>
+</head>
+<body>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>Research Changelog</h1>
+<h2>2026-09-18 — Accuracy sweep: fee-rate units, N-derivation, stale metadata</h2>
+<p>Verified defects fixed (each reproduced against live data before and after):</p>
+<ul>
+<li><strong>Fee-rate unit error (4x).</strong> <code>viz-fees.js</code>, <code>viz-send.js</code>, <code>viz-research.js</code>, <code>generate_viz_data.js</code> and <code>data-engine.js</code> divided block fees by <strong>4,000,000</strong> (the consensus WEIGHT limit) instead of <strong>1,000,000</strong> vBYTES. Block 967352 read <strong>0.37 sat/vB</strong> instead of the true <strong>1.486</strong>. All fee-rate conversions now use vBYTES; the weight-limit uses of 4,000,000 are unchanged and correct.</li>
+<li><strong>model-spec self-contradiction.</strong> <code>quantities.N</code> was re-based to 26,586 while <code>L_net</code> still held the N=32,000 value (5627.808) and <code>bw_cost_per_year_net</code> held 126230.4 — a consumer trusting them computed SCCR ~17% low. Both are now DERIVED from <code>quantities.N</code> (L_net = 4675.653, bw_net = 104873.8) and the SCCR descriptive value no longer hardcodes a point.</li>
+<li><strong>New drift assertion</strong> in <code>integrity_audit.py</code>: recomputes every N-derived value from <code>quantities.N</code> and FAILs on drift (demonstrated firing).</li>
+<li><strong>llms.txt</strong> told AI crawlers &quot;N = 32,000, model-spec v2.1.0&quot; (~20% low). Now N = 26,586 (lower bound) · v2.1.1, and states SCCR is an upper bound.</li>
+<li><strong>Missing-price rule unified</strong> across JS/Python/C: a block with no price is SKIPPED (never fabricated). JS previously defaulted to 64000, Python to 0. Frozen-capture reproduction unchanged (155/155, ALL THREE AGREE).</li>
+<li><strong>Working-paper date/N mislabels.</strong> The 0.4813 / 142-blocks / 94.37% figures are <strong>Aug 24</strong>, not Sep 07 (true Sep 07 = 0.307344, 138 blocks, 100% below); the quoted series range was also stale N=32,000-era. Corrected in five places.</li>
+<li><strong>sccr_history is sparse, not contiguous.</strong> Labelled as such in the writer and the committed file (one snapshot per day a run occurred; gaps are real).</li>
+<li><strong>Homepage skyline caption</strong> said &quot;last 24h&quot; over a 97-point sample spanning ~29 days (7 distinct days). Captions corrected.</li>
+<li><strong>Hardcoded fallback</strong> <code>d.N || 32000</code> in the SCCR calculator -&gt; 26,586.</li>
+<li><strong>Pipeline (ops-health DEGRADED):</strong> the 30% capture-failure ratio was a transient DNS storm (<code>getaddrinfo ENOTFOUND</code>) during a network switch, not broken endpoints — it is self-clearing (30% / 24h -&gt; 10% / 12h -&gt; 0% / last 2h). The separate orchestrator-heartbeat alert refers to the engagement orchestrator, which is not launchd-scheduled (dormant, not stalled).</li>
+</ul>
+<h2>2026-09-18 — SCCR self-heal + D5 freeze for pre-print</h2>
+<ul>
+<li><strong>SCCR pipeline was silently stalled.</strong> The cloud tier (<code>research-data.yml</code>) had not published since 2026-09-17 11:12 and the local tracker is disabled by design, so the headline sat at a manual run&#x27;s value. Added <code>tools/research/sccr_fallback.py</code>: if the committed <code>data/sccr.json</code> is older than 2 h, it re-derives from the local capture DB; otherwise it is inert (never a second writer). Wired into <code>com.bsahi.collectors</code>. Refreshed 0.36238/139 -&gt; <strong>0.321889/140</strong>, with <code>fee_allocation</code> and <code>sccr_sensitivity</code> following.</li>
+<li><strong>D5 clearnet census frozen at 0</strong> with a measured rationale (<code>research/cgnat-containment-finding.md</code>): both available networks are CGNAT (mobile: symmetric, multi-egress; JioFiber: four stacked private hops). Every alternative path was tested and closed (port-forward, UPnP, NAT-PMP, IPv6, Tor identity, STUN/hole-punch, free sandboxes, Play-with-Docker, ngrok, zrok).</li>
+<li>New <code>tools/net/census.py</code> — unified, environment-adaptive census emitting DISTINCT / CONCURRENCY / CONTAINED with the strongest honest bound.</li>
+<li>New <code>tools/net/deploy_sentinel_remote.sh</code> — one-command deploy of the seeding sentinel to any public-IP host, for the moment one exists.</li>
+</ul>
+<p>Dated changes to BSAHI&#x27;s measurements, grades, and methods. Corrections are recorded here with their cause. Newest first.</p>
+<h2>2026-09-17 — SCCR ownership resolved: the cloud is the single writer</h2>
+<ul>
+<li>The SCCR is generated by <strong>GitHub Actions</strong> (<code>research-data.yml</code>, every 30 min): the public 24h fee endpoint → the live capture → <code>sccr_live.py --frozen</code> → <code>data/sccr*.json</code>. It is <strong>Mac-independent by design</strong> — the research tier stays fresh when this machine is off.</li>
+<li>The local <code>com.bsahi.sccr-tracker</code> launchd job (daily, live-DB mode) is <strong>Disabled by design</strong>, not broken. It would be a <em>second writer</em> of <code>sccr.json</code> and race the cloud. <strong>Do not re-enable it without retiring the cloud writer first.</strong> Earlier &quot;runs daily locally&quot; references were misleading and are corrected here and in <code>sccr_live_runner.js</code>.</li>
+<li>Consequence: <code>research-data.yml</code> now stages everything the chain writes — <code>sccr_sensitivity.json</code>, <code>fee_allocation.json</code>, <code>datasets.json</code>, the baked static HTML, and the tokenised <code>research/<em>.html</code> pages — and its rebase-conflict path covers the HTML. Previously it staged <code>sccr</em>.json</code> only, so the cloud wrote those artifacts and then discarded them.</li>
+<li>Local capture of the <em>other</em> metrics is owned by <code>com.bsahi.collectors</code> (see the same-day persistent-collector entry).</li>
+</ul>
+<h2>2026-09-17 — Persistent local collectors + a dataset staleness guard</h2>
+<ul>
+<li>The population / per-block / UTXO instruments ran in plain <code>nohup</code> loops under <code>/tmp</code>: macOS clears <code>/tmp</code> on reboot, the loops died on logout, and nothing restarted them — so capture stopped silently while the site kept serving the last values. <code>node_census_capture.py</code> (the canonical N source) and <code>mining_concentration.py</code> had no scheduler at all.</li>
+<li>New <code>tools/agents/29-local-collectors.js</code> (launchd <code>com.bsahi.collectors</code>, every 15 min) runs each instrument on its own cadence from a <code>~/.bsahi</code> state file. Legacy <code>/tmp/supervise_*.sh</code> loops retired.</li>
+<li><code>20-site-health-agent.js</code> now also checks dataset freshness against a tolerable-age table and raises the normal alert path — a dead collector can no longer present as HEALTHY. Exposed in <code>/data/site-health.json</code>.</li>
+<li>Fixed <code>node_census_capture.py</code>: <code>json.load(path)</code> passed a string where a file object is required, crashing on every cached Wayback file.</li>
+<li>Fixed a two-writer conflict on <code>data/mining_concentration.json</code>: <code>pool_concentration.py</code> (schema v2, MEASURED) is canonical; the legacy <code>mining_concentration.py</code> (v1 stub) now refuses to overwrite a v2 file.</li>
+</ul>
+<h2>2026-09-17 — Population thread: versioned snapshot + N single-source fix</h2>
+<ul>
+<li>New <code>tools/research/population_snapshot.py</code> -&gt; <code>data/population_snapshot.json</code>: a dated, SHA-256-hashed pin of the population-observability workstream (N and its provenance, the three quantities, the observed activity partition, and every contributing dataset). Drift in any slow-moving input is now detectable; the three re-sampled instruments are flagged as expected to move.</li>
+<li><strong>Defect found and fixed — a duplicate N in the single source of truth.</strong> The legacy top-level <code>census</code> block in <code>research/model-spec.json</code> still carried the superseded <code>N=32000</code>, so the C leg of <code>research/reproduce/cross_check.sh</code> read 32,000 while JS/Python read <code>quantities.N = 26586</code>: the published three-way reproduction <strong>failed</strong> (0.2406 vs 0.2896). Root cause, not symptom — the stale duplicate was removed so N has exactly one surface (<code>quantities.N</code>), and <code>sccr_live.py</code> reads the N provenance from there (falling back to the reachable-node series, then the legacy addrman mirror). Cross-check now returns <strong>ALL THREE IMPLEMENTATIONS AGREE</strong>.</li>
+<li>Regenerated <code>data/reproduction_verification.json</code>: frozen-capture average <strong>0.240641 -&gt; 0.289645</strong> (= x32000/26586), 155/155 heights matched, max per-block diff 5e-7, spec v2.1.1. <code>research/replicate.md</code> expected-value corrected and extended with the population-replication method.</li>
+</ul>
+<h2>2026-09-17 — Phase C: N re-based to the measured validating-node count</h2>
+<ul>
+<li><strong>N: 32,000 -&gt; 26,586</strong> (measured reachable validating-node count, btcnodes 2026-09-16). The previous 32,000 was an address-manager sample at the request ceiling, never a node count.</li>
+<li>SCCR is inverse-linear in N, so <strong>every SCCR value rises by 32000/26586 = 1.2036x (+20.4%)</strong>: the live headline moves <strong>0.2883 -&gt; 0.347</strong>; <code>L_net</code> 5,627.80 -&gt; <strong>4,675.65</strong> USD/block.</li>
+<li>Regenerated: <code>sccr.json</code>, <code>sccr_latest.json</code>, <code>sccr_history.json</code> (37 points, exact rescale), <code>sccr_historical_series.json</code>, <code>sccr_sensitivity.json</code>, <code>fee_allocation.json</code>. Re-based the working paper&#x27;s headline figures and labelled §5.4 as the pre-re-base record.</li>
+<li>Root-cause fix: <code>sccr_historical_reconstruct.py</code>, <code>sccr_dynamics.py</code> and <code>sccr_sensitivity.py</code> now <strong>read N from <code>model-spec.json</code></strong> instead of hardcoding 32,000 — single source of truth.</li>
+<li>N remains a <strong>lower bound</strong> (non-listening nodes are unobservable); a larger N would lower the SCCR. Spec version 2.1.0 -&gt; <strong>2.1.1</strong>.</li>
+</ul>
+<h2>2026-09-17 — Fee allocation &amp; security budget (Phase C2)</h2>
+<ul>
+<li>New instrument <code>tools/research/fee_allocation.py</code> -&gt; <code>data/fee_allocation.json</code>: the three claims on fee revenue, per block, and the subsidy crossover. 2026: security/production claim <strong>$198,549/block</strong> (fees cover 0.7%, subsidy 107%), storage externality <strong>$5,628/block</strong> (fees cover 28.8% = the SCCR), fee revenue <strong>$1,415/block</strong>. At the current price the subsidy alone stops covering the network energy cost of production around <strong>2028</strong>.</li>
+<li>Published at <code>/research/fee-allocation</code>; added to the dataset index, the hub, the dashboard and the sitemap.</li>
+<li>Clarified the role split: <strong>miners are fee recipients; validators are cost bearers</strong> — that asymmetry is the externality. <code>N</code> remains the validating set.</li>
+</ul>
+<h2>2026-09-17 — node-count semantics correction</h2>
+<ul>
+<li><strong>Incorrect framing removed.</strong> The paper described <code>getnodeaddresses</code> returning <strong>32,000</strong> as a <em>lower bound on reachable nodes</em>. It is not: <code>getnodeaddresses 32000</code> returns addresses from the node&#x27;s <strong>address manager</strong> (learned via <strong>addr gossip</strong>) and 32,000 was the <em>requested ceiling</em>, returned in full. It is a lower bound on <strong>gossiped addresses</strong> — a set including stale/unreachable entries, sized by peer count and uptime — <strong>not</strong> a node count and <strong>not</strong> a bound on reachable nodes. Corrected in <code>model-spec.json</code>, <code>node_census.json</code>, the census agent, and the working paper (§5.4 and all dependent rows).</li>
+<li><strong>Measured reachable nodes: 26,586</strong> (btcnodes crawl, 2026-09-16) — reported separately from the address sample.</li>
+<li><strong>Census tool switched to <code>getnodeaddresses 0</code></strong> (returns <em>all</em> known addresses, per Core docs) so the addrman size is exact rather than truncated at the request ceiling.</li>
+<li><strong><code>N = 32,000</code> marked provisional / deprecated as a node count</strong>; the SCCR value is unchanged pending Phase C (re-basing N on the observability model). N 32K -&gt; 26.6K would move the headline ~+20%; the direction is unchanged.</li>
+<li>New <code>data/verification_population.json</code> and <code>/research/verification-population</code>.</li>
+<li><strong>Integrity audit added</strong> (<code>tools/research/integrity_audit.py</code>): heights/dates monotonicity, anchor consistency, unit agreement, provenance, layer classification. Runs as a gate.</li>
+<li><strong>Units correction (Observed→corrected):</strong> <code>production_cost_ratio.py</code> stored the hash-rate series (unit <strong>TH/s</strong>) under the field <code>hashrate_ehs</code> — a 10⁶ mislabel. The power calculation was correct; the label was not. Now stores <code>hashrate_ths</code> and a derived <code>hashrate_ehs</code>, and the audit asserts the relation.</li>
+<li><strong>Evidence Matrix published</strong> (<code>/research/evidence-matrix</code>): 27 headline numbers classified Observed / Reconstructed / Modelled with source, date and grade.</li>
+<li><strong>UTXO measurement pipeline added</strong> (<code>utxo_state_measure.py</code>) and a first <strong>Observed</strong> <code>gettxoutsetinfo</code> row captured (h671,462 · 72,234,156 UTXOs · 4.39 GB). The 2013-2026 UTXO table remains Reconstructed (grade <strong>D</strong>).</li>
+<li><strong>SCCR hardening:</strong> exact sensitivity bands over N×T×C (below 1.0 in 22/27 combinations; <strong>N dominates</strong> the uncertainty at 10×), a bootstrap 95% CI for the mean of 155 real blocks (0.2131–0.2707), and a named-archetype electricity scenario table. Published at <code>/research/sccr-sensitivity</code>.</li>
+<li><strong>Reproduction verified:</strong> JS = Python = C on the frozen capture (155/155 heights, max |diff| 4.9e-7); recorded in <code>data/reproduction_verification.json</code>.</li>
+<li><strong>Per-block strip renamed</strong> to <strong>per-block SPOT validation</strong> with an explicit sample-size caveat; sample size increased from 3 to 12 blocks per era.</li>
+<li><strong>Methodology paper v1.0 published</strong> (<code>/research/methodology</code>); versioned <strong>dataset index</strong> (<code>/data/datasets.json</code>) and <strong>replication invite</strong> (<code>/research/replicate</code>) added.</li>
+</ul>
+<h2>2026-09-16</h2>
+<ul>
+<li><strong>Historical series frozen:</strong> difficulty 2009→2026 (1,614 points) and mempool congestion 2016→2026 (1,498 points) from primary sources; row 10 (hashrate) B→A, row 3 (congestion) B→B*.</li>
+<li><strong>Production-cost scenarios:</strong> the single assumed electricity price replaced by a scenario table across $0.03–$0.15/kWh.</li>
+<li><strong>Per-block spot validation</strong> strip published for 2010–2026.</li>
+</ul>
+<h2>2026-09-15</h2>
+<ul>
+<li><strong>UTXO series reachability</strong> documented (no continuous public source found; grade D recorded rather than estimated); VCI chain leg cross-checked to 2.7%.</li>
+<li><strong>Pool hashrate reachability</strong> documented; attribution validated internally 7/7.</li>
+</ul>
+<h2>2026-09-10</h2>
+<ul>
+<li><strong>BIP-110 Post-Lock-In Case Study</strong> published (1,862 words, primary-source chronology); author byline corrected to the Independent Researcher (not a council).</li>
+</ul>
+<h2>2026-09-09</h2>
+<ul>
+<li><strong>UTXO cost ratio</strong> (reconstructed era table) published; grade <strong>D</strong> recorded.</li>
+</ul>
+<h2>2026-08-21</h2>
+<ul>
+<li><strong>Regime event</strong> observed: SCCR rose ~0.16 → ~0.44 in ~five days, measured live.</li>
+</ul>
+<h2>2026-08-11</h2>
+<ul>
+<li><strong>SCCR trend note</strong>: the ratio fell from ~0.28 to ~0.238 across the first measured week (early series; uncertainty stated).</li>
+</ul>
+<h2>2026-08-02</h2>
+<ul>
+<li><strong>SCCR measurement begins.</strong> First live readings; the daily tracker installed.</li>
+</ul>
+<h2>Earlier</h2>
+<ul>
+<li><strong>Model correction (pre-launch):</strong> a <strong>10× time-horizon error</strong> in our own storage-cost model was found and fixed; every dependent value was regenerated and the conclusion survived. This precedent is why corrections are published here.</li>
+</ul>
+<div class="datacard"><div class="kv">Data source: <code>data/datasets.json</code> — deterministic, frozen-input instrument; re-runnable offline.</div></div>
+<p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+</body>
+</html>

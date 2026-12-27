@@ -1,0 +1,4066 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T23:26:11.275Z",
+  "source": "GitHub Actions (public API: blockstream.info tip + mempool.space /api/v1/block/:hash, /api/block/:hash/txids, /api/tx/:txid)",
+  "available": true,
+  "date": "2026-12-26",
+  "note": "SegWit share = extras.segwitTotalTxs / tx_count (authoritative, mempool.space block summary). Legacy = 100 - SegWit. Taproot = share of uniformly-sampled spends with a v1_p2tr (P2TR) input (98897 sampled non-coinbase txs, 397 GH capture rounds, aggregated across runs; labeled sampled, not exhaustive; P2SH-wrapped segwit counts as legacy). Effective TPS = total tx / (N blocks x avg block interval) from real blocks — NOT an invented constant; theoretical max 7 TPS kept only as a reference. Weight utilization = avg block weight / 4M WU. Produced by GitHub Actions — survives the local Mac being off.",
+  "blocks_sampled": 10,
+  "heights": [
+    981744,
+    981745,
+    981746,
+    981747,
+    981748,
+    981749,
+    981750,
+    981751,
+    981752,
+    981753
+  ],
+  "tx_count": 55940,
+  "segwit_pct": 80.6,
+  "taproot_pct": 8.2,
+  "taproot_sample_size": 98897,
+  "legacy_pct": 19.4,
+  "weight_utilization_pct": 99.86,
+  "avg_block_interval_s": 701.25,
+  "effective_tps": 7.98,
+  "theoretical_max_tps": 7,
+  "per_block": [
+    {
+      "h": 981744,
+      "tx": 7276,
+      "weight": 3992774,
+      "segwit_txs": 7238
+    },
+    {
+      "h": 981745,
+      "tx": 3736,
+      "weight": 3994100,
+      "segwit_txs": 3603
+    },
+    {
+      "h": 981746,
+      "tx": 5158,
+      "weight": 3993667,
+      "segwit_txs": 3204
+    },
+    {
+      "h": 981747,
+      "tx": 5034,
+      "weight": 3993627,
+      "segwit_txs": 4966
+    },
+    {
+      "h": 981748,
+      "tx": 4827,
+      "weight": 3993675,
+      "segwit_txs": 4525
+    },
+    {
+      "h": 981749,
+      "tx": 8919,
+      "weight": 3993797,
+      "segwit_txs": 1734
+    },
+    {
+      "h": 981750,
+      "tx": 5603,
+      "weight": 3997734,
+      "segwit_txs": 5020
+    },
+    {
+      "h": 981751,
+      "tx": 5516,
+      "weight": 3997694,
+      "segwit_txs": 5019
+    },
+    {
+      "h": 981752,
+      "tx": 6783,
+      "weight": 3992779,
+      "segwit_txs": 6767
+    },
+    {
+      "h": 981753,
+      "tx": 3088,
+      "weight": 3994097,
+      "segwit_txs": 3017
+    }
+  ],
+  "_state": {
+    "bySample": {
+      "967520": {
+        "height": 967520,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 231,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967548": {
+        "height": 967548,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 220,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967574": {
+        "height": 967574,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 214,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967590": {
+        "height": 967590,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 219,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967615": {
+        "height": 967615,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 218,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967659": {
+        "height": 967659,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 220,
+        "legacy": 12,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967686": {
+        "height": 967686,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 218,
+        "legacy": 19,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967709": {
+        "height": 967709,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 216,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967721": {
+        "height": 967721,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 198,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967731": {
+        "height": 967731,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 203,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967746": {
+        "height": 967746,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 230,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967756": {
+        "height": 967756,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 224,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967776": {
+        "height": 967776,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 5,
+        "segwit": 233,
+        "legacy": 12,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967806": {
+        "height": 967806,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 232,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967821": {
+        "height": 967821,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 199,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967857": {
+        "height": 967857,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 221,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967879": {
+        "height": 967879,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 228,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967897": {
+        "height": 967897,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 1,
+        "segwit": 234,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967917": {
+        "height": 967917,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 214,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967960": {
+        "height": 967960,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 203,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "967998": {
+        "height": 967998,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 205,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968031": {
+        "height": 968031,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 207,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968051": {
+        "height": 968051,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 203,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968072": {
+        "height": 968072,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 206,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968112": {
+        "height": 968112,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 206,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968141": {
+        "height": 968141,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 205,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968166": {
+        "height": 968166,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 204,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968199": {
+        "height": 968199,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 199,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968210": {
+        "height": 968210,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 195,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968238": {
+        "height": 968238,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 186,
+        "legacy": 46,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968274": {
+        "height": 968274,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 202,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968300": {
+        "height": 968300,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 202,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968320": {
+        "height": 968320,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 211,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968329": {
+        "height": 968329,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 199,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968346": {
+        "height": 968346,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 203,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968374": {
+        "height": 968374,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 198,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968399": {
+        "height": 968399,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 210,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968435": {
+        "height": 968435,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 11,
+        "segwit": 185,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968458": {
+        "height": 968458,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 217,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968474": {
+        "height": 968474,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 206,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968510": {
+        "height": 968510,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 195,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968543": {
+        "height": 968543,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 214,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968562": {
+        "height": 968562,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 211,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968581": {
+        "height": 968581,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 206,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968593": {
+        "height": 968593,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 190,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968619": {
+        "height": 968619,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 200,
+        "legacy": 39,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968654": {
+        "height": 968654,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 197,
+        "legacy": 47,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968679": {
+        "height": 968679,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 193,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968710": {
+        "height": 968710,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 215,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968733": {
+        "height": 968733,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 219,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968748": {
+        "height": 968748,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 199,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968765": {
+        "height": 968765,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 217,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968794": {
+        "height": 968794,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 201,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968840": {
+        "height": 968840,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 213,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968860": {
+        "height": 968860,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 191,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968884": {
+        "height": 968884,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 206,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968900": {
+        "height": 968900,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 206,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968919": {
+        "height": 968919,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 195,
+        "legacy": 47,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "968966": {
+        "height": 968966,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 188,
+        "legacy": 51,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969024": {
+        "height": 969024,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 3,
+        "segwit": 207,
+        "legacy": 40,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969057": {
+        "height": 969057,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 204,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969087": {
+        "height": 969087,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 3,
+        "segwit": 184,
+        "legacy": 63,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969129": {
+        "height": 969129,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 203,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969173": {
+        "height": 969173,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 205,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969195": {
+        "height": 969195,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 41,
+        "segwit": 186,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969227": {
+        "height": 969227,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 213,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969257": {
+        "height": 969257,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 214,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969296": {
+        "height": 969296,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 195,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969319": {
+        "height": 969319,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 31,
+        "segwit": 191,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969350": {
+        "height": 969350,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 190,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969370": {
+        "height": 969370,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 204,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969409": {
+        "height": 969409,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 200,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969453": {
+        "height": 969453,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 202,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969486": {
+        "height": 969486,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 200,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969505": {
+        "height": 969505,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 192,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969532": {
+        "height": 969532,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 205,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969578": {
+        "height": 969578,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 14,
+        "segwit": 174,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969613": {
+        "height": 969613,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 205,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969633": {
+        "height": 969633,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 205,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969650": {
+        "height": 969650,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 182,
+        "legacy": 49,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969684": {
+        "height": 969684,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 184,
+        "legacy": 55,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969726": {
+        "height": 969726,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 208,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969741": {
+        "height": 969741,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 11,
+        "segwit": 185,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969752": {
+        "height": 969752,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 215,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969769": {
+        "height": 969769,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 195,
+        "legacy": 43,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969785": {
+        "height": 969785,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 11,
+        "segwit": 162,
+        "legacy": 52,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969811": {
+        "height": 969811,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 185,
+        "legacy": 51,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969857": {
+        "height": 969857,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 213,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969884": {
+        "height": 969884,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 207,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969908": {
+        "height": 969908,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 2,
+        "segwit": 217,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969925": {
+        "height": 969925,
+        "txs": 248,
+        "nonCoinbase": 248,
+        "taproot": 10,
+        "segwit": 192,
+        "legacy": 46,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "969966": {
+        "height": 969966,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 175,
+        "legacy": 57,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970043": {
+        "height": 970043,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 176,
+        "legacy": 52,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970086": {
+        "height": 970086,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 190,
+        "legacy": 49,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970118": {
+        "height": 970118,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 194,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970155": {
+        "height": 970155,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 196,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970197": {
+        "height": 970197,
+        "txs": 237,
+        "nonCoinbase": 237,
+        "taproot": 15,
+        "segwit": 185,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970234": {
+        "height": 970234,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 5,
+        "segwit": 210,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970263": {
+        "height": 970263,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 4,
+        "segwit": 214,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970305": {
+        "height": 970305,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 190,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970350": {
+        "height": 970350,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 19,
+        "segwit": 170,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970386": {
+        "height": 970386,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 177,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970410": {
+        "height": 970410,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 190,
+        "legacy": 45,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970451": {
+        "height": 970451,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 188,
+        "legacy": 40,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970498": {
+        "height": 970498,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 195,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970522": {
+        "height": 970522,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 216,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970549": {
+        "height": 970549,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 197,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970594": {
+        "height": 970594,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 197,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970642": {
+        "height": 970642,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 191,
+        "legacy": 45,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970672": {
+        "height": 970672,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 198,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970693": {
+        "height": 970693,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 191,
+        "legacy": 43,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970726": {
+        "height": 970726,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 206,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970754": {
+        "height": 970754,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 209,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970790": {
+        "height": 970790,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 197,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970820": {
+        "height": 970820,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 183,
+        "legacy": 56,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970846": {
+        "height": 970846,
+        "txs": 245,
+        "nonCoinbase": 245,
+        "taproot": 11,
+        "segwit": 195,
+        "legacy": 39,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970871": {
+        "height": 970871,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 193,
+        "legacy": 48,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970918": {
+        "height": 970918,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 17,
+        "segwit": 166,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970957": {
+        "height": 970957,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 202,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "970980": {
+        "height": 970980,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 204,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971009": {
+        "height": 971009,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 188,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971053": {
+        "height": 971053,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 197,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971111": {
+        "height": 971111,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 179,
+        "legacy": 50,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971148": {
+        "height": 971148,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 35,
+        "segwit": 184,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971181": {
+        "height": 971181,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 186,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971230": {
+        "height": 971230,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 182,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971279": {
+        "height": 971279,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 199,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971315": {
+        "height": 971315,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 199,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971335": {
+        "height": 971335,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 184,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971375": {
+        "height": 971375,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 183,
+        "legacy": 47,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971407": {
+        "height": 971407,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 190,
+        "legacy": 39,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971448": {
+        "height": 971448,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 186,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971470": {
+        "height": 971470,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 188,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971482": {
+        "height": 971482,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 197,
+        "legacy": 42,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971512": {
+        "height": 971512,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 186,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971550": {
+        "height": 971550,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 204,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971588": {
+        "height": 971588,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 212,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971616": {
+        "height": 971616,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 211,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971628": {
+        "height": 971628,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 213,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971640": {
+        "height": 971640,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 213,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971678": {
+        "height": 971678,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 203,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971705": {
+        "height": 971705,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 195,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971732": {
+        "height": 971732,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 205,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971758": {
+        "height": 971758,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 212,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971776": {
+        "height": 971776,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 206,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971785": {
+        "height": 971785,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 207,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971815": {
+        "height": 971815,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 196,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971839": {
+        "height": 971839,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 180,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971868": {
+        "height": 971868,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 187,
+        "legacy": 55,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971884": {
+        "height": 971884,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 204,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971898": {
+        "height": 971898,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 196,
+        "legacy": 47,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971908": {
+        "height": 971908,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 210,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971918": {
+        "height": 971918,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 201,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971940": {
+        "height": 971940,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 167,
+        "legacy": 45,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971961": {
+        "height": 971961,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 34,
+        "segwit": 157,
+        "legacy": 59,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "971995": {
+        "height": 971995,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 211,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972025": {
+        "height": 972025,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 97,
+        "segwit": 146,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972042": {
+        "height": 972042,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 228,
+        "legacy": 12,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972061": {
+        "height": 972061,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 224,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972077": {
+        "height": 972077,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 237,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972106": {
+        "height": 972106,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 220,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972132": {
+        "height": 972132,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 35,
+        "segwit": 198,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972183": {
+        "height": 972183,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 202,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972215": {
+        "height": 972215,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 231,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972234": {
+        "height": 972234,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 230,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972269": {
+        "height": 972269,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 36,
+        "segwit": 206,
+        "legacy": 8,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972307": {
+        "height": 972307,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 216,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972350": {
+        "height": 972350,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 51,
+        "segwit": 185,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972371": {
+        "height": 972371,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 189,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972388": {
+        "height": 972388,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 54,
+        "segwit": 182,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972399": {
+        "height": 972399,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 49,
+        "segwit": 188,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972429": {
+        "height": 972429,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 208,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972476": {
+        "height": 972476,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 226,
+        "legacy": 5,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972514": {
+        "height": 972514,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 222,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972535": {
+        "height": 972535,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 224,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972546": {
+        "height": 972546,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 215,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972572": {
+        "height": 972572,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 226,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972605": {
+        "height": 972605,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 221,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972626": {
+        "height": 972626,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 198,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972653": {
+        "height": 972653,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 208,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972667": {
+        "height": 972667,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 206,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972687": {
+        "height": 972687,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 232,
+        "legacy": 5,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972732": {
+        "height": 972732,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 59,
+        "segwit": 181,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972774": {
+        "height": 972774,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 43,
+        "segwit": 202,
+        "legacy": 5,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972809": {
+        "height": 972809,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 52,
+        "segwit": 184,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972830": {
+        "height": 972830,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 56,
+        "segwit": 175,
+        "legacy": 19,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972848": {
+        "height": 972848,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 57,
+        "segwit": 190,
+        "legacy": 3,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972871": {
+        "height": 972871,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 50,
+        "segwit": 190,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972904": {
+        "height": 972904,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 62,
+        "segwit": 169,
+        "legacy": 19,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972920": {
+        "height": 972920,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 59,
+        "segwit": 185,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972950": {
+        "height": 972950,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 45,
+        "segwit": 199,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972965": {
+        "height": 972965,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 55,
+        "segwit": 186,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972979": {
+        "height": 972979,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 35,
+        "segwit": 207,
+        "legacy": 8,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "972994": {
+        "height": 972994,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 36,
+        "segwit": 203,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973019": {
+        "height": 973019,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 232,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973056": {
+        "height": 973056,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 238,
+        "legacy": 3,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973080": {
+        "height": 973080,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 227,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973099": {
+        "height": 973099,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 39,
+        "segwit": 198,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973124": {
+        "height": 973124,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 235,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973142": {
+        "height": 973142,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 7,
+        "segwit": 236,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973157": {
+        "height": 973157,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 219,
+        "legacy": 12,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973203": {
+        "height": 973203,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 229,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973245": {
+        "height": 973245,
+        "txs": 249,
+        "nonCoinbase": 249,
+        "taproot": 21,
+        "segwit": 210,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973281": {
+        "height": 973281,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 238,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973309": {
+        "height": 973309,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 231,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973338": {
+        "height": 973338,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 222,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973380": {
+        "height": 973380,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 218,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973419": {
+        "height": 973419,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 223,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973449": {
+        "height": 973449,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 223,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973469": {
+        "height": 973469,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 231,
+        "legacy": 4,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973503": {
+        "height": 973503,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 234,
+        "legacy": 3,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973543": {
+        "height": 973543,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 209,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973578": {
+        "height": 973578,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 202,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973605": {
+        "height": 973605,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 40,
+        "segwit": 183,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973625": {
+        "height": 973625,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 214,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973666": {
+        "height": 973666,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 51,
+        "segwit": 159,
+        "legacy": 40,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973708": {
+        "height": 973708,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 26,
+        "segwit": 202,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973740": {
+        "height": 973740,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 206,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973755": {
+        "height": 973755,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 200,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973784": {
+        "height": 973784,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 207,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973830": {
+        "height": 973830,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 211,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973864": {
+        "height": 973864,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 188,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973891": {
+        "height": 973891,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 220,
+        "legacy": 8,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973915": {
+        "height": 973915,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 224,
+        "legacy": 6,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973956": {
+        "height": 973956,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 212,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "973990": {
+        "height": 973990,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 223,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974013": {
+        "height": 974013,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 221,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974035": {
+        "height": 974035,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 4,
+        "segwit": 234,
+        "legacy": 12,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974107": {
+        "height": 974107,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 222,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974143": {
+        "height": 974143,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 195,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974170": {
+        "height": 974170,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 210,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974190": {
+        "height": 974190,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 226,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974212": {
+        "height": 974212,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 45,
+        "segwit": 186,
+        "legacy": 19,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974262": {
+        "height": 974262,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 205,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974308": {
+        "height": 974308,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 220,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974337": {
+        "height": 974337,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 216,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974384": {
+        "height": 974384,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 202,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974428": {
+        "height": 974428,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 211,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974458": {
+        "height": 974458,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 6,
+        "segwit": 235,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974500": {
+        "height": 974500,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 234,
+        "legacy": 4,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974587": {
+        "height": 974587,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 209,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974611": {
+        "height": 974611,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 208,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974650": {
+        "height": 974650,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 167,
+        "legacy": 64,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974688": {
+        "height": 974688,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 213,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974754": {
+        "height": 974754,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 172,
+        "legacy": 50,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974806": {
+        "height": 974806,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 200,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974842": {
+        "height": 974842,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 202,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974866": {
+        "height": 974866,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 213,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974894": {
+        "height": 974894,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 173,
+        "legacy": 59,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974930": {
+        "height": 974930,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 204,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974956": {
+        "height": 974956,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 193,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "974990": {
+        "height": 974990,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 167,
+        "legacy": 72,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975011": {
+        "height": 975011,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 178,
+        "legacy": 63,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975042": {
+        "height": 975042,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 24,
+        "segwit": 168,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975071": {
+        "height": 975071,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 201,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975089": {
+        "height": 975089,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 200,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975106": {
+        "height": 975106,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 224,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975121": {
+        "height": 975121,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 26,
+        "segwit": 201,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975163": {
+        "height": 975163,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 191,
+        "legacy": 49,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975218": {
+        "height": 975218,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 197,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975253": {
+        "height": 975253,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 183,
+        "legacy": 59,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975299": {
+        "height": 975299,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 166,
+        "legacy": 69,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975338": {
+        "height": 975338,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 204,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975361": {
+        "height": 975361,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 222,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975406": {
+        "height": 975406,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 235,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975450": {
+        "height": 975450,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 26,
+        "segwit": 199,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975483": {
+        "height": 975483,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 182,
+        "legacy": 48,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975516": {
+        "height": 975516,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 223,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975549": {
+        "height": 975549,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 41,
+        "segwit": 190,
+        "legacy": 19,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975591": {
+        "height": 975591,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 211,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975616": {
+        "height": 975616,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 213,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975648": {
+        "height": 975648,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 46,
+        "segwit": 184,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975695": {
+        "height": 975695,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 226,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975718": {
+        "height": 975718,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 208,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975734": {
+        "height": 975734,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 34,
+        "segwit": 184,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975780": {
+        "height": 975780,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 215,
+        "legacy": 8,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975815": {
+        "height": 975815,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 198,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975841": {
+        "height": 975841,
+        "txs": 244,
+        "nonCoinbase": 244,
+        "taproot": 16,
+        "segwit": 178,
+        "legacy": 50,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975866": {
+        "height": 975866,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 203,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975922": {
+        "height": 975922,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 192,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "975980": {
+        "height": 975980,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 235,
+        "legacy": 5,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976011": {
+        "height": 976011,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 232,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976041": {
+        "height": 976041,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 192,
+        "legacy": 50,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976092": {
+        "height": 976092,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 199,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976164": {
+        "height": 976164,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 198,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976205": {
+        "height": 976205,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 204,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976257": {
+        "height": 976257,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 194,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976313": {
+        "height": 976313,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 11,
+        "segwit": 191,
+        "legacy": 48,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976361": {
+        "height": 976361,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 179,
+        "legacy": 47,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976411": {
+        "height": 976411,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 34,
+        "segwit": 180,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976465": {
+        "height": 976465,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 203,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976508": {
+        "height": 976508,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 190,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976560": {
+        "height": 976560,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 34,
+        "segwit": 174,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976618": {
+        "height": 976618,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 196,
+        "legacy": 40,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976660": {
+        "height": 976660,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 198,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976707": {
+        "height": 976707,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 204,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976757": {
+        "height": 976757,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 199,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976794": {
+        "height": 976794,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 201,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976839": {
+        "height": 976839,
+        "txs": 200,
+        "nonCoinbase": 200,
+        "taproot": 24,
+        "segwit": 138,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976906": {
+        "height": 976906,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 205,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976942": {
+        "height": 976942,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 202,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "976967": {
+        "height": 976967,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 202,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977017": {
+        "height": 977017,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 39,
+        "segwit": 201,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977067": {
+        "height": 977067,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 33,
+        "segwit": 210,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977106": {
+        "height": 977106,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 215,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977131": {
+        "height": 977131,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 195,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977193": {
+        "height": 977193,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 214,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977285": {
+        "height": 977285,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 64,
+        "segwit": 166,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977336": {
+        "height": 977336,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 84,
+        "segwit": 129,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977402": {
+        "height": 977402,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 31,
+        "segwit": 206,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977456": {
+        "height": 977456,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 26,
+        "segwit": 193,
+        "legacy": 31,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977516": {
+        "height": 977516,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 212,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977576": {
+        "height": 977576,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 231,
+        "legacy": 10,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977624": {
+        "height": 977624,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 203,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977687": {
+        "height": 977687,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 217,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977727": {
+        "height": 977727,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 31,
+        "segwit": 208,
+        "legacy": 11,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977758": {
+        "height": 977758,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 21,
+        "segwit": 172,
+        "legacy": 57,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977818": {
+        "height": 977818,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 187,
+        "legacy": 53,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977865": {
+        "height": 977865,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 227,
+        "legacy": 7,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977910": {
+        "height": 977910,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 209,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977952": {
+        "height": 977952,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 203,
+        "legacy": 39,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "977991": {
+        "height": 977991,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 219,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978012": {
+        "height": 978012,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 210,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978065": {
+        "height": 978065,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 196,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978141": {
+        "height": 978141,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 196,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978196": {
+        "height": 978196,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 190,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978274": {
+        "height": 978274,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 200,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978392": {
+        "height": 978392,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 196,
+        "legacy": 38,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978502": {
+        "height": 978502,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 186,
+        "legacy": 39,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978658": {
+        "height": 978658,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 207,
+        "legacy": 24,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978780": {
+        "height": 978780,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 207,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978819": {
+        "height": 978819,
+        "txs": 224,
+        "nonCoinbase": 224,
+        "taproot": 31,
+        "segwit": 168,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978869": {
+        "height": 978869,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 49,
+        "segwit": 178,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978919": {
+        "height": 978919,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 209,
+        "legacy": 17,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978952": {
+        "height": 978952,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 233,
+        "legacy": 5,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "978992": {
+        "height": 978992,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 48,
+        "segwit": 175,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979040": {
+        "height": 979040,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 191,
+        "legacy": 21,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979087": {
+        "height": 979087,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 9,
+        "segwit": 232,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979142": {
+        "height": 979142,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 189,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979212": {
+        "height": 979212,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 224,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979268": {
+        "height": 979268,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 206,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979338": {
+        "height": 979338,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 220,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979474": {
+        "height": 979474,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 195,
+        "legacy": 27,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979532": {
+        "height": 979532,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 193,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979640": {
+        "height": 979640,
+        "txs": 225,
+        "nonCoinbase": 225,
+        "taproot": 18,
+        "segwit": 198,
+        "legacy": 9,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979722": {
+        "height": 979722,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 23,
+        "segwit": 202,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979805": {
+        "height": 979805,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 191,
+        "legacy": 43,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "979912": {
+        "height": 979912,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 199,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980008": {
+        "height": 980008,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 195,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980104": {
+        "height": 980104,
+        "txs": 226,
+        "nonCoinbase": 226,
+        "taproot": 13,
+        "segwit": 197,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980237": {
+        "height": 980237,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 178,
+        "legacy": 54,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980351": {
+        "height": 980351,
+        "txs": 249,
+        "nonCoinbase": 249,
+        "taproot": 14,
+        "segwit": 219,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980415": {
+        "height": 980415,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 202,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980460": {
+        "height": 980460,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 207,
+        "legacy": 23,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980499": {
+        "height": 980499,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 5,
+        "segwit": 225,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980530": {
+        "height": 980530,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 207,
+        "legacy": 25,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980559": {
+        "height": 980559,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 43,
+        "segwit": 175,
+        "legacy": 32,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980579": {
+        "height": 980579,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 17,
+        "segwit": 207,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980602": {
+        "height": 980602,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 190,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980628": {
+        "height": 980628,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 57,
+        "segwit": 171,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980662": {
+        "height": 980662,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 69,
+        "segwit": 163,
+        "legacy": 18,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980690": {
+        "height": 980690,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 34,
+        "segwit": 202,
+        "legacy": 14,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980708": {
+        "height": 980708,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 204,
+        "legacy": 22,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980726": {
+        "height": 980726,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 201,
+        "legacy": 20,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980752": {
+        "height": 980752,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 202,
+        "legacy": 16,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980790": {
+        "height": 980790,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 194,
+        "legacy": 26,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980816": {
+        "height": 980816,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 188,
+        "legacy": 40,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980836": {
+        "height": 980836,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 8,
+        "segwit": 207,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980854": {
+        "height": 980854,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 225,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980861": {
+        "height": 980861,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 205,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980903": {
+        "height": 980903,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 14,
+        "segwit": 174,
+        "legacy": 62,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980941": {
+        "height": 980941,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 193,
+        "legacy": 44,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980972": {
+        "height": 980972,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 4,
+        "segwit": 218,
+        "legacy": 28,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "980984": {
+        "height": 980984,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 13,
+        "segwit": 165,
+        "legacy": 72,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981003": {
+        "height": 981003,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 16,
+        "segwit": 171,
+        "legacy": 63,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981041": {
+        "height": 981041,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 22,
+        "segwit": 179,
+        "legacy": 49,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981097": {
+        "height": 981097,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 20,
+        "segwit": 197,
+        "legacy": 33,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981121": {
+        "height": 981121,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 25,
+        "segwit": 189,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981143": {
+        "height": 981143,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 170,
+        "legacy": 56,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981186": {
+        "height": 981186,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 29,
+        "segwit": 191,
+        "legacy": 30,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981226": {
+        "height": 981226,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 199,
+        "legacy": 41,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981257": {
+        "height": 981257,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 168,
+        "legacy": 67,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981289": {
+        "height": 981289,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 28,
+        "segwit": 207,
+        "legacy": 15,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981323": {
+        "height": 981323,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 190,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981344": {
+        "height": 981344,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 19,
+        "segwit": 196,
+        "legacy": 35,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981373": {
+        "height": 981373,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 12,
+        "segwit": 209,
+        "legacy": 29,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981414": {
+        "height": 981414,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 18,
+        "segwit": 176,
+        "legacy": 56,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981445": {
+        "height": 981445,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 26,
+        "segwit": 188,
+        "legacy": 36,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981472": {
+        "height": 981472,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 24,
+        "segwit": 189,
+        "legacy": 37,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981496": {
+        "height": 981496,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 15,
+        "segwit": 181,
+        "legacy": 54,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981533": {
+        "height": 981533,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 10,
+        "segwit": 192,
+        "legacy": 48,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981571": {
+        "height": 981571,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 27,
+        "segwit": 210,
+        "legacy": 13,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981600": {
+        "height": 981600,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 30,
+        "segwit": 163,
+        "legacy": 57,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981624": {
+        "height": 981624,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 45,
+        "segwit": 117,
+        "legacy": 88,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981663": {
+        "height": 981663,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 35,
+        "segwit": 181,
+        "legacy": 34,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981695": {
+        "height": 981695,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 32,
+        "segwit": 169,
+        "legacy": 49,
+        "unclassified": 0,
+        "captures": 1
+      },
+      "981753": {
+        "height": 981753,
+        "txs": 250,
+        "nonCoinbase": 250,
+        "taproot": 38,
+        "segwit": 167,
+        "legacy": 45,
+        "unclassified": 0,
+        "captures": 1
+      }
+    }
+  }
+}

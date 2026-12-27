@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitcoinSahi — Node Participation Visualization (Initiative 1)</title>
+    <style>
+        :root {
+            --bsahi-blue: #2d5aa0;
+            --bsahi-dark-blue: #1a3a70;
+            --bsahi-orange: #e86c00;
+            --bsahi-gray: #6b7a8c;
+            --bsahi-light-gray: #f5f6fa;
+            --bsahi-white: #ffffff;
+            --grade-a-color: #4c9c53;
+            --grade-b-color: #2b6cb0;
+            --grade-c-color: #e8c465;
+            --grade-d-hatch: #a6a6a6;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bsahi-white);
+            color: #1a1a2e;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: var(--bsahi-dark-blue);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--bsahi-blue);
+            font-size: 1.3rem;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+        
+        .visualization-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .four-populations-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .population-band {
+            flex: 1 1 200px;
+            min-width: 200px;
+            padding: 12px;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.85rem;
+            position: relative;
+        }
+        
+        .band-a { background: var(--grade-a-color); }
+        .band-b { background: var(--grade-b-color); }
+        .band-c { background: var(--grade-c-color); }
+        .band-d { background: var(--grade-d-hatch); 
+                  color: #fff;
+                  /* hatch pattern */ }
+        
+        .band-a .tooltip, .band-b .tooltip, .band-c .tooltip, .band-d .tooltip {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            margin-bottom: 8px;
+            z-index: 100;
+        }
+        .band-a:hover .tooltip, .band-b:hover .tooltip, .band-c:hover .tooltip, .band-d:hover .tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .band-d { 
+            background: #e0e0e0; 
+            color: #1a1a2e;
+            border: 2px dashed #aaa;
+        }
+        .band-d .tooltip {
+            background: #f5f5f5;
+            color: #1a1a2e;
+        }
+        
+        .population-detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .population-detail-table th {
+            background: #f5f6fa;
+            padding: 10px;
+            text-align left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #555;
+        }
+        
+        .population-detail-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .pop-a td { color: var(--grade-a-color); }
+        .pop-b td { color: var(--grade-b-color); }
+        .pop-c td { color: var(--grade-c-color); }
+        .pop-d td { color: #666; background: #fafafa; }
+        
+        .scqr-panel {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .bias-legend {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+        }
+        
+        .bias-legend h4 {
+            margin-top: 0;
+            font-size: 1rem;
+        }
+        
+        .bias-item {
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+        }
+        
+        .disclaimer {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        
+        .footer-small {
+            font-size: 0.7rem;
+            color: #777;
+            margin-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>BitcoinSahi — Node Participation Visualization</h1>
+        <p class="footer-small">Initiative 1 | 2026-12-27 | Research Programme 2027</p>
+        
+        <!-- FOUR POPULATIONS FLOW CHART -->
+        <div class="visualization-section">
+            <h2>Four Populations — Never Conflated</h2>
+            <p>The core research principle: BitcoinSahi measures the <strong>limits</strong> of what can be known, 
+            not the entire network population. These four populations are distinct and <strong>not additive</strong>.</p>
+            
+            <div class="four-populations-flow">
+                <!-- Population A: Gossip-observed ADDRESSES -->
+                <div class="population-band band-a" tabindex="0" role="button" aria-label="Population A: Gossip-observed ADDRESSES (grade C)">
+                    <strong>Population A</strong><br>
+                    Gossip-observed ADDRESSES<br>
+                    <span class="tooltip">53,321 gossip-observed addresses (grade C).<br>
+                    Source: getnodeaddresses 0 on one node's addrman.<br>
+                    This is ADDRESSES, not nodes. Biased by peer count and uptime.<br>
+                    Cannot be summed with other populations.</span>
+                    Grade: C<br>
+                    Value: 53,321
+                </div>
+                
+                <!-- Population B: Reachable NODES -->
+                <div class="population-band band-b" tabindex="0" role="button" aria-label="Population B: Reachable NODES (grade B)">
+                    <strong>Population B</strong><br>
+                    Reachable NODES<br>
+                    <span class="tooltip">26,586 independently reachable nodes (grade B, lower bound).<br>
+                    Source: btcnodes crawler crawl 2026-09-16.<br>
+                    This is a LOWER BOUND on validating nodes. True set is larger, which would LOWER SCCR.<br>
+                    Cannot be conflated with Population A.</span>
+                    Grade: B<br>
+                    Value: 26,586
+                </div>
+                
+                <!-- Population C: Non-listening/Private -->
+                <div class="population-band band-c" tabindex="0" role="button" aria-label="Population C: Non-listening/private (grade D)">
+                    <strong>Population C</strong><br>
+                    Non-listening / Private<br>
+                    <span class="tooltip">UNOBSERVABLE by this method, by definition.<br>
+                    No value assigned. Do NOT estimate or infer.<br>
+                    The total node population including these nodes is not observable.</span>
+                    Grade: D<br>
+                    Value: None (unobservable)
+                </div>
+                
+                <!-- Population D: Total Population -->
+                <div class="population-band band-d" tabindex="0" role="button" aria-label="Population D: Total population (grade D, unobservable)">
+                    <strong>Population D</strong><br>
+                    Total Population<br>
+                    <span class="tooltip">UNOBSERVABLE in totality.<br>
+                    Includes non-listening + private nodes.<br>
+                    No credible estimate can be provided with current methodology.<br>
+                    Do NOT assign a number.</span>
+                    Grade: D<br>
+                    Value: None (unobservable)
+                </div>
+            </div>
+            
+            <p class="disclaimer" style="margin-top: 10px; font-size: 0.8rem;">
+                Critical: These four populations are <strong>distinct and not additive</strong>. 
+                Do not sum A + B + C + D. Do not estimate Population C or D. 
+                The total Bitcoin node population including non-listening and private nodes 
+                is not observable with current methodology.
+            </p>
+        </div>
+        
+        <!-- POPULATION DETAIL TABLE -->
+        <div class="visualization-section">
+            <h2>Population Detail Table</h2>
+            <table class="population-detail-table">
+                <thead>
+                    <tr>
+                        <th>Population</th>
+                        <th>Grade</th>
+                        <th>Value</th>
+                        <th>Source</th>
+                        <th>Key Bias / Limitation</th>
+                        <th>What It IS NOT</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="pop-a">
+                        <td>Population A: Gossip-observed ADDRESSES</td>
+                        <td>C</td>
+                        <td>53,321</td>
+                        <td>data/node_census.json → totalKnownAddresses (getnodeaddresses 0)</td>
+                        <td>Public/listening-biased; shaped by peer count and uptime; addresses ≠ nodes</td>
+                        <td>NOT a node count; NOT a network-wide bound; cannot be summed with other populations</td>
+                    </tr>
+                    <tr class="pop-b">
+                        <td>Population B: Reachable NODES</td>
+                        <td>B</td>
+                        <td>26,586</td>
+                        <td>captured-data/btcnodes/snapshots_page_*.json (crawler dataset)</td>
+                        <td>Crawler visibility-limited; lower bound on validating nodes; geography approximate</td>
+                        <td>NOT total node count; NOT conflatable with Population A; true validating set is larger</td>
+                    </tr>
+                    <tr class="pop-c">
+                        <td>Population C: Non-listening / Private</td>
+                        <td>D</td>
+                        <td>None (unobservable)</td>
+                        <td>verification-population.md framework</td>
+                        <td>UNOBSERVABLE by this method, by definition</td>
+                        <td>NO value assigned; DO NOT estimate or infer; not a number</td>
+                    </tr>
+                    <tr class="pop-d">
+                        <td>Population D: Total Population</td>
+                        <td>D</td>
+                        <td>None (unobservable)</td>
+                        <td>verification-population.md: "not observable"</td>
+                        <td>UNOBSERVABLE in totality</td>
+                        <td>NO credible estimate; DO NOT assign a number; not additive with A+B+C</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- SCCR CONNECTION PANEL -->
+        <div class="visualization-section">
+            <h2>SCCR Connection</h2>
+            <div class="scqr-panel">
+                <strong>Storage Cost Coverage Ratio (SCCR)</strong><br>
+                Formula: <code>SCCR = fee_USD / L_net</code>, where <code>L_net = L × N</code><br>
+                N = <strong>26,586</strong> (grade B, validating node lower bound)<br>
+                L = 0.175869 USD/block (lifetime storage cost per node, one block)<br>
+                L_net = <strong>4,675.653 USD/block</strong> (lifetime network storage cost, one block)<br>
+                C = <strong>925 USD/year</strong> (annual node operating cost)<br>
+                B_block = <strong>1,500,000 bytes</strong> (average block size)<br>
+                T = <strong>10 years</strong> (storage horizon assumption)<br>
+                cb = <strong>1.17246e-08 USD/(byte·year)</strong> (cost per byte per year)<br><br>
+                
+                <strong>N re-basing:</strong> N changed from <code>32,000</code> (addrman ADDRESS sample at request ceiling, <em>never a node count</em>) 
+                to <code>26,586</code> (measured reachable-node count from btcnodes crawler, 2026-09-16).<br>
+                Impact: <strong>+20.4%</strong> from N re-basing alone (factor of 32000/26586 = 1.2036x).<br><br>
+                
+                <strong>Previous headline 0.16 → new headline 0.44:</strong> The +20.4% is the N re-basing contribution. 
+                Other parameter changes account for the remaining change (factor of ~2.28 beyond N re-basing).
+            </div>
+        </div>
+        
+        <!-- BIAS LEGEND -->
+        <div class="visualization-section">
+            <h2>Bias Legend</h2>
+            <div class="bias-legend">
+                <h4>Documented Biases by Data Source</h4>
+                <div class="bias-item"><strong>Crawler (btcnodes):</sup> Only nodes crawler can reach (reachable nodes, not total). Geography from IP resolution approximate; VPNs/proxies distort locations; Tor nodes all appear as 127.0.0.1.</div>
+                <div class="bias-item"><strong>Addrman (getnodeaddresses 0):</sup> Addresses ≠ nodes; shaped by peer count and node uptime; persistence/churn describes addrman, not node survival.</div>
+                <div class="bias-item"><strong>DNS seeds:</sup> One bootstrap view; biased toward nodes that query seed operators; "not a census."</div>
+                <div class="bias-item"><strong>Inbound census (Initiative 4):</sup> Single measurement node; bounded by max_connections; Tor peers all appear as 127.0.0.1; mix of private + public diallers.</div>
+                <div class="bias-item"><strong>Four populations framework:</sup> A/B/C/D must never be conflated or summed. Grade D = unobservable, no value assigned.</div>
+            </div>
+        </div>
+        
+        <!-- Historical data note -->
+        <div class="visualization-section" style="background: #f8f9fa;">
+            <h2>Historical Data Note</h2>
+            <p>The SCCR historical series (data/sccr_historical_series.json) has 0 points per analysis — 
+            no historical trend can be plotted. The node census series (research/node_census_series.json) does not 
+            exist at the expected path. data/node_census.json is a single snapshot (captured_at: 2026-09-24), 
+            not a historical series. Any historical annotation must be: "here is one observed value on one date, 
+            not a trend." NO polynomial fitting, NO moving averages, NO extrapolation.</p>
+        </div>
+        
+        <div class="footer-small">
+            BitcoinSahi — Node Participation Visualization (Initiative 1)<br>
+            Research integrity takes priority over visual sophistication, SEO or headline numbers.<br>
+            "BitcoinSahi should become known for measuring the limits of what can be known about Bitcoin's infrastructure—not 
+            for claiming to know the entire network population. That distinction is a genuine research advantage."
+        </div>
+    </div>
+</body>
+</html>
