@@ -1,60 +1,79 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T11:59:56.435984+00:00",
+  "generated_at": "2026-12-27T13:25:45.388Z",
   "freshness_min": 0,
-  "payload_ts": "2026-12-27T11:59:54.791562+00:00",
-  "fees_ts": "2026-12-27T11:59:54.791562+00:00",
-  "price_ts": "2026-12-27T11:59:54.791562+00:00",
-  "height_ts": "2026-12-27T11:59:54.791562+00:00",
-  "mempool_ts": "2026-12-27T11:59:54.791562+00:00",
-  "lightning_ts": "2026-12-27T11:59:54.791562+00:00",
+  "payload_ts": "2026-12-27T13:25:37.016Z",
+  "fees_ts": "2026-12-27T13:25:37.016Z",
+  "price_ts": "2026-12-27T13:25:37.504Z",
+  "height_ts": "2026-12-27T13:25:38.798Z",
+  "mempool_ts": "2026-12-27T13:25:44.757Z",
+  "lightning_ts": "2026-12-27T13:25:45.386Z",
   "fees": {
-    "fastestFee": 2,
+    "fastestFee": 1,
     "halfHourFee": 1,
     "hourFee": 1,
     "economyFee": 1,
     "minimumFee": 1
   },
-  "btc_price": 50046,
-  "block_height": 981828,
-  "mempool_tx": 190248,
+  "btc_price": 49791,
+  "block_height": 981838,
+  "mempool_tx": 186250,
   "lightning": {
     "latest": {
-      "id": 133292,
-      "added": "2026-08-30T00:00:00.000Z",
-      "channel_count": 32536,
-      "node_count": 16228,
-      "total_capacity": 375340532924,
-      "tor_nodes": 7977,
-      "clearnet_nodes": 4596,
-      "unannounced_nodes": 2022,
-      "avg_capacity": 11536161,
-      "avg_fee_rate": 823,
-      "avg_base_fee_mtokens": 905,
-      "med_capacity": 2005000,
+      "id": 136077,
+      "added": "2026-12-27T00:00:00.000Z",
+      "channel_count": 25268,
+      "node_count": 13650,
+      "total_capacity": 298158159292,
+      "tor_nodes": 7583,
+      "clearnet_nodes": 2708,
+      "unannounced_nodes": 2005,
+      "avg_capacity": 11799832,
+      "avg_fee_rate": 813,
+      "avg_base_fee_mtokens": 893,
+      "med_capacity": 2818181,
       "med_fee_rate": 100,
-      "med_base_fee_mtokens": 500,
-      "clearnet_tor_nodes": 1633
+      "med_base_fee_mtokens": 250,
+      "clearnet_tor_nodes": 1354
+    },
+    "previous": {
+      "id": 135096,
+      "added": "2026-12-20T00:00:00.000Z",
+      "channel_count": 25521,
+      "node_count": 13675,
+      "total_capacity": 298810030890,
+      "tor_nodes": 7592,
+      "clearnet_nodes": 2720,
+      "unannounced_nodes": 2002,
+      "avg_capacity": 11708398,
+      "avg_fee_rate": 801,
+      "avg_base_fee_mtokens": 889,
+      "med_capacity": 2842626,
+      "med_fee_rate": 100,
+      "med_base_fee_mtokens": 220,
+      "clearnet_tor_nodes": 1361
     }
   },
   "forecast": [
     {
       "day_offset": 1,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 3,
       "trend": "stable"
     },
     {
       "day_offset": 2,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 2.9,
       "trend": "stable"
     },
     {
       "day_offset": 3,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 2.9,
       "trend": "stable"
     }
   ],
-  "alerts": [],
+  "alerts": [
+    "🛡 CAPTURE: failure ratio 34% (last 24h) > 20%"
+  ],
   "history": [
     {
       "date": "2026-12-27",
@@ -87,6 +106,10 @@
     {
       "date": "2026-12-27",
       "fastestFee": 0
+    },
+    {
+      "date": "2026-12-27",
+      "fastestFee": 1
     }
   ],
   "totalPosts": 0

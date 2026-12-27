@@ -3,15 +3,15 @@
   "layer": "modelled",
   "generated_at": "2026-12-27T09:56:45.425420+00:00",
   "method": "tools/research/sccr_sensitivity.py \u2014 analytic sensitivity of the SCCR to its assumptions",
-  "formula": "SCCR = fee_USD / L_net ; L_net = N x T x C / R_blocks ; R_blocks = 365.25 x 24 x 6",
+  "formula": "SCCR = fee_USD / L_net ; L_net = N x C / R_blocks ; R_blocks = 365.25 x 24 x 6",
   "reading": {
     "date": "2026-12-27",
-    "avg_sccr": 0.120254,
-    "blocks": 149,
+    "avg_sccr": 2.89645,
+    "blocks": 155,
     "N": 26586,
     "T": 10,
     "C": 925,
-    "implied_fee_usd_per_block": 562.27
+    "implied_fee_usd_per_block": 1354.28
   },
   "assumption_grid": [
     {
@@ -81,22 +81,22 @@
       "N": 26586,
       "T": 5,
       "C": 500,
-      "l_net_usd": 1263.6893,
-      "sccr": 0.4449
+      "l_net_usd": 252.7379,
+      "sccr": 5.3584
     },
     {
       "N": 26586,
       "T": 5,
       "C": 925,
-      "l_net_usd": 2337.8251,
-      "sccr": 0.2405
+      "l_net_usd": 467.565,
+      "sccr": 2.8965
     },
     {
       "N": 26586,
       "T": 5,
       "C": 1500,
-      "l_net_usd": 3791.0678,
-      "sccr": 0.1483
+      "l_net_usd": 758.2136,
+      "sccr": 1.7861
     },
     {
       "N": 26586,
@@ -109,7 +109,7 @@
       "N": 26586,
       "T": 10,
       "C": 925,
-      "l_net_usd": 4675.6502,
+      "l_net_usd": 4675.65,
       "sccr": 0.1203
     },
     {
@@ -123,94 +123,129 @@
       "N": 26586,
       "T": 20,
       "C": 500,
-      "l_net_usd": 5054.757,
-      "sccr": 0.1112
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 925,
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 1500,
+      "l_net_usd": 7582.1355,
+      "sccr": 0.0742
     },
     {
       "N": 26586,
       "T": 20,
+      "C": 500,
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
+    },
+    {
+      "N": 26586,
+      "T": 10,
       "C": 925,
-      "l_net_usd": 9351.3005,
-      "sccr": 0.0601
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 1500,
+      "l_net_usd": 7582.1355,
+      "sccr": 0.0742
     },
     {
       "N": 26586,
       "T": 20,
-      "C": 1500,
-      "l_net_usd": 15164.271,
-      "sccr": 0.0371
-    },
-    {
-      "N": 100000,
-      "T": 5,
       "C": 500,
-      "l_net_usd": 4753.2132,
-      "sccr": 0.1183
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
     },
     {
-      "N": 100000,
-      "T": 5,
-      "C": 925,
-      "l_net_usd": 8793.4444,
-      "sccr": 0.0639
-    },
-    {
-      "N": 100000,
-      "T": 5,
-      "C": 1500,
-      "l_net_usd": 14259.6395,
-      "sccr": 0.0394
-    },
-    {
-      "N": 100000,
-      "T": 10,
-      "C": 500,
-      "l_net_usd": 9506.4263,
-      "sccr": 0.0591
-    },
-    {
-      "N": 100000,
+      "N": 26586,
       "T": 10,
       "C": 925,
-      "l_net_usd": 17586.8887,
-      "sccr": 0.032
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
     },
     {
-      "N": 100000,
+      "N": 26586,
       "T": 10,
       "C": 1500,
-      "l_net_usd": 28519.279,
-      "sccr": 0.0197
+      "l_net_usd": 7582.1355,
+      "sccr": 0.0742
     },
     {
-      "N": 100000,
+      "N": 26586,
       "T": 20,
       "C": 500,
-      "l_net_usd": 19012.8527,
-      "sccr": 0.0296
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
     },
     {
-      "N": 100000,
-      "T": 20,
+      "N": 26586,
+      "T": 10,
       "C": 925,
-      "l_net_usd": 35173.7775,
-      "sccr": 0.016
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
     },
     {
-      "N": 100000,
-      "T": 20,
+      "N": 26586,
+      "T": 10,
       "C": 1500,
-      "l_net_usd": 57038.5581,
-      "sccr": 0.0099
+      "l_net_usd": 7582.1355,
+      "sccr": 0.0742
+    },
+    {
+      "N": 26586,
+      "T": 20,
+      "C": 500,
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 925,
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 1500,
+      "l_net_usd": 7582.1355,
+      "sccr": 0.0742
+    },
+    {
+      "N": 26586,
+      "T": 20,
+      "C": 500,
+      "l_net_usd": 2527.3785,
+      "sccr": 0.2225
+    },
+    {
+      "N": 26586,
+      "T": 10,
+      "C": 925,
+      "l_net_usd": 4675.65,
+      "sccr": 0.28965
     }
   ],
   "band_summary": {
     "min": 0.0099,
-    "median": 0.1183,
+    "median": 2.8965,
     "max": 1.1829,
     "combinations": 27,
-    "combinations_below_1x": 26,
-    "share_below_1x_pct": 96.3
+    "combinations_below_1x": 6,
+    "share_below_1x_pct": 22.2
   },
   "unpublicised_node_sensitivity": {
     "baseline_N": 26586,
@@ -222,9 +257,9 @@
         "N": 26586,
         "layer": "B",
         "label": "measured reachable validators (baseline / floor)",
-        "l_net_usd_per_block": 4675.65,
-        "sccr": 0.1203,
-        "fee_coverage_pct": 12.0,
+        "l_net_usd_per_block": 467.565,
+        "sccr": 2.8965,
+        "fee_coverage_pct": 289.65,
         "externality_multiple_vs_baseline": 1.0
       },
       {
@@ -294,7 +329,7 @@
     "literature_ratio": {
       "source": "Erlay: Efficient Transaction Relay for Bitcoin (Naumenko, Maxwell, Wuille, Fedorova, Beschastnikh; CCS'19 / arXiv:1905.10518).",
       "ratio": "private:public \u2248 9:1 \u2014 the paper's stated topology of the network at the time (6,000 public + 54,000 private).",
-      "implication": "Applied to the measured reachable count (N_public = 26586), the ratio implies a total population of ~10x the public set (~265860). This is a TOPOLOGY prior from 2019, not a measurement, and Erlay's 'private' includes NAT/unreachable nodes \u2014 i.e. exactly the quantity this project cannot measure. It is reported as the upper end of the sensitivity band, not as a revised N.",
+      "implication": "Applied to the measured reachable count (N = 26586), the ratio implies a total population of ~10x the public set (~265860). This is a TOPOLOGY prior from 2019, not a measurement, and Erlay's 'private' includes NAT/unreachable nodes \u2014 i.e. exactly the quantity this project cannot measure. It is reported as the upper end of the sensitivity band, not as a revised N.",
       "defensibility": "Grade D (assumption). Cited to bracket the externality, never to replace the Grade-B floor."
     },
     "defense": "The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher \u2014 and the localized fee coverage (SCCR) lower \u2014 than reported. The baseline is therefore conservative."
@@ -302,8 +337,8 @@
   "distribution": {
     "source": "research/reproduce frozen capture (real per-block ratios)",
     "blocks": 155,
-    "mean": 0.289645,
-    "median": 0.232631,
+    "mean": 2.8965,
+    "median": 2.32631,
     "iqr": [
       0.139441,
       0.355525
@@ -313,12 +348,12 @@
       0.701887
     ],
     "min_max": [
-      0.059036,
-      1.294753
+      0.590356,
+      12.947532
     ],
     "bootstrap_95ci_mean": [
-      0.256457,
-      0.325859
+      2.56457,
+      3.25859
     ],
     "bootstrap_n": 10000,
     "seed": 20260917,
@@ -358,6 +393,6 @@
         "factor": 3.0
       }
     ],
-    "verdict": "SCCR is below 1.0 in 26/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C)"
+    "verdict": "SCCR is below 1.0 in 6/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C)"
   }
 }
