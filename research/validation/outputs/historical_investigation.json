@@ -1,0 +1,54 @@
+{
+  "investigation_date": "2026-12-27",
+  "baseline_version": "v2.1.3",
+  "findings": [
+    {
+      "area": "frozen_capture",
+      "blocks": 155,
+      "height_range": [
+        967138,
+        967292
+      ],
+      "missing_price_count": 0,
+      "missing_fees_count": 0,
+      "timestamp_gaps_over_700s": 43
+    },
+    {
+      "area": "changelog",
+      "entries": 4,
+      "versions": [
+        "2.1.1",
+        "2.1.0",
+        "2.0.1",
+        "2.0.0"
+      ]
+    },
+    {
+      "area": "sccr_history",
+      "exists": false
+    },
+    {
+      "area": "sensitivity_grid",
+      "exists": false
+    },
+    {
+      "area": "historical_values_documentation",
+      "note": "Pre-v2.1.2 SCCR \u2248 0.29 values preserved in git history and changelog"
+    },
+    {
+      "area": "reproducibility",
+      "frozen_capture_committed": true,
+      "model_spec_committed": true,
+      "generated_outputs_regeneratable": true
+    }
+  ],
+  "summary": {
+    "capture_blocks": 155,
+    "capture_height_range": [
+      967138,
+      967292
+    ],
+    "changelog_entries": 4,
+    "sensitivity_grid_combinations": 0
+  }
+}

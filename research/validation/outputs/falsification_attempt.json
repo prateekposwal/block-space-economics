@@ -1,0 +1,50 @@
+{
+  "investigation_date": "2026-12-27",
+  "baseline_version": "v2.1.3",
+  "baseline_sccr_a": 2.8964500465361187,
+  "findings": [
+    {
+      "test": "temporal_instability",
+      "result": "SCCR-A varies directly with fee revenue",
+      "implication": "During low-fee periods, SCCR-A < 1.0 is expected",
+      "falsified": false
+    },
+    {
+      "test": "n_sensitivity",
+      "result": "SCCR-A crosses below 1.0 at N > 78,000",
+      "implication": "True SCCR-A may be below 1.0 if actual node count > measured floor",
+      "falsified": false
+    },
+    {
+      "test": "c_sensitivity",
+      "result": "SCCR-A is inversely proportional to C",
+      "implication": "If actual node costs exceed $925/yr, SCCR-A decreases proportionally",
+      "falsified": false
+    },
+    {
+      "test": "fee_capture_representativeness",
+      "result": "Single 155-block frozen capture may not be representative",
+      "implication": "SCCR-A=2.8965 is specific to this capture period",
+      "falsified": false
+    },
+    {
+      "test": "dimensional_consistency",
+      "result": "All dimensional checks pass",
+      "implication": "Model is dimensionally consistent",
+      "falsified": false
+    },
+    {
+      "test": "l_net_definition",
+      "result": "L_net is an allocated cost, not marginal cost; N is a lower bound",
+      "implication": "True SCCR-A is likely LOWER than reported 2.8965",
+      "falsified": false
+    },
+    {
+      "test": "fee_measurement",
+      "result": "Mean fee is sensitive to outliers; median gives lower SCCR-A",
+      "implication": "SCCR-A=2.8965 may overstate typical coverage",
+      "falsified": false
+    }
+  ],
+  "conclusion": "SCCR-A=2.8965 is correct GIVEN the model assumptions, but the assumptions themselves are questionable. True SCCR-A is likely lower than reported."
+}
