@@ -53,8 +53,22 @@ research/standards/programme/
 ### 3.1 Block-Space Economics (Area 001)
 **Status:** Established — SCCR-A is Metric #1
 **Lead metric:** SCCR-A (allocated operating-cost coverage)
-**Question:** Does the fee market internalize the annual node operating cost of block space?
+**Primary question:** How does Bitcoin's block space translate into measurable infrastructure costs, economic incentives, and resource consumption across the network?
+
+**Seven measurable questions (each must satisfy all 8 principles of RESEARCH-STANDARD-v1.0.md):**
+
+| Q# | Question | Status |
+|----|----------|--------|
+| Q1 | Block resource consumption and composition | Framework documented |
+| Q2 | Actual validation workload | Not started |
+| Q3 | Historical data storage and active UTXO state | Not started |
+| Q4 | Transaction propagation and relay infrastructure | Not started |
+| Q5 | Miner fee revenue and block-space markets | Partially complete (frozen capture) |
+| Q6 | Node operating costs and population uncertainty | Partially complete |
+| Q7 | Long-term infrastructure economics | Not started |
+
 **Standard:** SCCR-A registration at `research/standards/programme/metrics/SCCRA-REGISTRATION.md`
+**Area document:** `research/standards/programme/research-areas/001-BLOCKSPACE-ECONOMICS.md`
 
 ### 3.2 Storage and State Economics (Area 002) — Previously SCCR-S
 **Status:** Reserved — future work
@@ -125,9 +139,13 @@ See `research/standards/programme/metrics/SCCRA-REGISTRATION.md`
 |-----------|-------------|--------|
 | M1 | Production acceptance test (external deployment verification) | In progress |
 | M2 | Research Standard v1.0 adopted | Complete |
-| M3 | SCCR-A metric registration published | In progress |
-| M4 | SCCR-S research programme scoped | Not started |
-| M5 | First non-SCCR metric published under Standard v1.0 | Not started |
+| M3 | SCCR-A metric registration published | Complete |
+| M4 | Area 001 Q1–Q7 evidence base established | In progress |
+| M5 | Q1 (block resource consumption) documented and cross-validated | Not started |
+| M6 | Q6 (node operating costs) validated against component measurements | Not started |
+| M7 | First non-SCCR metric published under Standard v1.0 | Not started |
+
+**Priority:** Evidence base before dashboard. No new headline metric until Q1–Q7 have reproducible formulas, traceable inputs, and independent implementation cross-validation.
 
 ---
 
