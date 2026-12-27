@@ -1,7 +1,7 @@
 {
   "schema": "bsahi.contribution-ratio/1",
   "layer": "modelled",
-  "generated_at": "2026-12-27T05:35:08.362137+00:00",
+  "generated_at": "2026-12-27T10:26:05.805277+00:00",
   "source": "join of node_geography.json + block_propagation.json + mining_geography.json + verification_population.json + pool_attribution_validation.json",
   "caveat": "These are THREE populations, not one. A single 'public vs private contribution ratio on blocks' is not defined: blocks are PRODUCED by miners, RELAYED by nodes (public and private alike), and the private/non-listening node share is unobservable. Read the axes separately.",
   "axis_1_verification_population": {
@@ -31,10 +31,10 @@
   "axis_2_block_relay": {
     "available": true,
     "grade": "C (pinger sample of listening peers)",
-    "blocks_in_window": 16,
-    "announcing_nodes_min": 277,
-    "announcing_nodes_mean": 278.88,
-    "announcing_nodes_max": 279,
+    "blocks_in_window": 15,
+    "announcing_nodes_min": 278,
+    "announcing_nodes_mean": 279.27,
+    "announcing_nodes_max": 280,
     "not_the_producer": "announcing peers != the miner that produced the block"
   },
   "axis_3_block_production": {

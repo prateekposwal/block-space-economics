@@ -1,7 +1,9 @@
 {
-  "generated_at": "2026-12-27T06:14:23.395Z",
-  "status": "HEALTHY",
-  "issues": [],
+  "generated_at": "2026-12-27T10:56:23.596Z",
+  "status": "DEGRADED",
+  "issues": [
+    "CAPTURE: failure ratio 31% (last 24h) > 20%"
+  ],
   "checks": {
     "spool": {
       "accountingOk": true,
@@ -15,7 +17,7 @@
       "agent": "running"
     },
     "de_agent": {
-      "lastRunAgeMin": 6
+      "lastRunAgeMin": 4
     },
     "orchestrator": {
       "heartbeatAgeMin": null,
@@ -23,10 +25,10 @@
       "scheduled": false
     },
     "capture": {
-      "failureRatioPct": 1,
+      "failureRatioPct": 31,
       "windowHours": 24,
-      "windowTotal": 108,
-      "windowFailed": 1
+      "windowTotal": 180,
+      "windowFailed": 55
     }
   }
 }
