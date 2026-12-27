@@ -90,8 +90,9 @@ bash cross_check.sh   # all three must agree within 1e-6</code></pre>
 </ul>
 
 <h2>Reference result</h2>
-<p>From the frozen snapshot (<strong>2026-09-16, 155 blocks, heights 967,138&rarr;967,292, model-spec v2.1.1</strong>) the kit reproduces <strong>avg SCCR 0.289645</strong> (min 0.059036, max 1.294753), with <strong>152 of 155 blocks below 1&times;</strong> (98.1%). The whole series rescales by 32,000/26,586 = 1.2036&times; from the N re-base (see the <a href="/research/changelog">Changelog</a>); the kit reads N from <code>model-spec.json</code>, so a clone reproduces the current value with no edits. JavaScript, Python, and C agree to within 1e-6.</p>
-<p>This kit reads a frozen capture by design. The SCCR the live dashboard shows is refreshed daily by GitHub Actions and is available as a dated reading at <a href="/data/sccr.json">/data/sccr.json</a>.</p>
+<p>From the frozen snapshot (<strong>2026-09-16, 155 blocks, heights 967,138&rarr;967,292, model-spec v2.1.3</strong>) the kit reproduces <strong>avg SCCR-A 2.896450</strong> (min 0.590356, max 12.947532), with <strong>17 of 155 blocks below 1&times;</strong> (11.0%). The kit reads N from <code>model-spec.json</code>, so a clone reproduces the current value with no edits. JavaScript, Python, and C agree to within 1e-6.</p>
+<p>SCCR-A measures whether realized miner fees exceed the allocated <strong>annual</strong> node operating cost per block (L_net = C × N / R_blocks). It is an average operating-cost allocation, not a marginal storage cost or long-term sustainability measure. For the distinction, see <a href="/research/model-spec.json">model-spec.json v2.1.3</a> and <a href="/research/audits/SCCR-v2.1.3-AUDIT.md">the audit record</a>.</p>
+<p>This kit reads a frozen capture by design. The SCCR-A the live dashboard shows is refreshed daily by GitHub Actions and is available as a dated reading at <a href="/data/sccr.json">/data/sccr.json</a>.</p>
 
 <h2>Why it matters</h2>
 <p>The measurement is only as good as its reproducibility. Anyone can re-derive the number from the same inputs and check it against the published result — that is the standard this research holds itself to.</p>

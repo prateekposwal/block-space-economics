@@ -21,23 +21,24 @@ a{color:#b3541e} .back{font-size:.85rem}</style>
 <h1>External Reproduction Log</h1>
 <p><strong>Status: in progress.</strong> The kit reproduces from a clean clone — that has been verified twice, most recently against the 2026-09-16 frozen snapshot. An actual external reproducer has not run it yet. Sending that one message is the last human step, and it is Prateek&#x27;s to take.</p>
 <h2>Read this first: the re-base</h2>
-<p>Every SCCR figure in the historical rows below was produced <em>before</em> the Phase-C node-count re-base on 2026-09-17 (N 32,000 → 26,586). SCCR is inverse-linear in N, so the same runs now read <strong>1.2036×</strong> higher: the frozen capture that logged 0.240641 now returns 0.289645.</p>
+<p>Every SCCR figure in the historical rows below was produced <em>before</em> the Phase-C node-count re-base on 2026-09-17 (N 32,000 → 26,586) and <em>before</em> the v2.1.2 dimensional correction that removed the erroneous ×T multiplier from L_net. The same frozen capture now reads differently under the corrected methodology — see &quot;Reference result&quot; below.</p>
 <p>The rows are left exactly as they were written — they are the record of what those runs produced at the time. The numbers to reproduce <em>today</em> are in the &quot;Reference result&quot; section below.</p>
 <hr>
 <h2>Reference result (the current contract)</h2>
-<p>From the frozen snapshot of 2026-09-16 — 155 blocks, heights 967,138→967,292, model-spec v2.1.1, N = 26,586, L_net $4,675.65/block:</p>
-<p><strong>avg 0.2896 · min 0.0590 · max 1.2948 · 152 of 155 below 1× (98.1%)</strong></p>
+<p>From the frozen snapshot of 2026-09-16 — 155 blocks, heights 967,138→967,292, model-spec v2.1.3, N = 26,586, L_net $467.57/block:</p>
+<p><strong>avg SCCR-A 2.8965 · min 0.5904 · max 12.9475 · 17 of 155 below 1× (11.0%)</strong></p>
 <div class="table-wrap">
 <table>
 <tr><th>Path tested</th><th>Result</th></tr>
 <tr><td><code>bash research/reproduce/cross_check.sh</code></td><td>Pass — JS, Python and C agree to 1e-6</td></tr>
-<tr><td><code>python3 tools/research/reproduce.py</code></td><td>Pass — exit 0, reads the frozen input by default, prints avg 0.2896</td></tr>
+<tr><td><code>python3 tools/research/reproduce.py</code></td><td>Pass — exit 0, reads the frozen input by default, prints avg SCCR-A 2.8965</td></tr>
 <tr><td><code>gcc -O2 -o reproduce_sccr reproduce_sccr.c -lm</code></td><td>Pass — compiles clean on macOS, agrees</td></tr>
 <tr><td>Input</td><td>Committed and versioned in <code>input/fee_history_capture.json</code>; no database needed</td></tr>
 <tr><td>Determinism</td><td><code>git status</code> stays clean after every run</td></tr>
 </table>
 </div>
-<p>The kit reads N from <code>model-spec.json</code>, so a fresh clone reproduces this value with no edits. The SCCR on the live dashboard is a different, daily-refreshed reading — see <code>/data/sccr.json</code>.</p>
+<p>SCCR-A measures whether realized miner fees exceed the allocated <strong>annual</strong> node operating cost per block (L_net = C × N / R_blocks). It is an average operating-cost allocation, not a marginal storage cost or long-term sustainability measure. For the distinction, see <a href="/research/model-spec.json">model-spec.json v2.1.3</a> and <a href="/research/audits/SCCR-v2.1.3-AUDIT.md">the audit record</a>.</p>
+<p>The kit reads N from <code>model-spec.json</code>, so a fresh clone reproduces this value with no edits. The SCCR-A on the live dashboard is a different, daily-refreshed reading — see <code>/data/sccr.json</code>.</p>
 <hr>
 <h2>Clean-clone verification, 2026-09-16</h2>
 <p>The 2026-08-02 capture was never committed, and the GitHub Actions pipeline used to refresh the kit input in place — so the documented 0.2186 could not be reached from a clean clone. Fixed at the root: the pipeline no longer writes into <code>research/reproduce/input/</code>; live refreshes go to <code>captured-data/sccr-live/</code>. After that change, a fresh clone reproduces the current numbers (table above).</p>
