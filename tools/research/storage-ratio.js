@@ -14,7 +14,6 @@ var Q = SPEC.quantities;
 var CONFIG = {
   nodeCostPerYear: Q.C.value,
   estimatedNodeCount: Q.N.value,
-  yearsOfStorage: Q.T.value,
   avgBlockSizeBytes: Q.B_block.value
 };
 var MODEL_VERSION = SPEC.version;
@@ -37,9 +36,22 @@ function bitcoinCli(method, params) {
   } catch (e) { return null; }
 }
 
-function computeRatio(txFeeSats, txBytes, replicationFactor, costPerBytePerYear, years, btcPriceUsd) {
+function computeRatio(txFeeSats, txBytes, replicationFactor, costPerBytePerYear, btcPriceUsd) {
   if (!txFeeSats || !txBytes || txBytes === 0 || !btcPriceUsd) return null;   // never fabricate a price
-  // T enters ONLY here (model-spec.json v2.0.0); cb is horizon-free.
+  // Model-spec v2.1.3: cb is horizon-free; annual storage cost per node per block excludes ×T.
+  var storageCostPerNode = txBytes * costPerBytePerYear;
+  var totalNetworkCostUsd = storageCostPerNode * replicationFactor;
+  var feeUsd = (txFeeSats / 100000000) * btcPriceUsd;
+  return { ratio: totalNetworkCostUsd > 0 ? (feeUsd / totalNetworkCostUsd) : 0, storageCostUsd: totalNetworkCostUsd, feeUsd: feeUsd, feeBtc: txFeeSats / 100000000, txBytes: txBytes };
+}
+
+/**
+ * Legacy v2.0.0-compatible ratio that multiplies annual cost by T years.
+ * Retained ONLY for backward compatibility with pre-v2.1.2 callers.
+ * Never exposed as current SCCR-A.
+ */
+function computeRatioLegacy(txFeeSats, txBytes, replicationFactor, costPerBytePerYear, years, btcPriceUsd) {
+  if (!txFeeSats || !txBytes || txBytes === 0 || !btcPriceUsd) return null;
   var storageCostPerNode = txBytes * costPerBytePerYear * years;
   var totalNetworkCostUsd = storageCostPerNode * replicationFactor;
   var feeUsd = (txFeeSats / 100000000) * btcPriceUsd;
@@ -72,7 +84,7 @@ function computeFromFeeHistory(cfg) {
       var avgFees = entry.avgFees || 0;
       var btcPrice = entry.USD;
       if (!btcPrice) continue;   // missing price -> uncomputable; skip (was || 64000)
-      var ratio = computeRatio(avgFees, cfg.avgBlockSizeBytes, replicationFactor, costPerBytePerYear, cfg.yearsOfStorage, btcPrice);
+      var ratio = computeRatio(avgFees, cfg.avgBlockSizeBytes, replicationFactor, costPerBytePerYear, btcPrice);
       if (ratio) {
         results.push({
           height: entry.avgHeight,
@@ -96,7 +108,7 @@ function computeFromBlockStats() {
     var size = b.size || CONFIG.avgBlockSizeBytes;
     var costPerBytePerYear = CONFIG.nodeCostPerYear / (size * 365.25 * 24 * 6);
     var replicationFactor = CONFIG.estimatedNodeCount;
-    var ratio = computeRatio(b.avg_fee_sats, size, replicationFactor, costPerBytePerYear, CONFIG.yearsOfStorage);
+    var ratio = computeRatio(b.avg_fee_sats, size, replicationFactor, costPerBytePerYear, null);
     if (ratio) {
       results.push({
         height: b.height,
@@ -129,7 +141,7 @@ function generateReport() {
   lines.push('Bitcoin\'s fee market prices short-term competition for block inclusion. This report measures');
   lines.push('whether those fees also cover the long-term storage burden imposed on the network.');
   lines.push('');
-  lines.push('**Storage Cost Coverage Ratio** = Transaction Fee (BTC) / (Bytes × Replication Factor × Cost per Byte per Year × Years)');
+  lines.push('**Storage Cost Coverage Ratio (SCCR-A)** = Transaction Fee (USD) / (Bytes × Replication Factor × Cost per Byte per Year)');
   lines.push('');
   lines.push('A ratio > 1.0 means the fee exceeds estimated storage cost. A ratio < 1.0 means the network');
   lines.push('subsidizes storage beyond what the fee covers.');
@@ -141,7 +153,6 @@ function generateReport() {
   lines.push('|-----------|-------|');
   lines.push('| Node cost per year | $' + CONFIG.nodeCostPerYear + ' |');
   lines.push('| Estimated full nodes | ' + CONFIG.estimatedNodeCount.toLocaleString() + ' |');
-  lines.push('| Storage horizon | ' + CONFIG.yearsOfStorage + ' years |');
   lines.push('| Avg block size | ' + (CONFIG.avgBlockSizeBytes / 1000000).toFixed(1) + ' MB |');
   lines.push('| Methodology version | ' + MODEL_VERSION + ' |');
   lines.push('');
@@ -165,7 +176,7 @@ function generateReport() {
 
     var below1 = ratios.filter(function(r) { return r < 1; }).length;
     var pctBelow = (below1 / ratios.length * 100).toFixed(1);
-    lines.push('- ' + pctBelow + '% of blocks have fees covering less than 1× the estimated ' + CONFIG.yearsOfStorage + '-year storage cost');
+    lines.push('- ' + pctBelow + '% of blocks have fees covering less than 1× the estimated annual storage cost');
     lines.push('');
 
     lines.push('### Ratio Distribution (last 24h)');
@@ -201,11 +212,11 @@ function generateReport() {
     var avgR = feeHistoryRatios.reduce(function(a, b) { return a + b.ratio; }, 0) / feeHistoryRatios.length;
     if (avgR > 1) {
       lines.push('Average ratio of ' + avgR.toFixed(2) + ' suggests that current fees generally cover the estimated');
-      lines.push(CONFIG.yearsOfStorage + '-year storage cost across the network. However, this is an average —');
+      lines.push('annual operating-cost allocation per block. However, this is an average —');
       lines.push('individual blocks with low fee volume may fall below the threshold.');
     } else {
       lines.push('Average ratio of ' + avgR.toFixed(2) + ' suggests that current fees do NOT fully cover the estimated');
-      lines.push(CONFIG.yearsOfStorage + '-year storage cost across the network. The difference represents an');
+      lines.push('annual operating-cost allocation per block. The difference represents an');
       lines.push('unpriced externality borne by node operators.');
     }
   }
@@ -214,7 +225,7 @@ function generateReport() {
   lines.push('');
   lines.push('- Node count N = ' + CONFIG.estimatedNodeCount.toLocaleString() + ' (measured reachable nodes (validating; a floor), a lower bound). Actual count varies.');
   lines.push('- Node costs vary by hardware, bandwidth, electricity.');
-  lines.push('- Storage horizon of ' + CONFIG.yearsOfStorage + ' years is an assumption. Some nodes prune earlier, some keep archival data forever.');
+  lines.push('- Estimated node count is a measured reachable-node floor. Non-listening/hidden nodes are excluded from N; true network-wide cost is higher, making SCCR-A an upper bound on fee coverage.');
   lines.push('- Block size is averaged. Individual blocks vary significantly.');
   lines.push('- Marginal bandwidth-propagation cost is bounded analytically, not measured: model-spec v2.1.0 bw_cost_per_year_node ≈ $3.94/yr per node at a $0.05/GB retail proxy (working-paper §5.5).');
   lines.push('- Computed under methodology v' + MODEL_VERSION + ' (research/model-spec.json). Param changes bump the version; ratio moves without param changes are fee-regime signal.');
@@ -247,7 +258,7 @@ function generateReport() {
     db.insertResearchFinding(
       'Storage Ratio',
       'Storage Cost Coverage Ratio: ' + avgRatio + ' (v' + MODEL_VERSION + ')',
-      'Fees fall below the estimated ' + CONFIG.yearsOfStorage + '-year storage cost in ' + pctBelow + ' of sampled blocks — an unpriced permanence externality.',
+      'Fees fall below the estimated annual operating-cost allocation in ' + pctBelow + ' of sampled blocks — an unpriced permanence externality.',
       JSON.stringify({ version: MODEL_VERSION, params: CONFIG, blocks: feeHistoryRatios.length, avgRatio: avgRatio }),
       0.95, 'storage-externality', 'reports/research/storage-ratio-' + dateStr + '.md', 0
     );
@@ -262,7 +273,7 @@ function sensitivityGrid() {
   var grid = {
     nodeCostPerYear: [600, 925, 1400],
     estimatedNodeCount: [30000, 60000, 100000],
-    yearsOfStorage: [5, 10, 15],
+    // yearsOfStorage removed: model-spec v2.1.3 computes annual cost only; T no longer enters SCCR-A
     avgBlockSizeBytes: [1000000, 1500000, 2000000]
   };
   Object.keys(grid).forEach(function(k) {

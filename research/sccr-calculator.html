@@ -70,8 +70,8 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
     <div class="big" id="sccr">—</div>
     <div id="verdict" class="val">loading the current reading…</div>
     <div style="font-size:.85rem;color:var(--muted);margin-top:6px">
-      L_net = N × T × C ÷ R_blocks &nbsp;·&nbsp; R_blocks = 365.25 × 24 × 6 = 52,596 &nbsp;·&nbsp;
-      SCCR = fee_USD/block ÷ L_net
+      L_net = N × C ÷ R_blocks &nbsp;·&nbsp; R_blocks = 365.25 × 24 × 6 = 52,596 &nbsp;·&nbsp;
+      SCCR-A = fee_USD/block ÷ L_net
     </div>
   </div>
 
@@ -80,8 +80,6 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
       <h2 style="margin-top:0">Assumptions</h2>
       <label>N — full nodes: <span class="val" id="nV"></span></label>
       <input type="range" id="n" min="5000" max="200000" step="1000">
-      <label>T — storage horizon (years): <span class="val" id="tV"></span></label>
-      <input type="range" id="t" min="1" max="30" step="1">
       <label>C — annual node cost (USD): <span class="val" id="cV"></span></label>
       <input type="range" id="c" min="200" max="3000" step="25">
       <label>Fee — × current reading: <span class="val" id="fV"></span></label>
@@ -97,11 +95,11 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
         <tr><td>SCCR</td><td class="val" id="sout">—</td></tr>
         <tr><td>coverage</td><td class="val" id="cout">—</td></tr>
       </table>
-      <p style="margin-top:12px;font-size:.82rem">Below 1.0 = fees do not cover the modeled 10-year storage cost at these assumptions.</p>
+      <p style="margin-top:12px;font-size:.82rem">Below 1.0 = fees do not cover the modeled annual operating-cost allocation at these assumptions.</p>
     </div>
   </div>
 
-  <h2>Stress test — SCCR across N × T × C</h2>
+  <h2>Stress test — SCCR-A across N × C</h2>
   <p>Computed live at the current fee. <span id="stressVerdict" class="val"></span></p>
   <div id="stress"></div>
 
@@ -115,8 +113,8 @@ var el = function(id){ return document.getElementById(id); };
 function fmt(x){ return (x==null||isNaN(x)) ? '—' : Number(x).toLocaleString(undefined,{maximumFractionDigits:2}); }
 function compute(){
   if (fee == null) return;
-  var N=+el('n').value, T=+el('t').value, C=+el('c').value, fm=+el('f').value;
-  var lnet = N*T*C/R, f = fee*fm, sccr = f/lnet;
+  var N=+el('n').value, C=+el('c').value, fm=+el('f').value;
+  var lnet = N*C/R, f = fee*fm, sccr = f/lnet;
   el('nV').textContent = N.toLocaleString();
   el('tV').textContent = T;
   el('cV').textContent = '$'+C.toLocaleString();
@@ -133,13 +131,13 @@ function compute(){
   stress(f);
 }
 function stress(f){
-  var Ns=[10000,32000,100000], Ts=[5,10,20], Cs=[500,925,1500], vals=[];
-  var h='<table><tr><th>N \\ T</th>' + Ts.map(function(t){return '<th>T='+t+'</th>';}).join('') + '</tr>';
+  var Ns=[10000,32000,100000], Cs=[500,925,1500], vals=[];
+  var h='<table><tr><th>N \\ C</th>' + Cs.map(function(c){return '<th>C='+c+'</th>';}).join('') + '</tr>';
   Ns.forEach(function(n){
     h += '<tr><td>N='+n.toLocaleString()+'</td>';
-    Ts.forEach(function(t){
+    Cs.forEach(function(c){
       var lo=1e9, hi=0;
-      Cs.forEach(function(c){ var sccr=f/(n*t*c/R); if(sccr<lo)lo=sccr; if(sccr>hi)hi=sccr; });
+      Cs.forEach(function(c2){ var sccr=f/(n*c2/R); if(sccr<lo)lo=sccr; if(sccr>hi)hi=sccr; });
       vals.push(lo,hi);
       var cls = hi<1 ? 'ok' : (lo<1 ? 'warn' : 'bad');
       h += '<td class="'+cls+'">'+lo.toFixed(2)+'–'+hi.toFixed(2)+'</td>';
@@ -149,7 +147,7 @@ function stress(f){
   h += '</table><p style="font-size:.8rem;color:var(--muted)">Each cell: SCCR range across C=$500–1500. Green = always below 1×; amber = crosses; red = always above.</p>';
   el('stress').innerHTML = h;
   var below = vals.filter(function(v){return v<1;}).length;
-  el('stressVerdict').textContent = below+' of '+vals.length+' N×T corners stay below 1× at this fee.';
+  el('stressVerdict').textContent = below+' of '+vals.length+' N×C corners stay below 1× at this fee.';
 }
 fetch('/data/sccr.json').then(function(r){return r.json();}).then(function(d){
   base=d;
@@ -157,10 +155,9 @@ fetch('/data/sccr.json').then(function(r){return r.json();}).then(function(d){
   el('baseDate').textContent = d.date;
   // canonical measured reachable count (was the retired 32000)
   el('n').value = d.N || 26586;
-  el('t').value = d.T || 10;
   el('c').value = d.C || 925;
   el('f').value = 1;
-  ['n','t','c','f'].forEach(function(id){ el(id).addEventListener('input', compute); });
+  ['n','c','f'].forEach(function(id){ el(id).addEventListener('input', compute); });
   compute();
 }).catch(function(){ el('verdict').textContent = 'could not load /data/sccr.json'; });
 </script>

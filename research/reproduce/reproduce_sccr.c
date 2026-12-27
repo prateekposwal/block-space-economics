@@ -96,8 +96,8 @@ int main(int argc, char **argv) {
     }
 
     double r_blocks = 365.25 * 24.0 * 6.0;
-    double cb   = C / (B * r_blocks);              /* USD/(byte*yr) */
-    double l_net = B * cb * T * N;                 /* USD/block      */
+    double cb   = C / (B * r_blocks);              /* USD/byte */
+    double l_net = B * cb * N;                     /* USD/block */
 
     /* Scan the capture array block by block: each element has keys
      * avgHeight, timestamp, avgFees, USD. Walk to each "avgFees" and read

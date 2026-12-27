@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T10:53:09.528Z",
+  "generated_at": "2026-12-27T16:37:21.733Z",
   "host": "bitcoinsahi.com",
   "status": "DEGRADED",
   "checks": [
@@ -7,15 +7,15 @@
       "route": "/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 406,
-      "bytes": 39375,
+      "ttfbMs": 480,
+      "bytes": 41119,
       "ok": true
     },
     {
       "route": "/live",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 445,
+      "ttfbMs": 893,
       "bytes": 75603,
       "ok": true
     },
@@ -23,7 +23,7 @@
       "route": "/capacity",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 400,
+      "ttfbMs": 491,
       "bytes": 39397,
       "ok": true
     },
@@ -31,15 +31,15 @@
       "route": "/learn",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 400,
-      "bytes": 64420,
+      "ttfbMs": 548,
+      "bytes": 64449,
       "ok": true
     },
     {
       "route": "/fork-tracker",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 397,
+      "ttfbMs": 446,
       "bytes": 38987,
       "ok": true
     },
@@ -47,7 +47,7 @@
       "route": "/feed.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 392,
+      "ttfbMs": 441,
       "bytes": 509,
       "ok": true
     },
@@ -55,31 +55,31 @@
       "route": "/data/snapshot.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 398,
-      "bytes": 2736,
+      "ttfbMs": 685,
+      "bytes": 1971,
       "ok": true
     },
     {
       "route": "/data/ops-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 415,
-      "bytes": 583,
+      "ttfbMs": 445,
+      "bytes": 639,
       "ok": true
     },
     {
       "route": "/data/site-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 405,
-      "bytes": 3292,
+      "ttfbMs": 682,
+      "bytes": 3297,
       "ok": true
     },
     {
       "route": "/api/v1/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 388,
+      "ttfbMs": 692,
       "bytes": 4141,
       "ok": true
     },
@@ -87,7 +87,7 @@
       "route": "/robots.txt",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 428,
+      "ttfbMs": 441,
       "bytes": 469,
       "ok": true
     },
@@ -95,7 +95,7 @@
       "route": "/sitemap.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 393,
+      "ttfbMs": 442,
       "bytes": 5918,
       "ok": true
     }
@@ -106,49 +106,49 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 11.4,
+      "ageHours": 17.1,
       "ok": false
     },
     {
       "file": "data/perblock_validation.json",
       "why": "per-block spot samples (30-min collector)",
       "maxHours": 4,
-      "ageHours": 0.4,
+      "ageHours": 0.1,
       "ok": true
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 11.4,
+      "ageHours": 17.1,
       "ok": true
     },
     {
       "file": "data/seed_census.json",
       "why": "DNS-seed census (12-h collector)",
       "maxHours": 30,
-      "ageHours": 0.4,
+      "ageHours": 6.1,
       "ok": true
     },
     {
       "file": "data/node_census_series.json",
       "why": "reachable-node crawl / canonical N (daily)",
       "maxHours": 48,
-      "ageHours": 11.4,
+      "ageHours": 17.1,
       "ok": true
     },
     {
       "file": "data/mining_concentration.json",
       "why": "mining concentration (daily)",
       "maxHours": 48,
-      "ageHours": 11.4,
+      "ageHours": 17.1,
       "ok": true
     },
     {
       "file": "data/sccr.json",
       "why": "SCCR reading (daily / cloud tier)",
       "maxHours": 48,
-      "ageHours": 0.4,
+      "ageHours": 3.6,
       "ok": true
     }
   ],
@@ -157,7 +157,7 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 11.4,
+      "ageHours": 17.1,
       "ok": false
     }
   ]

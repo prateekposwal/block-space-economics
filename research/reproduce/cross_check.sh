@@ -20,7 +20,7 @@ JS_LINE=$(grep -E "Avg ratio" /tmp/sccr_js_report.txt)
 echo "   $JS_LINE"
 
 echo "── 2/3 Python (frozen capture)"
-python3 research/reproduce/reproduce_sccr.py | grep -E "Avg SCCR|Blocks"
+python3 research/reproduce/reproduce_sccr.py research/reproduce/input/fee_history_capture.json | grep -E "Avg SCCR|Blocks"
 
 echo "── 3/3 C (frozen capture)"
 ./research/reproduce/reproduce_sccr "$REPO" | grep -E "Avg SCCR|Blocks"
