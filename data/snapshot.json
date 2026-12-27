@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T13:25:45.388Z",
+  "generated_at": "2026-12-27T16:47:32.148Z",
   "freshness_min": 0,
-  "payload_ts": "2026-12-27T13:25:37.016Z",
-  "fees_ts": "2026-12-27T13:25:37.016Z",
-  "price_ts": "2026-12-27T13:25:37.504Z",
-  "height_ts": "2026-12-27T13:25:38.798Z",
-  "mempool_ts": "2026-12-27T13:25:44.757Z",
-  "lightning_ts": "2026-12-27T13:25:45.386Z",
+  "payload_ts": "2026-12-27T16:47:22.395Z",
+  "fees_ts": "2026-12-27T16:47:22.395Z",
+  "price_ts": "2026-12-27T16:47:22.928Z",
+  "height_ts": "2026-12-27T16:47:24.217Z",
+  "mempool_ts": "2026-12-27T16:47:31.622Z",
+  "lightning_ts": "2026-12-27T16:47:32.147Z",
   "fees": {
-    "fastestFee": 1,
+    "fastestFee": 2,
     "halfHourFee": 1,
     "hourFee": 1,
     "economyFee": 1,
     "minimumFee": 1
   },
-  "btc_price": 49791,
-  "block_height": 981838,
-  "mempool_tx": 186250,
+  "btc_price": 49903,
+  "block_height": 981869,
+  "mempool_tx": 174302,
   "lightning": {
     "latest": {
       "id": 136077,
       "added": "2026-12-27T00:00:00.000Z",
       "channel_count": 25268,
-      "node_count": 13650,
-      "total_capacity": 298158159292,
-      "tor_nodes": 7583,
-      "clearnet_nodes": 2708,
-      "unannounced_nodes": 2005,
-      "avg_capacity": 11799832,
-      "avg_fee_rate": 813,
-      "avg_base_fee_mtokens": 893,
-      "med_capacity": 2818181,
+      "node_count": 13651,
+      "total_capacity": 297336851535,
+      "tor_nodes": 7582,
+      "clearnet_nodes": 2711,
+      "unannounced_nodes": 2004,
+      "avg_capacity": 11767328,
+      "avg_fee_rate": 811,
+      "avg_base_fee_mtokens": 894,
+      "med_capacity": 2809208,
       "med_fee_rate": 100,
-      "med_base_fee_mtokens": 250,
+      "med_base_fee_mtokens": 300,
       "clearnet_tor_nodes": 1354
     },
     "previous": {
@@ -57,22 +57,23 @@
   "forecast": [
     {
       "day_offset": 1,
-      "predicted_fastest_fee": 3,
+      "predicted_fastest_fee": 1,
       "trend": "stable"
     },
     {
       "day_offset": 2,
-      "predicted_fastest_fee": 2.9,
+      "predicted_fastest_fee": 1,
       "trend": "stable"
     },
     {
       "day_offset": 3,
-      "predicted_fastest_fee": 2.9,
+      "predicted_fastest_fee": 1,
       "trend": "stable"
     }
   ],
   "alerts": [
-    "🛡 CAPTURE: failure ratio 34% (last 24h) > 20%"
+    "🛡 SPOOL: stale sources: bip110_signal,block_interval",
+    "🛡 CAPTURE: failure ratio 40% (last 24h) > 20%"
   ],
   "history": [
     {
@@ -110,6 +111,18 @@
     {
       "date": "2026-12-27",
       "fastestFee": 1
+    },
+    {
+      "date": "2026-12-27",
+      "fastestFee": 0
+    },
+    {
+      "date": "2026-12-27",
+      "fastestFee": 2
+    },
+    {
+      "date": "2026-12-27",
+      "fastestFee": 2
     }
   ],
   "totalPosts": 0
