@@ -1,7 +1,7 @@
 {
   "schema": "bsahi.model-spec/1",
   "file": "research/model-spec.json",
-  "version": "2.1.1",
+  "version": "2.1.3",
   "supersedes": "research/methodology.json v1.0.0",
   "date": "2026-08-04",
   "status": "canonical",
@@ -113,32 +113,32 @@
     },
     "L": {
       "symbol": "L",
-      "name": "lifetime storage cost per node, one average block",
+      "name": "annual storage cost per node, one average block",
       "units": "USD/block",
       "kind": "derived",
-      "formula": "cb * B_block * T",
-      "value": 0.175869
+      "formula": "cb * B_block",
+      "value": 0.0175869
     },
     "L_net": {
       "symbol": "L_net",
-      "name": "lifetime network storage cost, one average block",
+      "name": "annual network storage cost, one average block",
       "units": "USD/block",
       "kind": "derived",
       "formula": "L * N",
-      "value": 4675.653,
-      "note": "DERIVED from quantities.N (single source of truth): L_net = L*N = 0.175869*26586 = 4675.653 USD/block. The previous 5627.808 was the N=32,000 value and contradicted quantities.N=26586 (consumers trusting it computed SCCR ~17% low). integrity_audit.py asserts this on every run."
+      "value": 467.5653,
+      "note": "DERIVED from quantities.N (single source of truth): L_net = L*N = 0.0175869*26586 = 467.5653 USD/block. Annual, not lifetime. The previous 4675.653 used the erroneous ×T multiplier."
     },
     "L_insc": {
       "symbol": "L_insc",
-      "name": "lifetime storage cost per inscription",
+      "name": "annual storage cost per inscription",
       "units": "USD/inscription",
       "kind": "derived",
-      "formula": "cb_insc * I_bytes * T",
-      "value": 0.00770292
+      "formula": "cb_insc * I_bytes",
+      "value": 0.0007703
     },
     "SCCR": {
-      "symbol": "SCCR",
-      "name": "storage cost coverage ratio",
+      "symbol": "SCCR-A",
+      "name": "allocated operating-cost coverage ratio (SCCR-A)",
       "units": "dimensionless",
       "kind": "derived",
       "formula": "fee_USD / L_net",

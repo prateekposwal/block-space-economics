@@ -67,7 +67,7 @@ def load_capture_live():
 def compute(cfg, capture):
     r_blocks = 365.25 * 24 * 6
     cb = cfg['C'] / (cfg['B_block'] * r_blocks)
-    l_net = cfg['B_block'] * cb * cfg['T'] * cfg['N']
+    l_net = cfg['B_block'] * cb * cfg['N']  # NO T MULTIPLIER - L_net is annual
     rows = []
     for e in capture:
         fee_sats = e.get('avgFees') or 0

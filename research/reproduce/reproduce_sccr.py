@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
 SCCR Reproduction — Python implementation (independent of storage-ratio.js).
-
 Computes the Storage Cost Coverage Ratio (SCCR) for every block in the frozen
 fee_history capture, using ONLY:
-  1. research/model-spec.json            (canonical model constants, v2.0.1)
-  2. research/reproduce/input/fee_history_capture.json   (frozen live capture)
+   1. research/model-spec.json            (canonical model constants, v2.1.3)
+   2. research/reproduce/input/fee_history_capture.json   (frozen live capture)
 
-Formula (model-spec v2.0.1 / storage-ratio.js):
+Formula (model-spec v2.1.3 / storage-ratio.js):
     R_blocks = 365.25 * 24 * 6                     (blocks per year)
-    cb       = C / (B_block * R_blocks)            (cost per byte per year, USD/(byte*yr))
-    L_node   = B_block * cb * T                    (lifetime storage cost per node per block)
-    L_net    = L_node * N                          (network lifetime cost per block)
-    SCCR_i   = (avgFees_i / 1e8 * USD_i) / L_net   (dimensionless, per block)
+    cb       = C / (B_block * R_blocks)            (cost per byte per year, USD/byte)
+    L_node   = B_block * cb                        (annual storage cost per node per block)
+    L_net    = L_node * N                          (annual network storage cost per block)
+    SCCR_i     = (avgFees_i / 1e8 * USD_i) / L_net   (dimensionless, per block)
 
 No script redefines a model constant; all quantities come from the spec JSON.
 """
@@ -23,7 +22,6 @@ import sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SPEC_PATH = os.path.join(REPO, 'research', 'model-spec.json')
 INPUT_PATH = os.path.join(os.path.dirname(__file__), 'input', 'fee_history_capture.json')
-
 
 def load_spec():
     with open(SPEC_PATH) as f:
@@ -37,17 +35,16 @@ def load_spec():
         'version': spec['version'],
     }
 
-
 def compute(cfg, capture):
     r_blocks = 365.25 * 24 * 6
     cb = cfg['C'] / (cfg['B_block'] * r_blocks)
-    l_net = cfg['B_block'] * cb * cfg['T'] * cfg['N']
+    l_net = cfg['B_block'] * cb * cfg['N']  # NO T MULTIPLIER - L_net is annual
     results = []
     for entry in capture:
         fee_sats = entry.get('avgFees', 0)
         usd = entry.get('USD')
-        # Missing price -> the fee leg is uncomputable; SKIP (never fabricate a
-        # price). Matches the C implementation and storage-ratio.js. Was `or 0`.
+        # Missing price -> the fee leg is uncomputable; SKIP (never default to 0, which
+        # would understate the ratio). Unified with the C and JS implementations.
         if not fee_sats or not usd:
             continue
         fee_usd = (fee_sats / 1e8) * usd
@@ -61,16 +58,22 @@ def compute(cfg, capture):
         })
     return results, l_net, cb
 
-
 def main():
-    with open(INPUT_PATH) as f:
+    if len(sys.argv) != 2:
+        print("Usage: python reproduce_sccr.py <path_to_capture_json>")
+        sys.exit(1)
+    
+    capture_path = sys.argv[1]
+    with open(capture_path) as f:
         capture = json.load(f)
+    
     cfg = load_spec()
     results, l_net, cb = compute(cfg, capture)
-
+    
     ratios = [r['ratio'] for r in results]
     avg = sum(ratios) / len(ratios)
     below_1 = sum(1 for r in ratios if r < 1.0)
+    
     print('=' * 62)
     print('  SCCR Reproduction (Python) — research/reproduce_sccr.py')
     print(f'  model-spec: v{cfg["version"]}   capture: {len(capture)} blocks')
@@ -80,7 +83,7 @@ def main():
     print(f'  Min / Max           : {min(ratios):.4f} / {max(ratios):.4f}')
     print(f'  Blocks below 1.0    : {below_1}/{len(ratios)} ({below_1/len(ratios)*100:.1f}%)')
     print(f'  L_net (USD/block)   : {l_net:.6f}')
-    print(f'  cb  (USD/(byte*yr)) : {cb:.6e}')
+    print(f'  cb  (USD/byte)      : {cb:.6e}')
 
     out_path = os.path.join(os.path.dirname(__file__), 'output', 'reproduce_sccr_python.json')
     with open(out_path, 'w') as f:
@@ -100,7 +103,6 @@ def main():
         }, f, indent=2)
     print(f'  wrote output/reproduce_sccr_python.json')
     return avg
-
 
 if __name__ == '__main__':
     sys.exit(0 if main() else 1)

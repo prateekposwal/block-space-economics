@@ -1,25 +1,25 @@
 {
   "schema": "bsahi.sccr/1",
   "source": "Bitcoin Core fee capture (captured-data/sccr-live) + mempool.space USD price; see notes",
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T23:26:54.558308+00:00",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T17:11:50.542967+00:00",
   "spec_version": "2.1.3",
-  "blocks": 142,
-  "avg_sccr": 0.130041,
-  "min": 0.016192,
-  "max": 0.621147,
-  "below_1x": 142,
-  "below_1x_pct": 100,
-  "l_net_usd": 4675.65024,
+  "blocks": 155,
+  "avg_sccr": 2.89645,
+  "min": 0.590356,
+  "max": 12.947532,
+  "below_1x": 17,
+  "below_1x_pct": 10.97,
+  "l_net_usd": 467.565024,
   "N": 26586,
   "T": 10,
   "C": 925,
   "heights": [
-    981612,
-    981753
+    967138,
+    967292
   ],
   "census_captured_at": "2026-09-16",
   "census_date": "2026-09-16",
   "census_stale": true,
-  "notes": "SCCR = fee_USD / L_net; N=26,586 measured reachable nodes (validating; a floor) as of 2026-09-16 (btcnodes reachable-node crawl; addresses != nodes). N measurement staleness documented: last measured 2026-09-16. This is a historical measurement date. New measurements may be taken by re-running the btcnodes reachable-node crawl and recorded as separately versioned observations. NODE_NETWORK population is not claimed or implied. Total Bitcoin node population is unknown and unobservable with current methodology. SCCR = fee_USD / L_net; L_net = C × N / R_blocks (annual, not lifetime) where R_blocks = 365.25 × 24 × 6 = 52,596 blocks/year. T no longer enters L_net calculation; T=10yr assumption is retained for sensitivity analysis only."
+  "notes": "SCCR = fee_USD / L_net; N=26,586 measured reachable nodes (validating; a floor) as of 2026-09-16 (btcnodes reachable-node crawl; addresses != nodes); N measurement is stale \u2014 last measured 2026-09-16; N is a lower-bound constant (non-listening nodes are unobservable; a larger N lowers the SCCR); T=10yr assumption. Static JSON endpoint: /data/sccr_latest.json"
 }
