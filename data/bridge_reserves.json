@@ -1,7 +1,7 @@
 {
   "schema": "bsahi.bridge-reserves/1",
   "layer": "observed",
-  "generated_at": "2026-12-27T03:26:45.458928+00:00",
+  "generated_at": "2026-12-27T05:34:52.635891+00:00",
   "source": "Bitcoin custody balances measured via Esplora; token supply via eth_call totalSupply() across independent public RPCs. Custodian address lists are the issuers' published disclosures.",
   "method": "backing_ratio = measured BTC reserves / token supply. Both exploit families drive the ratio below 1: a custody drain lowers the numerator, an unbacked mint raises the denominator.",
   "scope": "Solvency/backing monitor. It observes the CONSEQUENCE of an unbacked mint (supply detaching from reserves), not the contract bug. It cannot see the mint itself, which happens on another chain.",
@@ -187,18 +187,18 @@
         "address": "L-BTC",
         "decimals": 8
       },
-      "supply_tokens": 1122.55323981,
+      "supply_tokens": 1122.57218183,
       "supply_breakdown": {
-        "peg_in_amount": 19290.58082074,
+        "peg_in_amount": 19290.59976276,
         "peg_out_amount": 18157.72438618,
         "burned_amount": 10.30319475,
-        "peg_in_count": 118937,
+        "peg_in_count": 118938,
         "peg_out_count": 10503
       },
       "supply_sources_agreeing": 1,
       "supply_sources_errors": {},
       "supply_snapshot_prev": 1122.55323981,
-      "supply_change_pct": -0.0,
+      "supply_change_pct": 0.001687,
       "reserves_btc_confirmed": 0.0,
       "reserves_btc_unconfirmed": 0.0,
       "reserves_btc_measured": 0.0,
