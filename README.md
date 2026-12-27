@@ -14,8 +14,10 @@
 
 **The research program of [Bitcoin Sahi](https://bitcoinsahi.com)** — a complete
 accounting system for every long-lived resource consumed by Bitcoin, quantifying
-how much of each cost the fee market internalizes. **SCCR (Storage Cost Coverage
-Ratio) is Metric #1** — the first measured member of the RIR family.
+how much of each cost the fee market internalizes. **SCCR-A (allocated operating-cost
+coverage) is Metric #1** — the first measured member of the RIR family, corrected
+under model-spec v2.1.3 after a dimensional error (erroneous ×T multiplier) was
+discovered and fixed in release `sccr-v2.1.3`.
 
 **Why this exists:** [WHY_THIS_EXISTS.md](WHY_THIS_EXISTS.md) — one page,
 plain language, no equations. (If you read only one thing, read that.)
@@ -33,10 +35,12 @@ price may not internalize all of it. Each resource gets its own measured ratio
 [working-paper §11 Q3](research/working-paper.md)). The framework is the
 identity; each ratio is an implementation; the storage paper is one chapter.
 SCCR — whether the fee market internalizes the long-term storage cost of
-permanently recorded blockchain data, measured as the **Storage Cost Coverage
-Ratio** — is **Metric #1**, established and reproduced.
-v1 (priority oracle) and v2 (externality fee) are dead; this is the research-first
-successor.
+permanently recorded blockchain data, measured as **SCCR-A** — is **Metric #1**,
+established and reproduced under model-spec v2.1.3 (SCCR-A = 2.8965, L_net =
+$467.57/block annual, N = 26,586 reachable nodes). Corrected under model-spec
+v2.1.3 after a dimensional error (erroneous ×T multiplier) was discovered and
+fixed. v1 (priority oracle) and v2 (externality fee) are dead; this is the
+research-first successor.
 
 **Beyond the base layer (wrapper/bridge workstream).** The same accounting applied
 to *bridged* BTC: a bridge is two ledgers pretending to be one asset, so the detector
@@ -277,15 +281,25 @@ Install: `cp com.bsahi.*.plist ~/Library/LaunchAgents/ && launchctl load ~/Libra
 
 ## Key data contract
 
-All surfaces read SCCR from `research/model-spec.json` (v2.1.1, canonical) and the
+All surfaces read SCCR-A from `research/model-spec.json` (v2.1.3, canonical) and the
 live value from `node tools/research/storage-ratio.js` or
-`python3 tools/research/reproduce.py --live`. **Never hardcode the ratio.**
+`python3 tools/research/reproduce.py --frozen`. **Never hardcode the ratio.**
 Historical figures (1.49% v1.0.0, ~17% v2.0.0 @N=60K, ~29% working-paper dated
-snapshot) are documented provenance — superseded by the canonical live measurement.
+snapshot, ~0.29 pre-v2.1.2) are documented provenance — superseded by the canonical
+live measurement of SCCR-A 2.8965 under model-spec v2.1.3.
 
 ## Known open issues
 
 See `docs/known-issues.md`.
+
+## Research integrity
+
+The SCCR dimensional correction (v2.1.3) and its audit trail are documented
+in `research/audits/SCCR-v2.1.3-AUDIT.md`. The repository-wide research
+governance standard is `research/standards/RESEARCH-STANDARD-v1.0.md` — eight
+principles (reproducibility, provenance, dimensional integrity, version control,
+cross-validation, uncertainty, historical integrity, independent challenge)
+that every published metric must satisfy.
 
 ## Reproducibility (engineering)
 

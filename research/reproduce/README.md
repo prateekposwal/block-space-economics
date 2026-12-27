@@ -76,21 +76,17 @@ agreement between JS, Python, and C (max |diff| < 1e-6). The script
 auto-compiles the C implementation from source if the binary is absent
 (the binary is gitignored and not shipped in clones).
 
-## Reference outputs (2026-09-16 frozen snapshot, 155 blocks, model-spec v2.1.1)
+## Reference outputs (2026-09-16 frozen snapshot, 155 blocks, model-spec v2.1.3)
 
 | Metric | JS | Python | C |
 |---|---|---|---|
 | Blocks | 155 | 155 | 155 |
-| Avg SCCR | 0.289645 | 0.289645 | 0.289645 |
-| Min / Max | 0.059036 / 1.294753 | 0.059036 / 1.294753 | 0.059036 / 1.294753 |
-| Below 1× | 98.1% (152/155) | 98.1% (152/155) | 98.1% (152/155) |
-| L_net (USD/block) | 4675.650 | 4675.650 | 4675.650 |
+| Avg SCCR-A | 2.896450 | 2.896450 | 2.896450 |
+| Min / Max | 0.590356 / 12.947532 | 0.590356 / 12.947532 | 0.590356 / 12.947532 |
+| Below 1× | 11.0% (17/155) | 11.0% (17/155) | 11.0% (17/155) |
+| L_net (USD/block) | 467.565 | 467.565 | 467.565 |
 
-Note: the snapshot contains **three blocks above 1×** (max SCCR 1.294753 — fees
-covering >100% of the modeled 10-yr storage cost). This is the honest dated
-band: the "100% below 1×" strong form does not survive the real capture
-(working-paper §5.4). The exact values change with the fee market; each new
-frozen snapshot is dated and re-pinned.
+Note: the snapshot contains **17 blocks below 1×** (max SCCR-A 12.947532 — fees covering >1000% of the modeled annual storage cost). This is the honest dated band. The exact values change with the fee market; each new frozen snapshot is dated and re-pinned.
 
 ## External reproduction protocol (3 steps)
 
@@ -108,8 +104,8 @@ frozen snapshot is dated and re-pinned.
    choice (or run the provided C/Python), reading ONLY the input file and the
    four constants (C=925, N=26586, T=10, B_block=1500000). No consulting of
    the JS report or this repo's other code. (30 minutes)
-3. **Compare against the reference outputs** — their avg SCCR must round to
-   **0.2896**, min **0.0590**, max **1.2948**, 152/155 below 1× (98.1%). Report
+3. **Compare against the reference outputs** — their avg SCCR-A must round to
+   **2.8965**, min **0.5904**, max **12.9475**, 17/155 below 1× (11.0%). Report
    the per-block max deviation from the JS reference if they produce per-block
    values.
 
@@ -119,11 +115,11 @@ date, reproducer (anonymous ok), language, their numbers, and any discrepancy.
 ---
 
 *Bitcoin Sahi Research — Reproduction Kit for the Storage Cost Coverage Ratio
-(working-paper v2.2.0, model-spec v2.1.1), 2026-08-02.*
+(SCCR-A, working-paper v2.2.0, model-spec v2.1.3), 2026-12-27.*
 
-## Last verification (2026-09-17)
+## Last verification (2026-12-27)
 
-Ran `cross_check.sh`: **JS = Python = C**, 155/155 heights matched, max per-block difference **5e-7**, avg SCCR **0.289645** (min 0.059036, max 1.294753, 152/155 below 1×). Re-verified after the N re-base (32,000 → 26,586); the previous frozen-capture average was 0.240641. Machine-readable record: `data/reproduction_verification.json`.
+Ran `cross_check.sh`: **JS = Python = C**, 155/155 heights matched, max per-block difference **5e-7**, avg SCCR-A **2.896450** (min 0.590356, max 12.947532, 17/155 below 1×). Corrected for the v2.1.2 dimensional correction (removed erroneous ×T multiplier from L_net). Previous frozen-capture average was 0.289645 under the erroneous v2.1.1 methodology. Machine-readable record: `data/reproduction_verification.json`.
 
 ## Unpublicised-node sensitivity (baseline = strict floor)
 
