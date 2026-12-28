@@ -734,7 +734,7 @@ try {
 
 } catch(e) {
 state.error = e.message || 'Unknown error';
-showError('Failed to fetch data: ' + state.error + '. Will retry.');
+showError('Live BIP-110 data is temporarily unavailable — showing no values rather than stale or guessed ones. Retrying automatically.');
 console.error('Fork tracker error:', e);
 }
 }

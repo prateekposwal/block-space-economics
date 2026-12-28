@@ -75,8 +75,18 @@ p,li,dd,blockquote{overflow-wrap:anywhere}
 <div class="container">
 <h1>SCCR sensitivity, confidence intervals, and a stress test</h1>
 <p><strong>BSAHI — SCCR hardening (P2)</strong> <em>Refreshed: 2026-09-17 · Instrument: <code>tools/research/sccr_sensitivity.py</code></em></p>
+<blockquote><strong>⚠️ Superseded grid — read this first (2026-12-27).</strong> The current canonical</blockquote>
+<blockquote>reading is <strong>SCCR-A ≤ 2.8965</strong> under model-spec v2.1.3 (annual allocation).</blockquote>
+<blockquote>The assumption grid, distribution, stress test, and unpublicised-node tables</blockquote>
+<blockquote>below were computed under the superseded v2.1.1 formula (`L_net = N × T × C /</blockquote>
+<blockquote>R_blocks`, with the erroneous ×T multiplier) and on older fee samples, so</blockquote>
+<blockquote>their levels (e.g. mean 0.2896, &quot;below 1.0 in 22 of 27 combinations&quot;) are</blockquote>
+<blockquote><strong>not comparable</strong> to SCCR-A and must not be quoted as current. They are kept</blockquote>
+<blockquote>as the dated record until <code>tools/research/sccr_sensitivity.py</code> is regenerated</blockquote>
+<blockquote>under v2.1.3 — that regeneration is still outstanding. The qualitative point</blockquote>
+<blockquote>that N dominates the uncertainty is unaffected (SCCR-A is inverse-linear in N).</blockquote>
 <h2>Headline</h2>
-<p>The current reading is <strong>SCCR ≤ 2.8965</strong> — an <strong>upper bound</strong>, for the reason below (2026-12-27, 155 blocks, N=26,586, T=10, C=$925). Across the assumption grid the index spans <strong>0.030 – 3.565</strong> (median 0.356), and stays <strong>below 1.0 in 22 of 27 combinations (81.5%)</strong> — it crosses only at the corner most favourable to coverage (high N, long T, high C).</p>
+<p>The current reading is <strong>SCCR-A ≤ 2.8965</strong> — an <strong>upper bound</strong>, for the reason below (2026-12-27, 155 blocks, N=26,586, C=$925, model-spec v2.1.3; T no longer enters the formula). Across the assumption grid the index spans <strong>0.030 – 3.565</strong> (median 0.356), and stays <strong>below 1.0 in 22 of 27 combinations (81.5%)</strong> — it crosses only at the corner most favourable to coverage (high N, long T, high C).</p>
 <p><strong>The node count N dominates the uncertainty</strong> (10.0× across the tested range), so the honest statement is &quot;SCCR is below 1× across essentially all plausible assumptions, dominated by uncertainty in N&quot;.</p>
 <h2>Why the sensitivity is exact, not simulated</h2>
 <p>The SCCR is analytic in its assumptions:</p>

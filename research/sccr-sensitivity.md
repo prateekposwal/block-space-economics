@@ -5,9 +5,20 @@
 **BSAHI — SCCR hardening (P2)**
 *Refreshed: 2026-09-17 · Instrument: `tools/research/sccr_sensitivity.py`*
 
+> **⚠️ Superseded grid — read this first (2026-12-27).** The current canonical
+> reading is **SCCR-A {{SCCR_UB}}** under model-spec v2.1.3 (annual allocation).
+> The assumption grid, distribution, stress test, and unpublicised-node tables
+> below were computed under the superseded v2.1.1 formula (`L_net = N × T × C /
+> R_blocks`, with the erroneous ×T multiplier) and on older fee samples, so
+> their levels (e.g. mean 0.2896, "below 1.0 in 22 of 27 combinations") are
+> **not comparable** to SCCR-A and must not be quoted as current. They are kept
+> as the dated record until `tools/research/sccr_sensitivity.py` is regenerated
+> under v2.1.3 — that regeneration is still outstanding. The qualitative point
+> that N dominates the uncertainty is unaffected (SCCR-A is inverse-linear in N).
+
 ## Headline
 
-The current reading is **SCCR {{SCCR_UB}}** — an **upper bound**, for the reason below ({{SCCR_DATE}}, {{SCCR_BLOCKS}} blocks, N={{N}}, T={{T}}, C=${{C}}).
+The current reading is **SCCR-A {{SCCR_UB}}** — an **upper bound**, for the reason below ({{SCCR_DATE}}, {{SCCR_BLOCKS}} blocks, N={{N}}, C=${{C}}, model-spec v{{SCCR_SPEC}}; T no longer enters the formula).
 Across the assumption grid the index spans **0.030 – 3.565** (median 0.356), and stays
 **below 1.0 in 22 of 27 combinations (81.5%)** — it crosses only at the corner most favourable to coverage (high N, long T, high C).
 

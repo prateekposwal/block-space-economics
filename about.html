@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Bitcoin Sahi (BSAHI) — Bitcoin Block-Space Research</title>
 <meta name="description" content="About Bitcoin Sahi (BSAHI) — an independent research project by Prateek Poswal measuring Bitcoin's block space economics. Open, reproducible, CC BY 4.0.">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="About Bitcoin Sahi (BSAHI)">
@@ -105,15 +106,15 @@ footer a{color:var(--ink-2)}
   <h2>At a glance</h2>
   <div class="stats">
     <div class="stat"><div class="v">26,586</div><div class="l">measured reachable nodes (N)</div></div>
-    <div class="stat"><div class="v">0.2896</div><div class="l">SCCR, frozen capture</div></div>
-    <div class="stat"><div class="v">26</div><div class="l">published articles</div></div>
+    <div class="stat"><div class="v">2.8965</div><div class="l">SCCR-A, frozen capture (2026-12-27, 155 blocks, model-spec v2.1.3)</div></div>
+    <div class="stat"><div class="v">29</div><div class="l">published articles</div></div>
     <div class="stat"><div class="v">3</div><div class="l">independent implementations</div></div>
   </div>
-  <p class="em" style="font-size:.85rem">N and SCCR are dated measurements, not constants — see <a href="/research/changelog">the changelog</a> for every correction.</p>
+  <p class="em" style="font-size:.85rem">N and SCCR-A are dated measurements, not constants — see <a href="/research/changelog">the changelog</a> for every correction. <strong>Series break:</strong> readings before 2026-12-27 (e.g. 0.2896) used the superseded v2.1.1 formula with an erroneous ×10 time-horizon multiplier; they are not comparable to SCCR-A under v2.1.3.</p>
 
   <h2>What we measure</h2>
-  <p><strong>Bitcoin Resource Accounting</strong> is the research program: quantifying the long-lived resources Bitcoin consumes (replicated storage, UTXO state, validation, relay, bandwidth) and how much of each cost the fee market internalizes. The first metric is the <strong>Storage Cost Coverage Ratio (SCCR)</strong>:</p>
-  <div class="formula">SCCR = transaction fees (USD) ÷ modeled 10-year storage cost borne by full nodes (USD)</div>
+  <p><strong>Bitcoin Resource Accounting</strong> is the research program: quantifying the long-lived resources Bitcoin consumes (replicated storage, UTXO state, validation, relay, bandwidth) and how much of each cost the fee market internalizes. The first metric is the <strong>Storage Cost Coverage Ratio (SCCR-A, annual allocation)</strong>:</p>
+  <div class="formula">SCCR-A = transaction fees (USD) ÷ modeled annual allocated node cost borne by full nodes (USD)</div>
   <p>A ratio below 1.0 means the fees paid do not cover the modeled cost of storing that data across the network. SCCR is <em>fee-market-driven and time-varying</em>: it is published as a dated measurement, not a fixed constant.</p>
 
   <h2>How we work</h2>
@@ -194,7 +195,7 @@ footer a{color:var(--ink-2)}
       <span class="tg">correction</span>
     </a>
   </div>
-  <a class="allposts" href="/articles">All 26 articles →</a>
+  <a class="allposts" href="/articles">All 29 articles →</a>
 
   <h2>Contact</h2>
   <p>Research and correction queries: <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>. Also on <a href="https://www.linkedin.com/in/prateek-53881946/" target="_blank" rel="me noopener">LinkedIn</a>. Falsification attempts are particularly welcome.</p>

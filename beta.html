@@ -128,6 +128,10 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
 
 <div class="form-wrap">
   <h2>Register for your beta spot</h2>
+  <div role="alert" style="background:rgba(248,81,73,.08);border:1px solid var(--red,#F87171);border-radius:12px;padding:16px 18px;margin:16px 0;color:var(--fg)">
+    <strong>⚠️ Please read before registering — registration is public.</strong>
+    <div style="color:var(--muted);font-size:.92rem;margin-top:6px">Registration currently works through a <strong>public GitHub issue</strong>: the name and email you enter, and your beta access key, will be <strong>visible to anyone on the internet</strong> and may be scraped or indexed. Use an email address you are comfortable making public (not a private or work inbox you want kept private), and treat the beta key as public — anyone who sees it could use it. A private registration path is planned; until then, registering means accepting this exposure. See <a href="/privacy" style="color:var(--accent)">Privacy</a>.</div>
+  </div>
   <p class="sub">First 100 registrations get free access for 6 months. After that, a waitlist opens.</p>
   <form id="beta-form" onsubmit="return submitBeta(event)">
     <label for="name">Name</label>

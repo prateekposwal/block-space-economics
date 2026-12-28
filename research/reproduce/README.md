@@ -2,15 +2,17 @@
 
 **Storage Cost Coverage Ratio (SCCR)** — independent, multi-language reproduction
 of the working paper's headline measurement (`research/working-paper.md` v2.2.0,
-`research/model-spec.json` v2.1.1).
+corrected under `research/model-spec.json` v2.1.3 — see the correction notice
+in the working paper and `research/audits/SCCR-v2.1.3-AUDIT.md`).
 
 ## What is reproduced
 
     R_blocks = 365.25 × 24 × 6                    (blocks per year)
-    cb       = C / (B_block × R_blocks)            (cost per byte per year)
-    L_node   = B_block × cb × T                    (lifetime storage cost / node / block)
-    L_net    = L_node × N                          (network lifetime cost / block, USD)
-    SCCR_i   = (avgFees_i / 1e8 × USD_i) / L_net   (dimensionless, per block)
+    cb       = C / (B_block × R_blocks)            (USD/byte — years cancel)
+    L_node   = B_block × cb                        (annual allocated cost / node / block)
+    L_net    = L_node × N                          (annual network cost / block, USD)
+    SCCR-A_i = (avgFees_i / 1e8 × USD_i) / L_net   (dimensionless, per block)
+    # T does not enter: multiplying by T=10 was the superseded v2.1.1 error.
 
 All constants come from `research/model-spec.json` — **no script redefines a
 model constant**.
@@ -33,7 +35,7 @@ capture the SCCR dashboard reads is refreshed by GitHub Actions into
 `tools/generate_research_data.js --only sccr` — from
 `mempool.space/api/v1/mining/blocks/fees/24h`; that path is refreshable by
 design, this one is not.) Current frozen snapshot: **2026-09-16, 155 blocks,
-heights 967,138 → 967,292, model-spec v2.1.1.** Provenance (count, height range,
+heights 967,138 → 967,292; evaluated under model-spec v2.1.3.** Provenance (count, height range,
 source, generated_at) lives in the sibling
 `research/reproduce/input/fee_history_capture.meta.json` (the capture file
 itself must stay a bare array — a wrapper object would break the C/JS/Python
@@ -54,7 +56,8 @@ content-agnostic):
 
 The SCCR live series reads a **rolling 24-hour window** — its block count
 changes as old blocks roll off and new ones arrive, so the live number moves
-with the fee market (observed: avg 0.2896 on 2026-09-16, post-re-base). The frozen input file
+with the fee market (the frozen capture reads SCCR-A 2.8965 under v2.1.3;
+it read 0.2896 under the superseded v2.1.1 formula). The frozen input file
 is the exact capture pinned as the kit's reference (dated snapshot), so
 cross-language reproduction compares like-for-like against a stable, committed
 baseline — it is NOT refreshed by the pipeline. The JS canonical implementation
@@ -102,7 +105,7 @@ Note: the snapshot contains **17 blocks below 1×** (max SCCR-A 12.947532 — fe
    (967138 → 967292). (1 minute)
 2. **Compute independently** — implement the formula in ANY language of their
    choice (or run the provided C/Python), reading ONLY the input file and the
-   four constants (C=925, N=26586, T=10, B_block=1500000). No consulting of
+   constants (C=925, N=26586, B_block=1500000; T is not used under v2.1.3). No consulting of
    the JS report or this repo's other code. (30 minutes)
 3. **Compare against the reference outputs** — their avg SCCR-A must round to
    **2.8965**, min **0.5904**, max **12.9475**, 17/155 below 1× (11.0%). Report
@@ -122,6 +125,12 @@ date, reproducer (anonymous ok), language, their numbers, and any discrepancy.
 Ran `cross_check.sh`: **JS = Python = C**, 155/155 heights matched, max per-block difference **5e-7**, avg SCCR-A **2.896450** (min 0.590356, max 12.947532, 17/155 below 1×). Corrected for the v2.1.2 dimensional correction (removed erroneous ×T multiplier from L_net). Previous frozen-capture average was 0.289645 under the erroneous v2.1.1 methodology. Machine-readable record: `data/reproduction_verification.json`.
 
 ## Unpublicised-node sensitivity (baseline = strict floor)
+
+> **⚠️ Superseded table:** the L_net/SCCR values below were computed under the
+> v2.1.1 formula (erroneous ×T multiplier) on an older fee sample and are not
+> comparable to SCCR-A 2.8965. Kept as the dated record pending regeneration
+> under v2.1.3; only the qualitative point (larger N lowers the ratio, so the
+> reachable-node baseline is an upper bound) carries over.
 
 Baseline `N = 26,586` is **Grade B** (measured reachable). Unpublicised nodes are **Grade D** and excluded from the index; they are shown here as an explicit band. Excluding them makes `L_net` a lower bound and the SCCR an upper bound — the baseline is **conservative**.
 

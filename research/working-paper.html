@@ -76,6 +76,17 @@ p,li,dd,blockquote{overflow-wrap:anywhere}
 <h1>Storage Cost Internalization in Bitcoin&#x27;s Fee Market</h1>
 <p><strong>The Bitcoin Block Space Problem</strong> — BSAHI Working Paper v2.2.0 (model-spec.json v2.1.1) <em>Prepared by Prateek Poswal (Independent Researcher) within the Bitcoin Sahi Research Council program · ORCID: 0009-0005-2139-1877 · 2026-08-03</em></p>
 <p><em>This work is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0). To view a copy, visit https://creativecommons.org/licenses/by/4.0/.</em></p>
+<blockquote><strong>⚠️ Correction notice (2026-12-27) — read before quoting any number below.</strong></blockquote>
+<blockquote>This paper (v2.2.0) was written under model-spec v2.1.1, whose SCCR formula</blockquote>
+<blockquote>contained a dimensional error: an erroneous ×T=10 time-horizon multiplier</blockquote>
+<blockquote>inflated the modeled cost denominator 10× and deflated every SCCR value in</blockquote>
+<blockquote>the abstract, tables, and findings by the same factor. The corrected metric</blockquote>
+<blockquote>is <strong>SCCR-A under model-spec v2.1.3</strong> (annual allocated node cost, no ×T):</blockquote>
+<blockquote>on the frozen 155-block capture it reads <strong>2.8965</strong> (17/155 blocks below 1×,</blockquote>
+<blockquote>N=26,586, L_net=$467.57/block), where the superseded formula read 0.2896.</blockquote>
+<blockquote>Figures below are preserved as the dated v2.1.1 record and are **not</blockquote>
+<blockquote>comparable** to SCCR-A; a revised paper version is outstanding. Full audit:</blockquote>
+<blockquote><code>research/audits/SCCR-v2.1.3-AUDIT.md</code>.</blockquote>
 <hr>
 <h2>Abstract</h2>
 <p>Bitcoin has a market price for block space, but no explicit market price for long-lived resource consumption. This paper measures one of those resources — replicated storage — and asks how much of its modeled cost is covered by transaction fees. We define a <strong>Storage Cost Coverage Ratio (SCCR)</strong> — the ratio of transaction fees paid (USD) to the estimated lifetime storage cost borne by full nodes (USD) — and measure it against live fee-history data.</p>
@@ -192,7 +203,7 @@ p,li,dd,blockquote{overflow-wrap:anywhere}
 <p><strong>Why average, not marginal?</strong> <code>cb</code> is an <em>average</em> (accounting) attribution: total node cost divided by total bytes. The 164× (dimensionless) marginal branch (<code>cb_insc</code>) attributes the same cost to inscription bytes only — a <em>marginal</em> (optimization) view. Both are valid; they answer different questions. Average cost is the right tool for <strong>accounting</strong> — &quot;what share of the network&#x27;s modeled hosting bill does the fee market cover?&quot; — which is this paper&#x27;s question. Marginal cost is the right tool for <strong>optimization</strong> — &quot;what does one more byte cost the network?&quot; — which is the inscription-externality branch&#x27;s question. The paper uses the average for its headline (accounting) and documents the marginal variant explicitly (the 164× marginal-inscription branch above), rather than burying the choice. A future marginal-attribution study would be a legitimate companion, not a correction.</p>
 <h2>5. Findings</h2>
 <h3>5.1 The Storage Cost Coverage Ratio</h3>
-<p>Measured from live <code>fee_history</code> captures. <strong>The current canonical reading is SCCR 0.1076</strong> (2026-12-27, 164 blocks, N=26,586, model-spec v2.1.1). The figures below are the <strong>pre-re-base record at N=32,000</strong>, retained for reproducibility; because SCCR is inverse-linear in N, multiply any of them by <strong>32,000/26,586 = 1.2036</strong> for the current basis (see the re-base note above). N is not directly observable: 32,000 was the address-manager sample (≥32K gossiped addresses, <strong>not a node count</strong>) and the measured reachable-node count is 26,586 (§5.4). The headline, in four lines (exact numbers in the tables below):</p>
+<p>Measured from live <code>fee_history</code> captures. <strong>The current canonical reading is SCCR-A 2.8965</strong> (2026-12-27, 155 blocks, N=26,586, model-spec v2.1.3). The figures below are the <strong>superseded v2.1.1 record</strong> (erroneous ×T multiplier; some also pre-re-base at N=32,000), retained for reproducibility and <strong>not comparable</strong> to SCCR-A; because SCCR is inverse-linear in N, multiply any of them by <strong>32,000/26,586 = 1.2036</strong> for the current basis (see the re-base note above). N is not directly observable: 32,000 was the address-manager sample (≥32K gossiped addresses, <strong>not a node count</strong>) and the measured reachable-node count is 26,586 (§5.4). The headline, in four lines (exact numbers in the tables below):</p>
 <ul>
 <li><strong>Dated baseline band (Aug 02–15): ≈0.22</strong> at N=32K (<strong>≈0.27 at N=26,586</strong>), with ~100% of sampled blocks below 1× storage cost.</li>
 <li><strong>Live series (Aug 24): 0.4813</strong> at N=26,586, <strong>94.37% of blocks below 1×</strong> (true <strong>Sep 07 = 0.307344</strong>, 100% below) — the coverage ratio is fee-market-driven and time-varying.</li>
@@ -302,14 +313,14 @@ p,li,dd,blockquote{overflow-wrap:anywhere}
 <table>
 <tr><th>N</th><th>status</th><th>L_net (USD/block)</th><th>SCCR</th><th>fee coverage</th><th>externality vs baseline</th></tr>
 <tr><td>---:</td><td>---</td><td>---:</td><td>---:</td><td>---:</td><td>---:</td></tr>
-<tr><td>26,586</td><td>B · measured reachable validators (baseline / floor)</td><td>$4,676</td><td>0.1076</td><td>10.8%</td><td>1.00×</td></tr>
-<tr><td>32,000</td><td>C · previous addrman address sample (deprecated as a node count)</td><td>$5,628</td><td>0.0894</td><td>8.9%</td><td>1.20×</td></tr>
-<tr><td>50,000</td><td>D · estimate — lower end of the 50K–100K band</td><td>$8,793</td><td>0.0572</td><td>5.7%</td><td>1.88×</td></tr>
-<tr><td>80,000</td><td>D · estimate — midpoint of the 50K–100K band</td><td>$14,070</td><td>0.0357</td><td>3.6%</td><td>3.01×</td></tr>
-<tr><td>100,000</td><td>D · estimate — upper end of the 50K–100K band</td><td>$17,587</td><td>0.0286</td><td>2.9%</td><td>3.76×</td></tr>
-<tr><td>150,000</td><td>D · private:public ≈ 4.6:1 — below the literature ratio</td><td>$26,380</td><td>0.0191</td><td>1.9%</td><td>5.64×</td></tr>
-<tr><td>200,000</td><td>D · private:public ≈ 6.5:1</td><td>$35,174</td><td>0.0143</td><td>1.4%</td><td>7.52×</td></tr>
-<tr><td>265,860</td><td>D · private:public ≈ 9:1 — Erlay (CCS&#x27;19) literature ratio</td><td>$46,756</td><td>0.0108</td><td>1.1%</td><td>10.00×</td></tr>
+<tr><td>26,586</td><td>B · measured reachable validators (baseline / floor)</td><td>$4,676</td><td>0.2896</td><td>29.0%</td><td>1.00×</td></tr>
+<tr><td>32,000</td><td>C · previous addrman address sample (deprecated as a node count)</td><td>$5,628</td><td>0.2406</td><td>24.1%</td><td>1.20×</td></tr>
+<tr><td>50,000</td><td>D · estimate — lower end of the 50K–100K band</td><td>$8,793</td><td>0.1540</td><td>15.4%</td><td>1.88×</td></tr>
+<tr><td>80,000</td><td>D · estimate — midpoint of the 50K–100K band</td><td>$14,070</td><td>0.0963</td><td>9.6%</td><td>3.01×</td></tr>
+<tr><td>100,000</td><td>D · estimate — upper end of the 50K–100K band</td><td>$17,587</td><td>0.0770</td><td>7.7%</td><td>3.76×</td></tr>
+<tr><td>150,000</td><td>D · private:public ≈ 4.6:1 — below the literature ratio</td><td>$26,380</td><td>0.0513</td><td>5.1%</td><td>5.64×</td></tr>
+<tr><td>200,000</td><td>D · private:public ≈ 6.5:1</td><td>$35,174</td><td>0.0385</td><td>3.9%</td><td>7.52×</td></tr>
+<tr><td>265,860</td><td>D · private:public ≈ 9:1 — Erlay (CCS&#x27;19) literature ratio</td><td>$46,756</td><td>0.0290</td><td>2.9%</td><td>10.00×</td></tr>
 </table>
 </div>
 <p><strong>Paper defense (for peer review):</strong></p>
