@@ -1,436 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="BitcoinSahi Research — Independent SCCR v2.1.3 audit, dimensional correction, and reproducible storage-cost research.">
-<meta property="og:title" content="BSAHI Research — Bitcoin Research Infrastructure">
-<meta property="og:description" content="Independent audit of SCCR v2.1.3 dimensional correction. Fee provenance, cross-implementation verification, and reproducible research infrastructure.">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The Bitcoin Sahi research library: the Storage Cost Coverage Ratio, per-block validation, historical series, and reachability findings — reproducible.">
+<meta property="og:title" content="BSAHI Research — Bitcoin Resource Accounting">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoinsahi.com/"},{"@type":"ListItem","position":2,"name":"Research","item":"https://bitcoinsahi.com/research/"}]}
+</script>
+<meta property="og:url" content="https://bitcoinsahi.com/research/">
 <meta property="og:image" content="https://bitcoinsahi.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://bitcoinsahi.com/research/">
-<title>BitcoinSahi Research — SCCR v2.1.3 Independent Audit</title>
-
+<title>BSAHI Research — Bitcoin Resource Accounting</title>
 <style>
-/* ============================================
-   DESIGN SYSTEM — Motion-First Research Site
-   ============================================ */
 :root{
-  /* Colors — Deep slate theme */
-  --bg:#0b0f19;
-  --surface:#171a24;
-  --surface-hover:#1f222d;
-  --border:#2d3342;
-  --ink:#e8eaf0;
-  --ink-2:#9aa5b1;
-  --ink-3:#5b6270;
-  --accent:#00d4ff;
-  --accent-glow:rgba(0,212,255,0.4);
-  --accent-hover:#33e6ff;
-  --ok:#4ade80;
-  --warn:#fbbf24;
-  --err:#f87171;
-  
-  /* Typography */
-  --ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
-  --disp:'Outfit','Newsreader',Georgia,'Times New Roman',serif;
+  --bg:#121110; --surface:#1B1917; --surface-muted:#24211E;
+  --ink:#F5F1EA; --ink-2:#A8A29E; --ink-3:#8B8580; --line:#332F2A;
+  --accent:#F7931A; --accent-ink:#FBBF24;
+  --ok:#4ADE80; --warn:#FBBF24; --err:#F87171; --info:#60A5FA;
+  --ui:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;
+  --disp:'Newsreader',Georgia,'Times New Roman',serif;
   --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,'Fira Code','Cascadia Code',monospace;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);margin:0;padding:0}
+header{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 24px}
+.header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.brand{color:var(--accent);font-weight:700;text-decoration:none;font-size:1.1rem}
+.nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.nav-item{padding:6px 14px;font-size:.875rem;font-weight:500;color:var(--ink-2);border-radius:6px;text-decoration:none;transition:all .2s}
+.nav-item:hover{color:var(--ink);background:var(--surface-muted)}
+.nav-item.active{background:var(--surface-muted);color:var(--ink)}
+@media(max-width:600px){.header-inner{padding:0 12px}.nav{gap:6px}.nav-item{padding:5px 9px;font-size:.78rem}}
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px}
+h1{font-family:var(--disp);color:var(--accent);font-size:1.9rem;margin:0 0 8px}
+h2{font-family:var(--disp);color:var(--ink);font-size:1.3rem;margin:28px 0 12px}
+h3{font-family:var(--disp);color:var(--ink);font-size:1.1rem;margin:20px 0 8px}
+p{color:var(--ink-2);line-height:1.8;margin:0 0 14px}
+a{color:var(--accent-ink)}
+table{border-collapse:collapse;margin:14px 0;width:100%}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;font-size:.9rem}
+th{background:var(--surface);color:var(--ink)}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:4px 16px;color:var(--ink-2);background:var(--surface)}
+pre,code{background:var(--surface);border-radius:6px;font-family:var(--mono)}
+pre{padding:14px;overflow-x:auto}
+code{padding:2px 5px;font-size:.88em}
+ul,ol{color:var(--ink-2);line-height:1.7;padding-left:24px}
+hr{border:none;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);padding:24px;text-align:center;font-size:.85rem;color:var(--ink-3)}
+footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .links a{color:var(--ink-3);text-decoration:none}
+footer .links a:hover{color:var(--accent-ink)}
 
-  /* Motion */
-  --ease-in:cubic-bezier(0.16,1,0.3,1);
-  --ease-out:cubic-bezier(0.25,1,0.5,1);
-  --ease-in-out:cubic-bezier(0.4,0,0.2,1);
-}
+.rlist{list-style:none;padding:0;margin:0 0 32px}
+.rlist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 12px;transition:all .2s}
+.rlist li:hover{border-color:var(--accent);transform:translateX(4px)}
+.rlist a{color:var(--ink);font-weight:600;text-decoration:none;font-size:1.05rem}
+.rlist a:hover{color:var(--accent)}
+.rd{color:var(--ink-2);font-size:.9rem;margin-top:4px;line-height:1.6}
+.rg{color:var(--ink-2);font-size:.95rem;margin-bottom:16px}
+.rlist .badge{display:inline-block;background:var(--accent);color:var(--bg);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle}
+.datacard{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;margin:0 0 14px}
+.datacard b{color:var(--ink)}
+.kv{color:var(--ink-2);font-size:.92rem;line-height:1.9}
+.kv div{margin:2px 0}
+.kv table{margin:10px 0 4px;font-size:.82rem}
+.kv th{background:var(--surface-muted)}
 
-/* Reset */
-*,::after,::before{box-sizing:border-box;margin:0;padding:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+code{overflow-wrap:anywhere}
 
-html{scroll-behavior:smooth}
-
-body{
-  background:var(--bg);
-  color:var(--ink);
-  font-family:var(--ui);
-  font-size:1rem;
-  line-height:1.7;
-  overflow-x:hidden;
-}
-
-a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--accent-hover)}
-
-/* Typography */
-h1,h2,h3,h4{font-family:var(--disp);color:var(--ink);font-weight:600;line-height:1.2}
-h1{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:1rem;letter-spacing:-0.02em}
-h2{font-size:clamp(1.75rem,3vw,2.5rem);margin:2.5rem 0 1rem}
-h3{font-size:clamp(1.25rem,2vw,1.5rem);font-weight:600;color:var(--ink-2);margin:1.75rem 0 0.75rem}
-p{color:var(--ink-2);line-height:1.8;margin:0 0 1rem}
-.small{font-size:0.875rem;color:var(--ink-3)}
-
-/* Layout */
-.container{max-width:1080px;margin:0 auto;padding:0 24px}
-.section{padding:5rem 0;position:relative}
-.section-header{margin-bottom:3rem}
-.section-header h2{margin-bottom:0.5rem}
-.section-header p{color:var(--ink-2);font-size:1.1rem;max-width:600px}
-
-/* Navigation */
-.navbar{
-  position:fixed;
-  top:0;left:0;right:0;
-  background:rgba(18,23,25,0.7);
-  backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(255,255,255,0.05);
-  z-index:1000
-}
-.nav-inner{max-width:1080px;margin:0 auto;padding:1rem 24px;display:flex;align-items:center;justify-content:space-between}
-.brand{
-  font-family:var(--disp);
-  font-weight:800;
-  font-size:1.25rem;
-  color:var(--ink);
-  text-decoration:none;
-  letter-spacing:-0.02em
-}
-.brand span{color:var(--accent)}
-.nav-links{display:flex;gap:2rem;align-items:center}
-.nav-links a{color:var(--ink-2);font-size:0.875rem;font-weight:500;text-decoration:none;transition:color 0.2s}
-.nav-links a:hover{color:var(--accent)}
-.nav-cta{
-  background:var(--accent);
-  color:var(--bg);
-  padding:8px 20px;
-  border-radius:6px;
-  font-weight:600;
-  font-size:0.875rem;
-  text-decoration:none;
-  transition:all 0.3s ease
-}
-.nav-cta:hover{background:var(--accent-hover);transform:translateY(-1px)}
-
-/* Hero Section */
-.hero{min-height:80vh;display:flex;align-items:center;position:relative;overflow:hidden}
-.hero::before{
-  content:'';
-  position:absolute;
-  top:-20%;left:-10%;width:60vw;height:60vw;
-  background:radial-gradient(circle,rgba(0,212,255,0.08),transparent 70%);
-  z-index:-1;
-}
-.hero-content{max-width:700px;z-index:2}
-.hero-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:6px 14px;
-  background:rgba(0,212,255,0.1);
-  border:1px solid rgba(0,212,255,0.3);
-  border-radius:20px;
-  color:var(--accent);
-  font-size:0.875rem;
-  font-weight:600;
-  margin-bottom:1.5rem
-}
-.hero h1{margin-bottom:1rem}
-.hero p{color:var(--ink-2);font-size:1.25rem;line-height:1.7;margin-bottom:1.5rem;max-width:600px}
-.hero-actions{display:flex;gap:1rem;flex-wrap:gap-wrap}
-.hero-actions .btn-primary{
-  background:var(--accent);
-  color:var(--bg);
-  padding:14px 28px;
-  border-radius:8px;
-  font-weight:600;
-  text-decoration:none;
-  font-size:1rem;
-  transition:all 0.3s ease
-}
-.hero-actions .btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px)}
-.hero-actions .btn-ghost{
-  background:var(--surface);
-  border:1px solid var(--line);
-  color:var(--ink);
-  padding:14px 28px;
-  border-radius:8px;
-  font-weight:600;
-  text-decoration:none;
-  font-size:1rem;
-  transition:all 0.3s ease
-}
-.hero-actions .btn-ghost:hover{background:var(--surface-hover);color:var(--ink)}
-
-/* Stats Row */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem}
-.stat-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:20px;
-  position:relative;
-  overflow:hidden
-}
-.stat-card::before{
-  content:'';
-  position:absolute;
-  top:0;left:0;right:0;height:3px;
-  background:linear-gradient(90deg,var(--accent),var(--accent-ink));
-  opacity:0;transition:opacity 0.3s ease
-}
-.stat-card:hover{border-color:var(--accent)}
-.stat-card:hover .stat-card::before{opacity:1}
-.stat-value{font-family:var(--disp);font-size:2.5rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem}
-.stat-label{color:var(--ink-2);font-size:0.875rem;line-height:1.4}
-.stat-caption{font-size:0.75rem;color:var(--ink-3);margin-top:0.5rem}
-
-/* Section: Intentional Blank */
-.empty-state{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:4rem 2rem;
-  text-align:center;
-  margin:2rem 0
-}
-.empty-state h3{font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem}
-.empty-state p{color:var(--ink-2);max-width:400px;margin:0 auto 1rem}
-.empty-card{
-  background:rgba(0,212,255,0.05);
-  border:1px dashed rgba(0,212,255,0.3);
-  border-radius:12px;
-  padding:2rem;
-  margin-top:1.5rem
-}
-.empty-card h4{color:var(--ink);margin-bottom:0.5rem;font-size:1.1rem}
-.empty-card p{color:var(--ink-2);font-size:0.9rem;line-height:1.6;margin-bottom:1rem}
-.btn-ghost{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:transparent;
-  border:1px solid var(--line);
-  color:var(--ink);
-  padding:10px 20px;
-  border-radius:8px;
-  font-weight:500;
-  text-decoration:none;
-  transition:all 0.3s ease
-}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,212,255,0.05)}
-
-/* Feature Cards */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-.feature-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:2rem;
-  transition:all 0.3s ease
-}
-.feature-card:hover{
-  border-color:var(--accent);
-  transform:translateY(-4px);
-  box-shadow:0 20px 40px -20px rgba(0,212,255,0.15)
-}
-.feature-icon{
-  width:48px;height:48px;
-  background:rgba(0,212,255,0.05);
-  border:1px solid rgba(0,212,255,0.2);
-  border-radius:12px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.25rem;color:var(--accent);
-  margin-bottom:1.5rem
-}
-.feature-card h3{font-size:1.25rem;margin-bottom:0.75rem}
-.feature-card p{color:var(--ink-2);font-size:0.95rem;line-height:1.7;margin-bottom:1.5rem}
-.feature-link{
-  display:inline-flex;align-items:center;gap:0.5rem;
-  color:var(--accent);font-weight:600;font-size:0.875rem;text-decoration:none
-}
-.feature-link:hover{color:var(--accent-hover);gap:0.75rem}
-
-/* Footer */
-footer{
-  border-top:1px solid var(--line);
-  background:var(--bg);
-  padding:4rem 0 3rem
-}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-bottom:3rem}
-.footer-col h3{font-size:0.9rem;color:var(--ink);margin-bottom:1.5rem;text-transform:uppercase;letter-spacing:0.05em;letter-spacing:0.1em}
-.footer-col ul{list-style:none;padding:0;margin:0}
-.footer-col li{margin-bottom:0.75rem}
-.footer-col a{color:var(--ink-2);text-decoration:none;font-size:0.9rem}
-.footer-col a:hover{color:var(--accent)}
-.footer-bottom{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:2rem 0;border-top:1px solid var(--line);font-size:0.875rem;color:var(--ink-3)
-}
-.footer-copy{font-size:0.875rem;color:var(--ink-3)}
+p,li,dd,blockquote{overflow-wrap:anywhere}
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght;500;600;700;800&family=Newsreader:ital,opsz,wght,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght;500;600;700;800&family=Newsreader:ital,opsz,wght,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght;500&display=swap"></noscript>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site-nav.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"SCCR live reading","description":"Storage Cost Coverage Ratio, latest daily reading.","url":"https://bitcoinsahi.com/data/sccr.json","creator":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"variableMeasured":"Storage Cost Coverage Ratio"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"SCCR history","description":"Daily Storage Cost Coverage Ratio series.","url":"https://bitcoinsahi.com/data/sccr_history.json","creator":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"variableMeasured":"Storage Cost Coverage Ratio"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Per-block validation","description":"Per-block weight/size/tx/fee samples across eras 2010-2026.","url":"https://bitcoinsahi.com/data/perblock_validation.json","creator":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Difficulty series","description":"Bitcoin difficulty, 2009-present.","url":"https://bitcoinsahi.com/data/difficulty_series.json","creator":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Mempool congestion series","description":"Daily mempool pending-transaction counts and bytes, 2016-present.","url":"https://bitcoinsahi.com/data/mempool_congestion_series.json","creator":{"@id":"https://bitcoinsahi.com/#person"},"publisher":{"@id":"https://bitcoinsahi.com/#organization"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true}
+</script>
 </head>
 <body>
 
-<!-- Navbar -->
-<nav class="navbar">
-  <div class="nav-inner">
-    <a href="/" class="brand">Bitcoin<span style="color:var(--accent)">Sahi</span> Research</a>
-    <div class="nav-links">
-      <a href="/research/" class="nav-link">Research</a>
-      <a href="/research/reproduce/" class="nav-link">Reproduce</a>
-      <a href="/data/sccr.json" class="nav-link">Data</a>
-      <a href="/research/model-spec.json" class="nav-link">Model Spec</a>
-      <a href="#contact" class="nav-btn">Contact</a>
-    </div>
-  </div>
-</nav>
+<script src="/js/site-nav.js"></script>
+<div class="container">
+<h1>BSAHI Research</h1>
+<p><strong>Bitcoin Resource Accounting</strong> — the research program of Bitcoin
+Sahi: a complete accounting system for every long-lived resource Bitcoin consumes
+(replicated storage, UTXO state, validation, relay, bandwidth), quantifying how
+much of each cost the fee market internalizes. <strong>SCCR-A (allocated operating-cost coverage) is Metric #1</strong> — the first measured member of the RIR family; the rest are research hypotheses. Open research on block space economics — the fee market, mempool dynamics, and the permanent cost of data storage.</p>
+<figure style="margin:24px 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px">
+<svg viewBox="0 0 760 240" width="100%" height="auto" role="img" aria-labelledby="sccrTitle sccrDesc" style="display:block">
+<title id="sccrTitle">SCCR-A (allocated operating-cost coverage), daily readings</title>
+<desc id="sccrDesc">SCCR-A = fee_USD / L_net where L_net = C × N / R_blocks (annual, not lifetime). Latest reading: 2.8965 over 155 blocks (heights 967,138→967,292), N=26,586 reachable nodes (floor), model-spec v2.1.3.</desc>
+<line x1="46" y1="204.0" x2="744" y2="204.0" stroke="var(--line)" stroke-width="1"/>
+<line x1="46" y1="123.1" x2="744" y2="123.1" stroke="var(--line)" stroke-width="1"/><line x1="46" y1="42.3" x2="744" y2="42.3" stroke="var(--line)" stroke-width="1"/>
+<line x1="46" y1="42.3" x2="744" y2="42.3" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="744" y="36.3" text-anchor="end" fill="var(--accent-ink)" font-size="12">1.0x = full coverage</text>
+</svg>
 
-<!-- Hero Section -->
-<main>
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge">◆ Research • SCCR v2.1.3 Audit</div>
-      <h1>Bitcoin Block Space<br/>Economics Research</h1>
-      <p class="hero-p">Independent audit of the Storage Cost Coverage Ratio (SCCR-A) v2.1.3 — dimensional correction, fee provenance, and cross-implementation verification. Built on reproducible research standards.</p>
-      <div class="hero-actions">
-        <a href="#explore" class="btn-primary">Explore the Research</a>
-        <a href="#methodology" class="btn-ghost">Methodology</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- Stats Row -->
-  <div class="stat-grid">
-    <div class="stat-card">
-      <div class="stat-value">2.8965</div>
-      <div class="stat-label">SCCR-A (avg)</div>
-      <div class="stat-caption">SCCR-A = fee_USD / L_net</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value">467.57</div>
-      <div class="stat-label">L_net (USD/block)</div>
-      <div class="stat-caption">Annual node operating cost</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value">155</div>
-      <div class="stat-label">Frozen blocks</div>
-      <div class="stat-caption">Heights 967138–967292</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-value">2.8965</div>
-      <div class="stat-label">All 3 impls agree</div>
-      <div class="stat-caption">JS • Python • C</div>
-    </div>
-  </div>
 
-  <!-- Feature Cards -->
-  <section class="features" style="padding:4rem 0;">
-    <div class="feature-card">
-      <div class="feature-icon">🔬</div>
-      <h3>Independent Audit</h3>
-      <p>Independent multidisciplinary audit of the SCCR dimensional correction. All claims verified against repository evidence.</p>
-      <a href="#audit" class="feature-link">Read audit →</a>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>Three Implementations</h3>
-      <p>JS, Python, and C implementations produce identical SCCR-A values (max deviation: 0.00000050).</p>
-      <a href="#implementations" class="feature-link">View implementations →</a>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">📊</div>
-      <h3>Fee Provenance</h3>
-      <p>$1,354.28/block average fee revenue from frozen 155-block capture. Old $562.27 figure was a dimensional artifact.</p>
-      <a href="#fee-provenance" class="feature-link">View provenance →</a>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🔬</div>
-      <h3>Reproducible</h3>
-      <p>Frozen capture, canonical spec, and cross-check script allow external reproduction in any language.</p>
-      <a href="#reproduce" class="feature-link">Run cross-check →</a>
-    </div>
-  </div>
-
-  <section class="empty-state" style="margin-top:3rem;">
-    <h3>Coming Soon: More Implementations</h3>
-    <p>Additional language implementations (Go, Rust, TypeScript) and expanded sensitivity analysis are planned. The reproduction kit is designed to be language-agnostic — any implementation that reads the same frozen capture and model-spec.json will produce identical results.</p>
-    <div class="empty-card">
-      <h4>Want to contribute?</h4>
-      <p>Add your implementation in any language. It must read <code>research/model-spec.json</code> and <code>research/reproduce/input/fee_history_capture.json</code>, then produce identical per-block SCCR values.</p>
-      <a href="#contribute" class="btn-ghost">Contribute an implementation →</a>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h3>BitcoinSahi Research</h3>
-      <p style="color:var(--ink-2);font-size:0.9rem;line-height:1.6;margin-bottom:1rem;">Independent research on Bitcoin block-space economics. All models and data are reproducible and open for scrutiny.</p>
-    </div>
-    <div class="footer-col">
-      <h3>Quick Links</h3>
-      <ul>
-        <li><a href="#model-spec">Model Spec v2.1.3</a></li>
-        <li><a href="#reproduce">Reproduce Kit</a></li>
-        <li><a href="#audit">Audit Report</a></li>
-        <li><a href="#data">Generated Datasets</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h3>Key Values</h3>
-      <ul>
-        <li>SCCR-A: 2.8965</li>
-        <li>L_net: $467.57/block</li>
-        <li>N: 26,586 nodes</li>
-        <li>C: $925/year</li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2026 BitcoinSahi Research. Licensed CC BY 4.0.</div>
-    <div style="color:var(--ink-3);font-size:0.85rem;">Built with transparency. Verify everything.</div>
-  </div>
-</footer>
-
-<script>
-  // Smooth reveal on scroll
-  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.feature-card,.stat-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-    observer.observe(el);
+<h2>Data Confidence &amp; Calibration (2026-09)</h2><p class="rg">The dated, graded evidence under the thesis — historical series, per-block validation, pool hashrate, energy, and reachability transcripts. Grades in <code>data-confidence</code> matrix; live readouts below fetch the frozen endpoints.</p>
+<div id="calib-readout" style="margin-bottom:16px;"></div><script>
+function el(tag, cls, html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function card(title, rows){var c=el('div','datacard');c.appendChild(el('div','','<b>'+title+'</b>'));var kv=el('div','kv');for(var i=0;i<rows.length;i++){kv.appendChild(el('div','',rows[i]));}c.appendChild(kv);return c;}
+fetch('/data/difficulty_series.json').then(function(r){return r.json();}).then(function(d){
+  var h=d.latest_difficulty/1e12;
+  document.getElementById('calib-readout').appendChild(card('Mining Difficulty (row 10, historical A)',[
+    '<span style="color:var(--ink)">'+h.toFixed(2)+'T</span> — latest point; frozen primary, '+d.period[0]+' → '+d.period[1]+' ('+d.n_points+' points)'
+  ]));
+}).catch(function(){});
+fetch('/data/mempool_congestion_series.json').then(function(r){return r.json();}).then(function(d){
+  var rows=d.eras.slice().sort(function(a,b){return b.days_above_100k_pct-a.days_above_100k_pct;});
+  var top=rows[0];
+  var c=card('Mempool Congestion (row 3, historical B*)',[
+    '<span style="color:var(--ink)">'+top.era+'</span> most congested — '+top.days_above_50k_pct+'% of days over 50K pending txs; peak '+top.peak_mempool_txs.toLocaleString()+' ('+top.peak_date+'). Series 2016-06 → 2026.'
+  ]);
+  var t=el('table');t.innerHTML='<tr><th>Era</th><th>Mean pending</th><th>&gt;50K%</th><th>&gt;100K%</th><th>Regime</th></tr>';
+  d.eras.forEach(function(e){
+    t.appendChild(el('tr','','<td>'+e.era+'</td><td>'+Math.round(e.mean_mempool_txs).toLocaleString()+'</td><td>'+e.days_above_50k_pct+'%</td><td>'+e.days_above_100k_pct+'%</td><td>'+e.congestion_regime+'</td>'));
   });
-
-  // Navbar blur on scroll
-  const navbar = document.querySelector('.navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.style.backdropFilter = 'blur(12px)';
-      navbar.style.background = 'rgba(18,23,25,0.9)';
-    } else {
-      navbar.style.backdropFilter = 'blur(8px)';
-      navbar.style.background = 'rgba(18,23,25,0.7)';
+  c.appendChild(t);document.getElementById('calib-readout').appendChild(c);
+}).catch(function(){});
+fetch('/data/perblock_validation.json').then(function(r){return r.json();}).then(function(d){
+  var rows=(d.era_rows||[]); var done=rows.length; var avg=rows.reduce(function(a,x){return a+x.mean_weight_wu;},0)/(done||1);
+  var c=card('Per-Block Spot Validation (rows 1+4)',[
+    '<span style="color:var(--ink)">'+(done||'—')+' eras sampled</span> (2010–'+(rows.length?rows[rows.length-1].era:'—')+'); mean sampled weight '+Math.round(avg/1000)+' kWU; fee legs confirm per-block fees are noisy vs era means (documented).'
+  ]);
+  var t=el('table');t.innerHTML='<tr><th>Era</th><th>Samples</th><th>Weight kWU</th><th>Size MB</th><th>Tx</th></tr>';
+  rows.forEach(function(e){
+    t.appendChild(el('tr','','<td>'+e.era+'</td><td>'+e.n_samples+'</td><td>'+(Math.round(e.mean_weight_wu/1000))+((e.mean_weight_wu||0)>=3990000?'*':'')+'</td><td>'+((e.mean_size_bytes||0)/1e6).toFixed(2)+'</td><td>'+Math.round(e.mean_tx_count)+'</td>'));
+  });
+  c.appendChild(t);document.getElementById('calib-readout').appendChild(c);
+}).catch(function(){});
+fetch('/data/utxo_series.json').then(function(r){return r.json();}).then(function(d){
+  var cx=d.vci_chain_size_cross_check||{};
+  document.getElementById('calib-readout').appendChild(card('UTXO / State (rows 6+7)',[
+    'Status: <span style="color:var(--warn)">'+d.status+'</span>',
+    'Chain-leg cross-check: <span style="color:var(--ink)">'+cx.relative_diff_pct+'%</span> (VCI route vs blockchair direct)',
+    'UTXO count 2026: <code>'+(d.utxo_count_2026===null?'not measurable (documented)':d.utxo_count_2026)+'</code>'
+  ]));
+}).catch(function(){});
+fetch('/data/utxo_state_series.json').then(function(r){return r.json();}).then(function(d){
+  var rows=(d.rows||[]);
+  if(!rows.length) return;
+  var last=rows[rows.length-1];
+  document.getElementById('calib-readout').appendChild(card('UTXO / Chain State — OBSERVED (grade A)',[
+    'Source: <b>gettxoutsetinfo</b> from a real Bitcoin Core node (<code>tools/research/utxo_state_measure.py</code>) — a measurement, not a model.',
+    'Latest observed: height <span style="color:var(--ink)">'+last.height.toLocaleString()+'</span> \u00b7 <span style="color:var(--ink)">'+last.utxo_count.toLocaleString()+'</span> UTXOs \u00b7 <span style="color:var(--ink)">'+last.total_amount_btc.toLocaleString(undefined,{maximumFractionDigits:0})+' BTC</span> \u00b7 UTXO DB <span style="color:var(--ink)">'+(last.disk_size_bytes/1e9).toFixed(2)+' GB</span>',
+    'Layer: <span style="color:var(--warn)">observed-at-height</span>'+(last.initialblockdownload?' (node still in initial block download \u2014 not the chain tip)':'')+'. The 2013\u20132026 era table above is a <b>reconstruction (grade D)</b> and is kept separate.'
+  ]));
+}).catch(function(){});
+fetch('/data/verify_cost_index.json').then(function(r){return r.json();}).then(function(d){
+  var h=d.headline||{}, cf=d.confidence||{};
+  document.getElementById('calib-readout').appendChild(card('Verification Cost Index (row 7, prototype)',[
+    '<b>Headline: '+h.metric+'</b> — '+h.top_line,
+    'Evidence grade: <span style="color:var(--warn)">'+(cf.overall_grade||'?')+'</span>; components graded individually (storage B, state D, throughput C, labour D). The absolute dollar level is scenario-limited and is <b>not</b> the headline.',
+    '<a href="/research/verification-cost-index">Read the verification-burden note →</a>'
+  ]));
+}).catch(function(){});
+</script>
+<ul class="rlist">
+<li><a href="/research/historical-series-note">Difficulty &amp; Congestion Series</a> <div class="rd">Frozen difficulty 2009→2026 (row 10 → A) and per-era mempool congestion 2016→2026 (row 3 → B*). 2024 was the congestion peak.</div></li>
+<li><a href="/research/perblock-validation-note">Per-Block Spot Validation</a> <div class="rd">2010-2026 per-block SPOT samples (weight/size/tx/fee) cross-checking the SCCR reconstruction legs — and confirming single-block fees are noise vs era means.</div></li>
+<li><a href="/research/sccr-sensitivity">SCCR Sensitivity &amp; CIs</a> <div class="rd">Exact sensitivity bands (N×C, T retained for sensitivity only), a bootstrap 95% CI for the mean of 155 real blocks, and a stress test — N dominates the uncertainty.</div></li><li><a href="/research/methodology">Methodology</a> <div class="rd">How every number is obtained, graded, checked and reproduced — the three-layer model, units, integrity checks, corrections policy.</div></li><li><a href="/research/changelog">Research Changelog</a> <div class="rd">Dated changes to measurements, grades and methods — including the corrections, published with their cause.</div></li><li><a href="/research/replicate">Replicate This Research</a> <div class="rd">An open invitation to falsify — reproduce the SCCR in ~15 minutes, and the specific results that would disprove the claims.</div></li><li><a href="/research/sccr-calculator">SCCR Calculator &amp; Stress-Test Simulator</a> <div class="rd">Move N, C and the fee; watch the SCCR-A respond (analytic, exact) and stress-test N×C live.</div></li><li><a href="/research/fee-allocation">Fee Allocation &amp; Security Budget</a> <div class="rd">The two claims on one fee stream — security vs storage — per block, and the halving clock that forces fees to take over.</div></li><li><a href="/research/population-measurement">Measuring the Verification Population</a> <div class="rd">Three independent views (crawler / DNS seeds / addrman) of a population that cannot be counted — with the disagreement published as uncertainty.</div></li><li><a href="/research/verification-population">Verification Population Observatory</a> <div class="rd">What is observable about Bitcoin's node population — reachable nodes (measured), gossip-observed addresses, and what is unobservable — with the Tor/I2P share.</div></li><li><a href="/research/dashboard">Research Dashboard</a> <div class="rd">Live metric cards with layer + grade, each linking to its evidence, plus a dated timeline.</div></li><li><a href="/research/evidence-matrix">Evidence Matrix</a> <div class="rd">Every headline number classified Observed / Reconstructed / Modelled, with source, date and grade — and the standing integrity checks.</div></li><li><a href="/research/utxo-state-measurement">UTXO State Measurement</a> <div class="rd">Observed gettxoutsetinfo vs the reconstructed era table — the three layers (observed / reconstructed / current), graded.</div></li><li><a href="/research/utxo-series-reachability">UTXO Series Reachability</a> <div class="rd">Why a continuous historical UTXO-count series is not obtainable from this environment — sources probed, completion paths recorded, chain-leg cross-check 2.7%.</div></li>
+<li><a href="/research/production-cost-note">Production Cost Ratio</a> <div class="rd">2026 mining energy ≈ 84% of revenue at <code>$0.05/kWh</code>; fees ≈ 0.7% of the energy bill. Aggregate leg C.</div></li>
+<li><a href="/research/pool-hashrate-reachability">Pool Hashrate Reachability</a> <div class="rd">Pool self-reported hashrate is unreachable from this environment (DNS-blocked / token-gated) — attribution validated internally 7/7, network-total 2.34%.</div></li>
+</ul><h2>New Research (2026-09)</h2><p class="rg">The bridge/wrapper audits, the relay-vs-storage correction, and the first-party census instruments added this month.</p><ul class="rlist"><li><a href="/research/fees-fund-three-of-ten-years">Fees Fund Three of the Ten Modelled Years</a> <div class="rd">SCCR-A under review (conservation test pending): on one fee basis fees fund roughly the first 3 of the 10 modelled years of the node-cost commitment (under review; conservation test pending). Includes the horizon trap we nearly published.</div></li><li><a href="/research/bridge-reserve-monitor">Bridge Backing-Ratio Watchtower</a> <div class="rd">Catching a bridge hack that never touched Bitcoin: the detector is the ratio between BTC reserves and token supply, and it fires on both the Symbiosis mint and the Liquid drain.</div></li><li><a href="/research/base-layer-not-compromised">Bitcoin Was Not Hacked &#x2014; What the Blocks Show</a> <div class="rd">Base-layer audit of the September 2026 bridge incidents: anchor blocks, the BTC actually issued, and the 1.13-billion-to-1 gap between a claimed token supply and bitcoin.</div></li><li><a href="/research/node-relay-participation">Public vs Private Nodes, and Their Participation in Blocks</a> <div class="rd">The population ratio (published, ~1:2) vs the per-block relay split (published nowhere) &#x2014; and why inbound participation is an upper bound, not a split.</div></li><li><a href="/research/inbound-census-vps">Inbound Census: Why This Mac Cannot Be Reached</a> <div class="rd">First-party evidence of non-listening peers from a public-IP vantage, and the service-bit sample of the population a crawler cannot see.</div></li><li><a href="/research/mining-geography-reachability">Mining Geography: What Can Be Measured and What Cannot</a> <div class="rd">Why pool-IP geolocation cannot locate mining, and what the country series actually is.</div></li><li><a href="/research/node-census-staleness-note">Node Census Staleness Note</a> <div class="rd">Why the census numbers move, and how to read a stale one.</div></li></ul><h2>The Paper</h2><p class="rg">The Bitcoin Resource Accounting flagship — the Storage Cost Coverage Ratio measurement and its supporting research.</p><ul class="rlist"><li><a href="/research/working-paper">The Working Paper</a> <div class="rd">Storage Cost Internalization in Bitcoin&#x27;s Fee Market — the full SCCR measurement (v2.2.0), reconciliation, and 4-resource model.</div></li><li><a href="/research/problem_statement">Problem Statement</a> <div class="rd">The one-sentence framing: the fee market prices the next block, not permanence.</div></li><li><a href="/research/verification_appendix">Verification Appendix</a> <div class="rd">Model reconciliation (the 10x bug), reproducibility note, and the full evidence chain.</div></li><li><a href="/research/bip141_analysis">SegWit &amp; Block Composition</a> <div class="rd">How the 4:1 witness discount became the pricing structure inscriptions use.</div></li><li><a href="/research/pruning_externality_analysis">Pruning Externality</a> <div class="rd">What pruned nodes still pay: download + verify is unavoidable, storage is avoidable.</div></li><li><a href="/research/utxo_cost_note">UTXO Cost Model</a> <div class="rd">The marginal cost of permanent inscription data, byte by byte.</div></li><li><a href="/research/history-of-bitcoin">History of Bitcoin</a> <div class="rd">A block-space-economics reading of Bitcoin&#x27;s history, from cypherpunk origins to Ordinals.</div></li></ul><h2>New Research (2026-08)</h2><p class="rg">The attacker-side and governance measurements — born from the community review.</p><ul class="rlist"><li><a href="/research/cost-to-flood">Cost to Flood</a> <div class="rd">The attacker-side storage externality: leverage ratio L = 3.0x, dust L = 0.9x, bounded at 52.6 GB/yr.</div></li><li><a href="/research/bip110-post-lockin-case-study">BIP-110 Post-Lock-In Case Study</a> <div class="rd">First non-SCCR empirical governance observation: the signaling chronology verified on-chain — lock-in at height 963,648 (2026-08-23 00:48:47 UTC).</div></li><li><a href="/research/governance-boundary">The Governance Boundary</a> <div class="rd">BIP-110 as a live natural experiment: who can change valid-state transition rules, under what threshold.</div></li><li><a href="/research/validation-cost">Validation Cost</a><div class="rd">The CPU leg of the 4-resource model — order-of-magnitude survey and a falsifiable claim.</div></li><li><a href="/research/satoshi-primary-source-note">Satoshi Primary Sources</a><div class="rd">What Satoshi actually wrote about storage, fees, and node equilibrium — verified verbatim.</div></li><li><a href="/research/whitepaper-patterns">Whitepaper Patterns</a><div class="rd">The cleared-the-blackboard lens: the master pattern, the pattern lattice, verified anchors.</div></li><li><a href="/research/sccr-trend-note">The Externality Is Growing</a><div class="rd">SCCR trend week of Aug 2026 — fees cover less as the fee market cools; the unpriced storage cost is growing. The research team now correlates this live.</div></li></ul>
+<p style="margin-top:32px;"><a href="/learn">← Back to Learn</a></p>
+</div>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a><a href="/about">About</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+<script>
+(function(){
+  var root=document.querySelector('.container')||document.body;
+  // Walk h2 / p.rg / ul.rlist in DOCUMENT ORDER. The .rlist elements are nested
+  // inside wrapper divs, so sibling-walking to reach the h2 does not work.
+  var nodes=[].slice.call(root.querySelectorAll('h2, p.rg, ul.rlist'));
+  var groups=[], cur=null, allLis=[];
+  nodes.forEach(function(n){
+    var tag=n.tagName;
+    if(tag==='H2'){ cur={h2:n, els:[n], lis:[], desc:null}; groups.push(cur); return; }
+    if(tag==='P'){ if(cur && !cur.desc && n.classList.contains('rg')){ cur.desc=n; cur.els.push(n); } return; }
+    if(tag==='UL'){
+      if(!cur){ cur={h2:null, els:[], lis:[], desc:null}; groups.push(cur); }
+      var gi=groups.indexOf(cur);
+      cur.els.push(n);
+      [].slice.call(n.children).forEach(function(li){
+        if(li.tagName!=='LI') return;
+        li.dataset.text=(li.textContent||'').toLowerCase();
+        li.dataset.g=String(gi);
+        cur.lis.push(li); allLis.push(li);
+      });
+      return;
     }
   });
-
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+  if(!allLis.length) return;
+  var chips=document.getElementById('ux-chips'), q=document.getElementById('ux-q'),
+      cnt=document.getElementById('ux-count'), empty=document.getElementById('ux-empty');
+  var active='all';
+  function label(g){ var t=(g.h2?g.h2.textContent:'').trim(); return t.replace(/\s*\([^)]*\)\s*$/,'')||'Overview'; }
+  function mk(lab,val,n){
+    var b=document.createElement('button'); b.type='button'; b.className='ux-chip';
+    b.textContent=lab+' ('+n+')'; b.setAttribute('aria-pressed', val===active);
+    b.onclick=function(){ active=val; [].forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed', c===b); }); apply(); };
+    return b;
+  }
+  chips.appendChild(mk('All','all',allLis.length));
+  groups.forEach(function(g,gi){ if(g.lis.length) chips.appendChild(mk(label(g), String(gi), g.lis.length)); });
+  function apply(){
+    var s=(q.value||'').trim().toLowerCase(), n=0;
+    allLis.forEach(function(li){
+      var okT=(active==='all')||(li.dataset.g===active);
+      var okQ=!s||li.dataset.text.indexOf(s)>=0;
+      var show=okT&&okQ; li.hidden=!show; if(show)n++;
     });
-  });
+    groups.forEach(function(g){
+      var any=g.lis.some(function(li){ return !li.hidden; });
+      g.els.forEach(function(el){ el.hidden=!any; });
+      if(g.desc) g.desc.hidden=!any;
+    });
+    cnt.textContent='Showing '+n+' of '+allLis.length+' entries'
+      +(active==='all'?'':' · section filtered')+(s?' · matching “'+s+'”':'');
+    empty.hidden=(n>0);
+  }
+  q.addEventListener('input',apply);
+  apply();
+})();
 </script>
+
 </body>
 </html>
