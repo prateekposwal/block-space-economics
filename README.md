@@ -73,18 +73,21 @@ one-time-payment → long-lived-shared-resource system (cross-chain, Phase V —
 
 ## The model (one equation)
 
-    SCCR = fee_USD / L_net
-    L_net = C × T × N × (B_block / B_all_yr)          (per block, USD)
+    SCCR-A = fee_USD / L_net
+    L_net = C × N × (B_block / B_all_yr)              (per block, USD, annual allocation)
+    # T (storage horizon) does NOT enter SCCR-A: cb = C / B_all_yr is already
+    # USD/byte with the years cancelling. Multiplying by T was the v2.1.1
+    # dimensional error corrected in v2.1.3 (see research/audits/SCCR-v2.1.3-AUDIT.md).
 
 | Quantity | Symbol | Units | Value | Source |
 |---|---|---|---|---|
 | Annual node cost | C | USD/yr | 925 | component sum (see model-spec) |
 | Replication factor | N | nodes | 26,586 | **measured reachable nodes** (btcnodes crawl, 2026-09-16 — a lower bound; was 32,000 pre-re-base) |
-| Storage horizon | T | yr | 10 | assumption (archival retention) |
+| Storage horizon | T | yr | 10 | assumption (sensitivity/historical only — not in SCCR-A) |
 | Avg block size | B_block | bytes | 1,500,000 | captured data |
 
 The single canonical source of every constant is
-[`research/model-spec.json`](research/model-spec.json) (v2.1.1). **No script
+[`research/model-spec.json`](research/model-spec.json) (v2.1.3). **No script
 redefines a model constant.** The full derivation, the 10× time-horizon
 correction, and the 16.4× model reconciliation are documented in the
 [working paper §6](research/working-paper.md) and
@@ -132,34 +135,36 @@ claim): the 3-step protocol is in
 
 ## Results
 
-**Current reading** (2026-09-23, 137 blocks, model-spec v2.1.1): SCCR **0.4307**,
-94.89% of blocks below 1×. Read it live from `data/sccr.json` — **never hardcode it.**
+**Current reading** (2026-12-27, 155 blocks, heights 967,138–967,292,
+model-spec v2.1.3): **SCCR-A 2.8965**, 10.97% of blocks below 1× (17/155).
+Read it live from `data/sccr.json` — **never hardcode it.**
 
-**Frozen snapshot** (2026-09-16, 155 blocks) — the dated capture the paper uses:
+**Frozen snapshot** (2026-09-16 capture, 155 blocks) — the dated capture the
+reproduction kit uses, under the corrected v2.1.3 formula:
 
 | Metric | Value |
 |---|---|
-| Avg SCCR (dimensionless) | **0.2896** |
-| Min / Max | 0.0590 / 1.2948 |
-| Blocks below 1× | **98.1%** (152/155) |
-| L_net | $4,675.65 / block |
+| Avg SCCR-A (dimensionless) | **2.8965** |
+| Min / Max | 0.5904 / 12.9475 |
+| Blocks below 1× | **11.0%** (17/155) |
+| L_net | $467.57 / block (annual allocated) |
 
-**What the ratio does and does not say:** SCCR is a coverage ratio for a *ten-year*
-commitment (`L_net = N·C·T`) evaluated on *one* fee reading. At the current reading
-that is ~30% of the modelled commitment — i.e. **fees fund roughly the first 3 of
-the 10 modelled years, and node operators carry the rest.** It is not a solvency
-verdict ("Bitcoin is 57% underfunded" is an over-read). Full reasoning, including a
-horizon trap in the cost table, in
-[fees-fund-three-of-ten-years](research/fees-fund-three-of-ten-years.md).
+**Series break (2026-12-27):** readings published before the v2.1.3 correction
+(e.g. SCCR 0.2896 on this same frozen capture, 0.4307 on 2026-09-23) used the
+superseded v2.1.1 formula with an erroneous ×T=10 multiplier. They are preserved
+in the changelog/audit record and are **not comparable** to SCCR-A. The earlier
+"fees fund roughly the first 3 of the 10 modelled years" reading
+([fees-fund-three-of-ten-years](research/fees-fund-three-of-ten-years.md)) was a
+consequence of that error and is superseded as a headline claim.
 
-The ratio is a **banded, dated estimate that moves with the fee market**:
-~0.29 across captures at the measured N=26,586, with ~98% of sampled
-blocks below 1×. It is homogeneous in its drivers —
-`SCCR ∝ (fee × price) / (C × T × N)` — and the knife-edge thresholds (computed at the
-pre-re-base N=32,000 baseline: avg inverts at N≈7.1K / BTC≈$283K; the 100%-below-1× claim
-breaks at N≈49K on the dated capture) are in
-[working-paper §5.4](research/working-paper.md). **Never hardcode the ratio** —
-read it from `research/model-spec.json` or run the tool.
+**What the ratio does and does not say:** SCCR-A compares one fee reading to the
+modeled *annual allocated* node operating cost. Above 1× does **not** establish
+that long-term storage is sustainably funded, that marginal storage costs are
+covered, or that total network infrastructure expenditure is covered — see
+`research/audits/SCCR-v2.1.3-AUDIT.md` §5.1. It is homogeneous in its drivers —
+`SCCR-A ∝ (fee × price) / (C × N)` — and remains an upper bound because
+N=26,586 counts only reachable nodes. **Never hardcode the ratio** — read it
+from `data/sccr.json` or run the tool.
 
 ## Limitations (honest, in the paper)
 

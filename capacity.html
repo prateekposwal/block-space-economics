@@ -132,7 +132,7 @@ a:hover{color:var(--accent-ink)}
 <script src="/js/site-nav.js"></script>
 <section class="hero">
 <h1>Bitcoin's <span>Settlement Engine</span></h1>
-<p>Bitcoin moves <strong id="settlement-hero">--</strong> <span style="font-size:.8rem;color:var(--ink-3);">per second</span> — not by processing millions of micro-transactions, but by settling high-value transfers. Every block is a batch settlement. This is the story of Bitcoin's economic throughput.</p>
+<p>Every block is a batch settlement — not millions of micro-transactions, but high-value transfers confirmed together. This is the story of Bitcoin's economic throughput. <span style="font-size:.85rem;color:var(--ink-3);">Settlement-value cards below show “--” until a measured output-value source is wired in; miner revenue is not settlement value.</span></p>
 </section>
 
 <div class="container">
@@ -170,7 +170,7 @@ a:hover{color:var(--accent-ink)}
   <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;">
     <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">Daily Settlement</div>
     <div class="stat-value" id="settlement-volume" style="font-size:1.4rem;font-weight:800;color:var(--accent-ink);font-family:var(--mono);font-variant-numeric:tabular-nums;">--</div>
-    <div class="stat-sub" style="font-size:.7rem;color:var(--ink-3);">Estimated total on-chain value</div>
+    <div class="stat-sub" style="font-size:.7rem;color:var(--ink-3);">Pending a measured output-value source — not miner revenue</div>
   </div>
   <div class="stat-card" style="flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;">
     <div class="stat-label" style="font-size:.65rem;color:var(--ink-3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;">LN Capacity</div>
@@ -220,6 +220,7 @@ a:hover{color:var(--accent-ink)}
 
 <footer class="footer">
 <p>Bitcoin Sahi — understanding Bitcoin's capacity, one block at a time</p>
+<p style="margin-top:8px">Not financial advice. Fee estimates are probabilistic, live data may be stale or unavailable, and a transaction's actual confirmation time and cost can differ.</p>
  · <a href="/about">About</a></footer>
 
 <script src="tools/data-engine.js"></script>
@@ -269,7 +270,9 @@ function renderAdoption(a) {
   }
   if (elL) elL.textContent = legacyPct.toFixed(1) + '%';
   if (elE) {
-    elE.textContent = effTps !== null ? effTps.toFixed(1) + ' TPS' : '--';
+    // Guard: an effective TPS above the theoretical max is a data defect, not a reading.
+    var maxTps = (typeof a.theoretical_max_tps === 'number' && a.theoretical_max_tps > 0) ? a.theoretical_max_tps : null;
+    elE.textContent = (effTps !== null && maxTps !== null && effTps > 0 && effTps <= maxTps) ? effTps.toFixed(1) + ' TPS' : '--';
     elE.setAttribute('title', 'Effective TPS observed from ' + (a.blocks_sampled || 0) + ' real blocks: total tx / (N x avg block interval). Theoretical max ' + (a.theoretical_max_tps || 7) + ' TPS at 4M WU.');
   }
   return { has: has, segwitPct: segwitPct };
@@ -302,7 +305,10 @@ DATA_ENGINE.onUpdate(function() {
 
   // Inflow rate from mempool size / 600s (avg block time) × 60 = tx/min
   var mpCount = mempool.count || 0;
-  var inflowRate = mpCount > 0 ? Math.round(mpCount / 600 * 60) : 0;
+  // No measured inflow series is available here. Mempool backlog / 10 min is
+  // NOT an inflow rate (it produced 18,958 tx/min beside ~100 tx/min), so the
+  // card/gauge show '--' until a real arrival-rate source is wired in.
+  var inflowRate = null;
   var btcPrice = (typeof d.btc_price === 'number') ? d.btc_price : null;
 
   // Block weight from latest block
@@ -366,21 +372,25 @@ DATA_ENGINE.onUpdate(function() {
     });
     if (heroEl) heroEl.textContent = '--/sec';
   } else {
-    $('settlement-volume').textContent = fmt(dailySettlement);
-    if (heroEl) heroEl.textContent = fmtSmall(settlementPerSec) + '/sec';
-    $('settlement-per-sec').textContent = fmtSmall(settlementPerSec);
-    $('settlement-per-block').textContent = fmtSmall(settlementPerBlock);
-    $('avg-tx-value').textContent = fmtSmall(avgTxValue);
+    // dailySettlement as computed above is (subsidy + fees) x price = miner
+    // revenue. It must not be relabeled as settlement value / avg tx value
+    // (that reused one $ figure for three different quantities). Those cards
+    // stay '--' until a measured block output-value source exists.
+    $('settlement-volume').textContent = '--';
+    if (heroEl) heroEl.textContent = '--';
+    $('settlement-per-sec').textContent = '--';
+    $('settlement-per-block').textContent = '--';
+    $('avg-tx-value').textContent = '--';
     $('settlement-miner').textContent = fmt(dailySettlement);
   }
-  $('settlement-txs').textContent = (totalTxCount || 0).toLocaleString();
-  $('ln-capacity-val').textContent = ((ln.total_capacity || 0) / 100000000).toFixed(0) + ' BTC';
+  $('settlement-txs').textContent = totalTxCount > 0 ? totalTxCount.toLocaleString() : '--';
+  $('ln-capacity-val').textContent = (typeof ln.total_capacity === 'number' && ln.total_capacity > 0) ? (ln.total_capacity / 100000000).toFixed(0) + ' BTC' : '--';
   // Node count: see data/node_census.json (addrman sample)
-  $('settlement-nodes').textContent = (typeof ln.node_count === 'number') ? ln.node_count.toLocaleString() : '--';
-  $('settlement-countries').textContent = (typeof ln.countries === 'number') ? ln.countries + '+' : '--';
+  $('settlement-nodes').textContent = (typeof ln.node_count === 'number' && ln.node_count > 0) ? ln.node_count.toLocaleString() : '--';
+  $('settlement-countries').textContent = (typeof ln.countries === 'number' && ln.countries > 0) ? ln.countries + '+' : '--';
 
   // Update compact grid
-  $('m-inflow').textContent = inflowRate + ' tx/min';
+  $('m-inflow').textContent = inflowRate === null ? '-- tx/min' : inflowRate + ' tx/min';
   $('m-weight-pct').textContent = weightPct !== '--' ? weightPct + '%' : '--';
   $('m-avg-tx').textContent = avgTxSize !== '--' ? avgTxSize + ' vB' : '--';
 
@@ -389,13 +399,13 @@ DATA_ENGINE.onUpdate(function() {
   var adoptionState = renderAdoption(ADOPTION_MIRROR);
 
   // Lightning stats
-  $('ln-nodes-cap').textContent = (ln.node_count || 0).toLocaleString();
-  $('ln-channels-cap').textContent = (ln.channel_count || 0).toLocaleString();
-  $('ln-capacity-cap').textContent = ((ln.total_capacity || 0) / 100000000).toFixed(0) + ' BTC';
+  $('ln-nodes-cap').textContent = (typeof ln.node_count === 'number' && ln.node_count > 0) ? ln.node_count.toLocaleString() : '--';
+  $('ln-channels-cap').textContent = (typeof ln.channel_count === 'number' && ln.channel_count > 0) ? ln.channel_count.toLocaleString() : '--';
+  $('ln-capacity-cap').textContent = (typeof ln.total_capacity === 'number' && ln.total_capacity > 0) ? (ln.total_capacity / 100000000).toFixed(0) + ' BTC' : '--';
 
   // Gauges — SegWit gauge feeds the REAL adoption mirror; null -> '--', never 0%.
   var gauges = [
-    { id: 'gauge-inflow', label: 'Inflow Rate', value: Math.min(100, Math.round(inflowRate / 200 * 100)), max: 100, unit: 'tx/min', color: '#58A6FF' },
+    { id: 'gauge-inflow', label: 'Inflow Rate', value: inflowRate === null ? null : Math.min(100, Math.round(inflowRate / 200 * 100)), max: 100, unit: 'tx/min', color: '#58A6FF' },
     { id: 'gauge-weight', label: 'Block Weight', value: weightPct !== '--' ? Math.round(parseFloat(weightPct)) : null, max: 100, unit: '%', color: '#D4933A' },
     { id: 'gauge-segwit', label: 'SegWit Adoption', value: adoptionState.has ? Math.round(adoptionState.segwitPct) : null, max: 100, unit: '%', color: '#3BA35D' },
     { id: 'gauge-mempool', label: 'Mempool Pressure', value: Math.min(100, Math.round(mpCount / 50000 * 100)), max: 100, unit: '%', color: mpCount > 30000 ? '#C0392B' : mpCount > 10000 ? '#D4762A' : '#3BA35D' },

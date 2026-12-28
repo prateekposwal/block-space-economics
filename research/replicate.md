@@ -28,14 +28,17 @@ python3 reproduce_sccr.py --input input/fee_history_capture.json
 bash cross_check.sh          # JS = Python = C? prints the verdict
 ```
 
-Expected: **avg SCCR 0.289645** (min 0.059036, max 1.294753, 152/155 below 1×), with the
-three implementations agreeing to < 1e-6. If you do **not** get that, we want to
-know — that is the useful result.
+Expected: **avg SCCR-A 2.896450** (min 0.590356, max 12.947532, 17/155 below 1×),
+with the three implementations agreeing to < 1e-6 (model-spec v2.1.3,
+N=26,586, L_net=$467.57/block). If you do **not** get that, we want to know —
+that is the useful result.
 
-> The frozen-capture average is `0.240641 × (32000 / 26586)` — the whole series
-> rescales by the N re-base of 2026-09-17 (see the [Changelog](/research/changelog)).
-> The kit reads `N` from `research/model-spec.json`, so a clone reproduces the
-> current value with no edits.
+> **Why older pages said 0.289645:** that was this same frozen capture under the
+> superseded v2.1.1 formula, which contained an erroneous ×10 time-horizon
+> multiplier (corrected 2026-12-27; see `research/audits/SCCR-v2.1.3-AUDIT.md`).
+> Pre-correction values are preserved in the [Changelog](/research/changelog)
+> and are not comparable to SCCR-A. The kit reads `N` from
+> `research/model-spec.json`, so a clone reproduces the current value with no edits.
 
 ## Reproduce the node population (N)
 

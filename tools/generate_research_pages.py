@@ -306,7 +306,7 @@ def make_page(name, title, desc, body, breadcrumb, gated=False):
 ''' + body + '''
 <p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
 </div>
-<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a></div><div>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div></footer>
+<footer><div class="links"><a href="/">Home</a><a href="/live">Decide</a><a href="/learn">Learn</a><a href="/capacity">Capacity</a><a href="/fork-tracker">Fork</a><a href="/research">Research</a></div><div>By Prateek Poswal, independent researcher (editor) · Bitcoin Sahi — research and decision platform for the Bitcoin block space economy</div><div>Not financial advice. Fee estimates are probabilistic and live data may be stale or unavailable.</div></footer>
 </body>
 </html>
 '''

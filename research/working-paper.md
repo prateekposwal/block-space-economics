@@ -7,6 +7,18 @@
 
 *This work is licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0). To view a copy, visit https://creativecommons.org/licenses/by/4.0/.*
 
+> **⚠️ Correction notice (2026-12-27) — read before quoting any number below.**
+> This paper (v2.2.0) was written under model-spec v2.1.1, whose SCCR formula
+> contained a dimensional error: an erroneous ×T=10 time-horizon multiplier
+> inflated the modeled cost denominator 10× and deflated every SCCR value in
+> the abstract, tables, and findings by the same factor. The corrected metric
+> is **SCCR-A under model-spec v2.1.3** (annual allocated node cost, no ×T):
+> on the frozen 155-block capture it reads **2.8965** (17/155 blocks below 1×,
+> N=26,586, L_net=$467.57/block), where the superseded formula read 0.2896.
+> Figures below are preserved as the dated v2.1.1 record and are **not
+> comparable** to SCCR-A; a revised paper version is outstanding. Full audit:
+> `research/audits/SCCR-v2.1.3-AUDIT.md`.
+
 ---
 
 ## Abstract
@@ -162,7 +174,7 @@ The inscription-externality branch uses a **marginal attribution**: `cb_insc = C
 
 ### 5.1 The Storage Cost Coverage Ratio
 
-Measured from live `fee_history` captures. **The current canonical reading is SCCR {{SCCR}}** ({{SCCR_DATE}}, {{SCCR_BLOCKS}} blocks, N={{N}}, model-spec v{{SCCR_SPEC}}). The figures below are the **pre-re-base record at N=32,000**, retained for reproducibility; because SCCR is inverse-linear in N, multiply any of them by **32,000/26,586 = 1.2036** for the current basis (see the re-base note above). N is not directly observable: 32,000 was the address-manager sample (≥32K gossiped addresses, **not a node count**) and the measured reachable-node count is 26,586 (§5.4). The headline, in four lines (exact numbers in the tables below):
+Measured from live `fee_history` captures. **The current canonical reading is SCCR-A {{SCCR}}** ({{SCCR_DATE}}, {{SCCR_BLOCKS}} blocks, N={{N}}, model-spec v{{SCCR_SPEC}}). The figures below are the **superseded v2.1.1 record** (erroneous ×T multiplier; some also pre-re-base at N=32,000), retained for reproducibility and **not comparable** to SCCR-A; because SCCR is inverse-linear in N, multiply any of them by **32,000/26,586 = 1.2036** for the current basis (see the re-base note above). N is not directly observable: 32,000 was the address-manager sample (≥32K gossiped addresses, **not a node count**) and the measured reachable-node count is 26,586 (§5.4). The headline, in four lines (exact numbers in the tables below):
 
 - **Dated baseline band (Aug 02–15): ≈0.22** at N=32K (**≈0.27 at N=26,586**), with ~100% of sampled blocks below 1× storage cost.
 - **Live series (Aug 24): 0.4813** at N=26,586, **94.37% of blocks below 1×** (true **Sep 07 = 0.307344**, 100% below) — the coverage ratio is fee-market-driven and time-varying.

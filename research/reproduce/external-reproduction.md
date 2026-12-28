@@ -7,10 +7,12 @@ human step, and it is Prateek's to take.
 
 ## Read this first: the re-base
 
-Every SCCR figure in the historical rows below was produced *before* the Phase-C
-node-count re-base on 2026-09-17 (N 32,000 → 26,586). SCCR is inverse-linear in
-N, so the same runs now read **1.2036×** higher: the frozen capture that logged
-0.240641 now returns 0.289645.
+Every SCCR figure in the historical rows below was produced *before* two
+corrections: the Phase-C node-count re-base on 2026-09-17 (N 32,000 → 26,586,
+a 1.2036× rescale) and the model-spec v2.1.3 dimensional correction on
+2026-12-27, which removed an erroneous ×10 time-horizon multiplier. The frozen
+capture that logged 0.240641, then 0.289645 under v2.1.1, now returns
+**SCCR-A 2.896450** under v2.1.3.
 
 The rows are left exactly as they were written — they are the record of what
 those runs produced at the time. The numbers to reproduce *today* are in the
@@ -21,14 +23,18 @@ those runs produced at the time. The numbers to reproduce *today* are in the
 ## Reference result (the current contract)
 
 From the frozen snapshot of 2026-09-16 — 155 blocks, heights 967,138→967,292,
-model-spec v2.1.1, N = 26,586, L_net $4,675.65/block:
+model-spec v2.1.3, N = 26,586, L_net $467.57/block (annual allocated):
 
-**avg 0.2896 · min 0.0590 · max 1.2948 · 152 of 155 below 1× (98.1%)**
+**avg SCCR-A 2.8965 · min 0.5904 · max 12.9475 · 17 of 155 below 1× (11.0%)**
+
+(Superseded v2.1.1 contract on the same capture: avg 0.2896 · min 0.0590 ·
+max 1.2948 · 152/155 below 1×. Do not use it — a reproducer who gets 0.2896
+today is running pre-correction code.)
 
 | Path tested | Result |
 |---|---|
 | `bash research/reproduce/cross_check.sh` | Pass — JS, Python and C agree to 1e-6 |
-| `python3 tools/research/reproduce.py` | Pass — exit 0, reads the frozen input by default, prints avg 0.2896 |
+| `python3 tools/research/reproduce.py` | Pass — exit 0, reads the frozen input by default, prints avg SCCR-A 2.8965 (v2.1.3) |
 | `gcc -O2 -o reproduce_sccr reproduce_sccr.c -lm` | Pass — compiles clean on macOS, agrees |
 | Input | Committed and versioned in `input/fee_history_capture.json`; no database needed |
 | Determinism | `git status` stays clean after every run |
@@ -96,7 +102,7 @@ Three defects that a stranger would have hit, all fixed and committed:
   live at bitcoinsahi.com)
 - **Protocol:** `research/reproduce/README.md` → *External reproduction protocol (3 steps)*
 - **Input:** `research/reproduce/input/fee_history_capture.json`
-- **Expected output:** avg **0.2896**, min 0.0590, max 1.2948, 152 of 155 below 1×
+- **Expected output:** avg **SCCR-A 2.8965**, min 0.5904, max 12.9475, 17 of 155 below 1× (model-spec v2.1.3)
 - **Message to send:** `research/reproduce/recruit-message.md` (copy-paste ready)
 
 ## The remaining step
@@ -155,7 +161,7 @@ reproduction protocol". Do not say "externally verified".
 ## When to stop polishing and submit
 
 The milestone is met when an external participant replies with the equivalent of
-"I cloned it, ran one command, and got 0.2896" — an uninvolved human confirming
+"I cloned it, ran one command, and got 2.8965" — an uninvolved human confirming
 the published numbers from a clean clone.
 
 When that reply arrives, the submission gate opens: stop polishing and submit.
