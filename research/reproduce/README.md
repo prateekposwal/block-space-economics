@@ -126,20 +126,20 @@ Ran `cross_check.sh`: **JS = Python = C**, 155/155 heights matched, max per-bloc
 
 ## Unpublicised-node sensitivity (baseline = strict floor)
 
-> **⚠️ Superseded table:** the L_net/SCCR values below were computed under the
-> v2.1.1 formula (erroneous ×T multiplier) on an older fee sample and are not
-> comparable to SCCR-A 2.8965. Kept as the dated record pending regeneration
-> under v2.1.3; only the qualitative point (larger N lowers the ratio, so the
-> reachable-node baseline is an upper bound) carries over.
+Regenerated 2026-12-29 under model-spec v2.1.3 (annual allocation,
+`L_net = N × C / R_blocks`, C=$925) on the frozen 2026-12-27 sample
+(implied fee $1,354.28/block), matching `data/sccr_sensitivity.json`.
+Series break: the previous table used the superseded v2.1.1 formula
+(erroneous ×T=10 multiplier) on an older fee sample and is not comparable.
 
-Baseline `N = 26,586` is **Grade B** (measured reachable). Unpublicised nodes are **Grade D** and excluded from the index; they are shown here as an explicit band. Excluding them makes `L_net` a lower bound and the SCCR an upper bound — the baseline is **conservative**.
+Baseline `N = 26,586` is **Grade B** (measured reachable). Unpublicised nodes are **Grade D** and excluded from the index; they are shown here as an explicit band. Excluding them makes `L_net` a lower bound and SCCR-A an upper bound — the baseline is **conservative**. SCCR-A falls as the assumed total N rises, crossing 1× between N=50,000 and N=80,000 on this fee sample.
 
-| N | layer | L_net (USD/block) | SCCR | fee coverage | externality vs baseline |
+| N | layer | L_net (USD/block) | SCCR-A | fee coverage | externality vs baseline |
 |---:|---|---:|---:|---:|---:|
-| 26,586 | B | $4,676 | 0.3470 | 34.7% | 1.00× |
-| 32,000 | C | $5,628 | 0.2883 | 28.8% | 1.20× |
-| 50,000 | D | $8,793 | 0.1845 | 18.5% | 1.88× |
-| 80,000 | D | $14,070 | 0.1153 | 11.5% | 3.01× |
-| 100,000 | D | $17,587 | 0.0923 | 9.2% | 3.76× |
+| 26,586 | B | $467.57 | 2.8965 | 289.6% | 1.00× |
+| 32,000 | C | $562.78 | 2.4064 | 240.6% | 1.20× |
+| 50,000 | D | $879.34 | 1.5401 | 154.0% | 1.88× |
+| 80,000 | D | $1,406.95 | 0.9626 | 96.3% | 3.01× |
+| 100,000 | D | $1,758.69 | 0.7701 | 77.0% | 3.76× |
 
-> The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher — and the localized fee coverage (SCCR) lower — than reported. The baseline is therefore conservative.
+> The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher — and the localized fee coverage (SCCR-A) lower — than reported. The baseline is therefore conservative.

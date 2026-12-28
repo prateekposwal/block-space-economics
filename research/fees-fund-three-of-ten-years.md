@@ -1,90 +1,92 @@
-# Fees Fund Three of the Ten Modelled Years
+# Fees Fund Three of the Ten Modelled Years — Superseded
 
 **BSAHI — interpretation note**
-*Produced: 2026-09-23*
+*Produced: 2026-09-23 · Superseded/revised: 2026-12-29*
 
-## What the SCCR does and does not say
+> **⚠️ Superseded — the title claim was an artifact of a formula error.**
+> This note was written under model-spec v2.1.1, whose SCCR denominator
+> multiplied the annual node cost by an erroneous ×T=10 horizon factor.
+> Under the corrected metric, **SCCR-A (model-spec v2.1.3)**, fees do not
+> fund "three of ten modelled years": on this note's own dated fee bases
+> they cover roughly **303% of the annual allocated node cost** (30-day
+> mean basis) — an upper bound at the measured reachable-node floor.
+> The revised measurement is in the working paper v2.3.0
+> (`research/working-paper.md` §5–§6.6; frozen-capture SCCR-A = 2.8965);
+> the audit is `research/audits/SCCR-v2.1.3-AUDIT.md`. The original
+> numbers are preserved below only as the dated record, labeled as such.
 
-The Storage Cost Coverage Ratio is **0.4307** — an upper bound. That number is easy
-to over-read. It does **not** say "Bitcoin is 57% underfunded," and it does not say
-"nobody is paying for nodes."
+## What the corrected ratio does and does not say
 
-What it says, in one sentence: **on the current fee basis, fees fund roughly the
-first 3 of the 10 modelled years of the node-cost commitment, and the remainder is
-carried by whoever runs a node.**
-
-## What the model actually claims
-
-The SCCR is a ratio of one fee reading to a multi-year commitment:
+SCCR-A compares block fees with the **annual allocated** operating cost of
+the validating-node network attributable to one average block:
 
 ```
-SCCR  = fees / L_net        L_net = N · C · T
+SCCR-A = fees / L_net        L_net = C × N / R_blocks = $467.57/block
 ```
 
-where `N` = the reachable-node count (a floor), `C` = annual node operating cost
-($925/yr), and `T` = 10 years. So the denominator is the network-wide node cost
-**over a decade**, and the numerator is **one** fee reading. The ratio is therefore
-a coverage fraction of that commitment, not a solvency verdict.
+with `C` = $925/yr per node, `N` = 26,586 measured reachable validating
+nodes (a floor — non-listening nodes are unobservable), and
+`R_blocks` = 52,596 blocks/yr. There is **no T in the denominator**: C is
+already an annual cost, and allocating it across the year's blocks is the
+steady-state coverage comparison. Multiplying by T=10, as the superseded
+formula did, charges every block with ten years of node cost while every
+other block is charged the same ten years — each node-year counted ten
+times over.
 
-Per block, 2026, all on one fee basis (measured 30-day mean, ~$1,417/block):
+On this note's original dated bases (arithmetic rescaling of its published
+readings by the exact ×10 correction; not new measurements):
 
-| claim on fees | USD/block | covered by fees |
-|---|---:|---:|
-| Security / production (energy to produce a block) | $198,549 | 0.7% (subsidy pays 107.3%) |
-| **Node-cost commitment** (`L_net` = N·C·T, T=10yr) | **$4,676** | **30.3%** |
-| Node operating cost, **one year** of the same thing | $467.57 | 303.0% |
+| basis (dated) | fees/block | vs annual allocated cost $467.57 | superseded v2.1.1 reading |
+|---|---:|---:|---:|
+| 30-day mean, 2026-09-23 | ~$1,417 | **~303%** | 30.3% of the ×T denominator |
+| SCCR window, 137 blocks, 2026-09-23 | ~$2,014 | **~431%** | 0.4307 |
+| Frozen capture, working paper v2.3.0 | $1,354.28 avg | **289.65% (SCCR-A = 2.8965)** | 0.2896 |
 
-At 30.3% of a ten-year commitment, fees cover **~3.0 years**. That is the finding.
+The canonical citable figure is the last row. The first two rows exist so
+readers of the original note can see exactly what changed and what did
+not: the fee data never changed — only the denominator's dimension.
 
-## A trap in that table — and why it is worth naming
+## The trap this note spotted — and then fell into
 
-Those last two rows are **the same cost at different horizons**. `L_net` is exactly
-`node_opex × T` (measured ratio 10.001), so their coverage percentages differ by
-exactly `T` (30.3% × 10 = 303.0%). They are one fact, not two.
+The original note already noticed that its 1-year row (303.0%) and 10-year
+row (30.3%) were "the same cost at different horizons," differing by
+exactly T, and warned against reading them as "opex covered, permanence
+not." That warning was correct. What it missed is that the 10-year row was
+not merely a different horizon on the same fact — as a *coverage
+denominator* it double-counts node-years shared across all blocks, so the
+"three of ten years" headline built on it does not survive. The horizon
+illusion the note named in its table was also present in its title.
 
-We nearly published them as two. The version of this note I first drafted argued
-*"fees cover node operation but not permanence."* **That is an artifact.** There is
-no separate permanence term in the model — permanence *is* the multi-year node cost.
-Reading the pair as "opex covered, permanence not" is a horizon illusion, and the
-table invited it by showing a 1-year and a 10-year figure side by side unlabelled.
+## What still holds, and what does not
 
-Both the table and the headline now say so explicitly, because the next person to
-read those two rows will make the same mistake.
+**Does not hold:** "fees fund roughly the first 3 of the 10 modelled years
+and the remainder is carried by whoever runs a node," and the "uncovered
+~70%" framing. At the measured reachable-node floor, aggregate fees more
+than cover the annual allocated cost on every dated basis above.
 
-## Who carries the remainder
+**Still holds, and matters more now:**
 
-The uncovered ~70% is not absorbed by the fee market. It lands on the node classes
-that actually hold the data — public and private/non-listening nodes alike. Every
-hidden node independently bears the replication and validation burden, so the
-measured floor makes the true coverage *lower*, not higher.
+- **Aggregate coverage is not compensation.** Fees are paid to miners;
+  validating-node operators bear the operating cost and receive none of
+  the fee. SCCR-A above 1× says the fee *total* exceeds the allocated
+  cost *total* — it does not say node operators are paid.
+- **The ratio is an upper bound.** N = 26,586 is a measured floor; every
+  uncounted non-listening node lowers SCCR-A (inverse-linear in N and in
+  C). On the frozen capture, average coverage falls to 1× only above
+  N ≈ 77,000 or C ≈ $2,679/yr — break-even arithmetic, not a measurement
+  of either (working paper §5.4).
+- **The fee window matters and must be named.** The table above keeps
+  each basis separate for exactly the reason the original note gave.
+- **This is time-varying, not a constant.** SCCR-A is driven by the fee
+  market, which moves.
 
-Two other classes receive the verification guarantee without carrying it:
-institutional infrastructure (exchanges, custodians — partially, and internally)
-and delegated/lightweight users (not at all, and not observable in the P2P layer).
-See the verification-population observatory for why those two cannot be measured
-from this vantage.
-
-## Two caveats that must travel with the number
-
-- **The fee window matters, and it is named.** The SCCR is a live reading on its own
-  block window (137 blocks, 2026-09-23), which implies ~$2,014/block. On the 30-day
-  mean (~$1,417/block) the storage coverage is 30.3%; on the SCCR's own window it is
-  43.1%. Both are true. Quoting one as "the" coverage while the other is the headline
-  is a category error, so the coverage table uses one basis and the SCCR is reported
-  separately.
-- **This is time-varying, not a constant.** SCCR is driven by the fee market, which
-  moves. The 3-of-10 figure is the current reading, not a fixed property.
-
-## What this does not say
-
-It is not a claim that Bitcoin is failing, nor that anyone *should* pay differently.
-It is a measurement of which layer the fee market currently funds and which it
-leaves to node operators. The interesting question is the second one — and it is
-answerable, which is why the distinction is worth keeping sharp.
+The original table's security/production row ($198,549/block) is not
+restated here: it was not re-verified in this revision and should not be
+quoted from this note.
 
 ## Data
 
-- `data/fee_allocation.json` — the three claims, one fee basis, and the horizon note.
-- `data/sccr.json` — the live SCCR reading and its own window.
-- `research/sccr-sensitivity.md` — why N dominates the uncertainty and why the
-  baseline is a strict floor.
+- `research/working-paper.md` v2.3.0 — revised measurement, §5–§6.6.
+- `research/audits/SCCR-v2.1.3-AUDIT.md` — the ×T correction audit.
+- `research/model-spec.json` v2.1.3 — canonical quantities (L_net = $467.57).
+- `research/reproduce/README.md` — frozen capture, SCCR-A = 2.8965.

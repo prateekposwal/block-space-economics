@@ -89,7 +89,12 @@ function register(email, name, product, source) {
   var existing = ledger.users.find(function (u) { return u.email === email; });
   if (existing) return { ok: false, status: 'duplicate', error: 'email already registered', spot: existing.spot };
 
-  var registered = ledger.users.filter(function (u) { return u.plan === 'beta-free-6mo'; }).length;
+  // Spot/id must never reuse an existing roster spot, even if the private
+  // ledger is missing/shorter than the public roster (e.g. fresh machine).
+  var roster0 = loadUsers();
+  var rosterMaxSpot = (roster0.users || []).reduce(function (m, u) { return Math.max(m, u.spot || 0); }, 0);
+  var ledgerCount = ledger.users.filter(function (u) { return u.plan === 'beta-free-6mo'; }).length;
+  var registered = Math.max(ledgerCount, rosterMaxSpot, (roster0.users || []).length);
   var isBeta = registered < BETA_CAP;
 
   var id = 'beta-' + String(registered + 1).padStart(4, '0');
@@ -126,7 +131,9 @@ function refreshStatus() {
   var ledger = loadLedger();
   var status = loadStatus();
   status.cap = BETA_CAP;
-  status.registered = ledger.users.filter(function (u) { return u.plan === 'beta-free-6mo'; }).length;
+  var roster = loadUsers();
+  var rosterMax = (roster.users || []).reduce(function (m, u) { return Math.max(m, u.spot || 0); }, 0);
+  status.registered = Math.max(ledger.users.filter(function (u) { return u.plan === 'beta-free-6mo'; }).length, rosterMax);
   status.waitlist = ledger.users.filter(function (u) { return u.plan === 'waitlist'; }).length;
   status.open = status.registered < BETA_CAP;
   status.free_months = FREE_MONTHS;

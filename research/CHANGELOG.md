@@ -2,6 +2,35 @@
 
 # Research Changelog
 
+## 2026-12-29 — Working paper v2.3.0: SCCR-A revision, headline reversed
+
+- **Working paper revised to v2.3.0 under model-spec v2.1.3**
+  (`research/working-paper.md` / `.html` / `.tex`). The v2.2.0 correction
+  banner is replaced by a revision notice; abstract, model (§4), findings
+  (§5), limitations/falsifiers (§7), and conclusion (§9) are rewritten, not
+  renumbered. New §6.6 documents the v2.1.1 ×T=10 dimensional error
+  (L_net $4,675.65 → $467.57/block) alongside the earlier v2.0.0 correction.
+- **Headline reversed and retracted in its old form.** Frozen 155-block
+  capture: **SCCR-A = 2.8965** (min 0.590356, max 12.947532, 17/155 = 11.0%
+  below 1×; avg fee $1,354.28/block; N=26,586 measured reachable floor;
+  C=$925/yr), where v2.1.1 read 0.2896. The "~22–35% coverage / most blocks
+  below 1×" claim is withdrawn. The corrected claim is an **upper bound**:
+  average coverage falls to 1× only above N ≈ 77,000 or C ≈ $2,679/yr at
+  the frozen fee level (derived break-evens, not measurements).
+- **Withdrawn pending re-derivation:** v2.1.1 sensitivity grid and Monte
+  Carlo statistics (cited qualitatively only, paper §5.3), the inscription
+  branch's decade-liability totals (paper §5.2), and the v3.0 companion's
+  model outputs (paper §10). Aug–Sep v2.1.1 live-series below-1× shares
+  were not restated under v2.1.3.
+- **`fees-fund-three-of-ten-years` superseded/revised:** title claim was an
+  artifact of the ×T denominator; on its own dated bases fees cover ~303%
+  (30-day mean) of annual allocated cost. Aggregate coverage ≠ compensation
+  (fees go to miners, not node operators) is retained and sharpened.
+- **arXiv abstract draft updated** to SCCR-A numbers (2.8965, 155 blocks,
+  11.0% below 1×, upper-bound framing).
+- External reproduction (D5) remains pending; sensitivity regeneration
+  under v2.1.3 is in progress separately.
+
 ## 2026-09-18 — Accuracy sweep: fee-rate units, N-derivation, stale metadata
 
 Verified defects fixed (each reproduced against live data before and after):

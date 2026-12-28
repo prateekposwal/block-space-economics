@@ -58,11 +58,11 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
 <script src="/js/site-nav.js"></script>
 <div class="container">
   <h1>BSAHI Privacy Policy</h1>
-  <p class="sub">Effective: 2026-08-11. What we collect, why, and how it's handled.</p>
+  <p class="sub">Effective: 2026-12-29 (registration moved to private email; see §3). What we collect, why, and how it's handled.</p>
 
   <h2>1. What we collect</h2>
   <ul>
-    <li><strong>Beta registration</strong>: your name, email address, and chosen product, provided when you register.</li>
+    <li><strong>Beta registration</strong>: your name, email address, and chosen product, provided in the registration email you send to <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</li>
     <li><strong>Public research data</strong>: Bitcoin network data (fees, mempool, blocks) from public sources and our own Bitcoin Core node. This is not personal data.</li>
     <li><strong>Usage signals</strong>: when you use the beta products (e.g., widget fetches), basic technical data (page views, timestamps) may be collected for service operation.</li>
   </ul>
@@ -77,8 +77,10 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
 
   <h2>3. How we store it</h2>
   <ul>
-    <li>Beta registration data is stored in <code>data/beta-users.json</code> in the public BSAHI repository.</li>
-    <li><strong>Note:</strong> because the beta uses GitHub Issues for registration and the public repository for its data record, registration details (name and email) are visible in the public repository and on the public GitHub issue you create. By registering, you acknowledge this.</li>
+    <li><strong>Registration is private.</strong> You register by email; your name, email address, and beta access key are kept in the operator's private records and are <strong>not</strong> posted to any public page, issue tracker, or repository, and your key is sent only to your email address.</li>
+    <li>The public site carries only an anonymous beta roster (<code>data/beta-users.json</code>): a spot number, product, plan, expiry date, and a one-way SHA-256 hash of each access key. It contains no name, no email address, and no usable key, and is what your browser checks your key against when you log in.</li>
+    <li>Your registration email is handled by our email provider, as with any email you send; the public roster above is hosted on GitHub Pages.</li>
+    <li><strong>Registrations before 2026-12-29</strong> were made through a public GitHub issue, so details submitted then (and any key posted in reply) may still be visible in that issue or in copies/indexes outside our control. If you registered that way, email <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a> and we will rotate your key and remove what we can; removal from third-party copies cannot be guaranteed.</li>
     <li>The research data is published openly as part of the research platform.</li>
   </ul>
 
@@ -90,18 +92,18 @@ footer{border-top:1px solid var(--border);padding:24px;text-align:center;font-si
   </ul>
 
   <h2>5. Sharing</h2>
-  <p>We don't share your personal data with third parties except: (a) as needed to operate the beta (e.g., GitHub for the issue-based registration), or (b) where required by law.</p>
+  <p>We don't share your personal data with third parties except: (a) as needed to operate the beta (e.g., our email provider for registration email, and GitHub Pages hosting the anonymous hashed roster described in §3), or (b) where required by law.</p>
 
   <h2>6. Your choices</h2>
   <ul>
-    <li>You may request deletion of your beta registration by emailing <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</li>
+    <li>You may request deletion of your beta registration, or rotation of your beta key (for example if it was ever shared or posted publicly), by emailing <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</li>
     <li>You may stop using the beta at any time.</li>
   </ul>
 
   <h2>7. Contact</h2>
   <p>For privacy questions: <a href="mailto:beta@bitcoinsahi.com">beta@bitcoinsahi.com</a>.</p>
 
-  <p class="updated">Last updated: 2026-08-11.</p>
+  <p class="updated">Last updated: 2026-12-29.</p>
 </div>
 
 <footer>Bitcoin Sahi — research and decision platform for the Bitcoin block space economy · <a href="/terms" style="color:var(--muted)">Terms</a> · <a href="/privacy" style="color:var(--muted)">Privacy</a> · <a href="/about">About</a></footer>

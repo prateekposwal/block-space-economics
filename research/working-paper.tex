@@ -1,7 +1,9 @@
 % ============================================================================
 %  The Bitcoin Block Space Problem:
 %  Does the Fee Market Internalize Long-Term Storage Costs?
-%  Working Paper v2.2.0 (model-spec.json v2.1.1) — LaTeX source
+%  Working Paper v2.3.0 (model-spec.json v2.1.3) — LaTeX source
+%  2026-12-29: revised to SCCR-A (annual allocation, no xT); headline
+%  reversed vs v2.2.0; mirrors working-paper.md v2.3.0 (canonical text).
 %
 %  CONVERSION STATUS (honest):
 %   - Abstract: FULLY CONVERTED from working-paper.md (verbatim).
@@ -51,7 +53,7 @@
 
 \title{\textbf{Storage Cost Internalization in Bitcoin's Fee Market}\\[0.4em] \large The Bitcoin Block Space Problem (program subtitle)}
 \author{Prateek Poswal\\ \small Independent Researcher (Bitcoin Sahi Research)\\ \small ORCID: 0009-0005-2139-1877}
-\date{Working Paper v2.2.0 \textbullet{} model-spec v2.1.1 \textbullet{} 2026-09-23}
+\date{Working Paper v2.3.0 \textbullet{} model-spec v2.1.3 \textbullet{} Revised 2026-12-29}
 
 \begin{document}
 \maketitle
@@ -60,23 +62,16 @@
 \vspace{1em}
 
 \begin{abstract}
-Bitcoin has a market price for block space, but no explicit market price for long-lived resource consumption. This paper measures one of those resources --- replicated storage --- and asks how much of its modeled cost is covered by transaction fees. We define a \textbf{Storage Cost Coverage Ratio (SCCR)} --- the ratio of transaction fees paid (USD) to the estimated lifetime storage cost borne by full nodes (USD) --- and measure it against live fee-history data.
+Bitcoin has a market price for block space, but no explicit market price for long-lived resource consumption. This paper measures one of those resources --- replicated storage --- and asks how much of its modeled cost is covered by transaction fees. We define the \textbf{Storage Cost Coverage Ratio, annual-allocation form (SCCR-A)} --- transaction fees (USD/block) over the annual allocated operating cost of the validating-node network attributable to one average block (USD/block) --- and measure it on a frozen fee-history capture.
 
-\textbf{The headline is a range, not a point.} The replication factor $N$ (nodes bearing storage cost) is \textbf{not directly observable}. We report two measured quantities: a \textbf{measured reachable-node count (validating; a floor) of 26{,}586} (btcnodes crawl, 2026-09-16) and an \textbf{address-manager sample of $\geq$32{,}000 gossiped addresses} (Bitcoin Core \texttt{getnodeaddresses 32000}, 2026-08-02 --- a lower bound on \emph{addresses}, \textbf{not} a node count). Independent reachable estimates span $\sim$10K--100K. Because SCCR is exactly inverse-linear in $N$, the result is stated in four lines (exact figures appear in \S\ref{sec:5}):
+\textbf{The corrected headline reverses the previous version.} Under model-spec v2.1.3 the annual allocated network cost is $L_{\mathrm{net}} = C \times N / R_{\mathrm{blocks}} = \$467.57$/block ($C=\$925$/yr, $N=26{,}586$ measured reachable validating nodes, $R_{\mathrm{blocks}}=52{,}596$). On the frozen 155-block capture (heights 967{,}138--967{,}292), average fees of \$1{,}354.28/block give \textbf{SCCR-A $=2.8965$} (min 0.590356, max 12.947532; \textbf{17/155 blocks, 11.0\%, below $1\times$}): fees cover roughly \textbf{290\% of the annual allocated node cost} at the measured node floor --- not the $\sim$29\% reported under the superseded v2.1.1 formula, which multiplied the annual cost by an erroneous $\times T=10$ horizon factor (\S\ref{sec:6}).
 
-\textbf{Re-based 2026-09-17 (model-spec v2.1.1).} $N$ was 32{,}000 --- an address-manager \emph{sample} at the request ceiling, never a node count. It is now the measured reachable-node count (validating; a floor) of \textbf{26{,}586}. Because SCCR is inverse-linear in $N$, every SCCR figure is multiplied by \textbf{32{,}000/26{,}586 = 1.2036$\times$ (+20.4\%)}. $N$ remains a \textbf{lower bound} (non-listening nodes are unobservable), so the true SCCR is if anything lower.
-
-\begin{itemize}
-\item \textbf{Dated baseline band (Aug 02--15): $\approx$0.26 coverage at $N=26{,}586$}, with $\sim$100\% of sampled blocks below $1\times$ storage cost.
-\item \textbf{Live series (Aug 24): 0.4813 at $N=26{,}586$, 94.37\% of blocks below $1\times$}; the \textbf{Sep 07 reading is 0.307344 (138 blocks, 100\% below $1\times$)} --- the coverage ratio is \textbf{fee-market-driven and time-varying}, not a fixed point.
-\item \textbf{Dynamic finding:} SCCR moved \textbf{0.1895 (Aug 16) $\rightarrow$ 0.5427 (Aug 21) $\rightarrow$ 0.3073 (Sep 07)} across a growing daily series (\textbf{2026-08-02 $\rightarrow$ 2026-09-18, 38 points}) measured live in \texttt{data/sccr\_history.json} --- dynamic measurement strengthens the paper.
-\item \textbf{Model uncertainty: depends strongly on the replication factor $N$} --- the average spans $\sim$0.86 at $N=10$K to $\sim$0.09 at $N=100$K; this $N$-band range ($\sim$0.09--0.86) is a \emph{different} uncertainty from the dated/live observations above and carries the dominant risk.
-\end{itemize}
-
-A joint Monte Carlo over $N$, $C$, $T$, and price (current band, 10{,}000 draws) gives a P5--P95 interval of 0.07--0.47, median 0.17, with 99.9\% of draws below the $1\times$ threshold; the share of sampled blocks below $1\times$ ranges $\sim$79--100\% depending on the true $N$. We reconcile two cost models that previously disagreed by $16.4\times$ (dimensionless), document the correction transparently (model-spec.json v2.0.0), and state results to the precision the evidence licenses: \textbf{external reproduction is pending (D5)}. The framework is reproducible, falsifiable research.
+\textbf{This is an upper bound, and it is fragile.} $N=26{,}586$ is a measured \emph{floor} (non-listening nodes are unobservable) and SCCR-A is inverse-linear in $N$ and $C$; at the frozen fee level average coverage reaches $1\times$ only above $N\approx77{,}000$ or $C\approx\$2{,}679$/yr (derived break-evens, not measurements). The sensitivity grid regenerated under v2.1.3 (2026-12-29) falls below $1\times$ in only 2 of 9 $N\times C$ cells, both at $N=100{,}000$; a Monte Carlo remains pending. \textbf{External reproduction is pending (D5).}
 \end{abstract}
 
-\noindent\textbf{Hypothesis:} Bitcoin's fee market efficiently allocates scarce block space, but may not fully internalize every long-lived resource cost created by confirmed transactions.
+\noindent\textbf{Revision notice (2026-12-29).} v2.3.0 supersedes v2.2.0 and retracts its headline ($\sim$22--35\% coverage, most blocks below $1\times$) as an artifact of the $\times T$ denominator. See \S\ref{sec:6} and \texttt{research/audits/SCCR-v2.1.3-AUDIT.md}.
+
+\noindent\textbf{Hypothesis (unchanged):} Bitcoin's fee market efficiently allocates scarce block space, but may not fully internalize every long-lived resource cost created by confirmed transactions. The corrected measurement does not confirm partial internalization at the measured node floor; whether it holds at the true population remains open.
 
 \section{Introduction: Congestion Pricing vs.\ Permanence Cost}\label{sec:1}
 The one-sentence frame (full treatment in \texttt{problem\_statement.md}):
@@ -116,181 +111,64 @@ SegWit (BIP~141, activated August 2017) introduced block weight: witness data co
 
 \section{The Model}\label{sec:4}
 \subsection{Canonical specification}\label{sec:4.1}
-All quantities, units, and formulas live in \texttt{research/model-spec.json} (v2.1.1) --- a single canonical source that every script imports. No script redefines a model constant.
+All quantities, units, and formulas live in \texttt{research/model-spec.json} (v2.1.3) --- a single canonical source that every script imports. No script redefines a model constant.
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lllll}
+\begin{tabular}{llll}
 \toprule
-Quantity & Symbol & Units & Value & Source \\
+Quantity & Symbol & Units & Value \\
 \midrule
-Annual node cost & $C$ & USD/yr & 925 & \texttt{utxo\_cost\_model} component sum (924.35) rounded \\
-Replication factor & $N$ & nodes & 32{,}000 \emph{(pre-re-base)} & \textbf{Not directly observable.} Retained for reproducibility. 32{,}000 is the address-manager \emph{address} sample ($\geq$32K gossiped addresses), \textbf{not} a node count; measured reachable-node count = 26{,}586 (validating; a floor). Re-based in Phase C --- see \texttt{/research/verification-population} \\
-Storage horizon & $T$ & yr & 10 & assumption (archival retention) \\
-Average block size & $B_{\mathrm{block}}$ & bytes & 1{,}500{,}000 & \texttt{block\_stats} / \texttt{fee\_history} \\
-Blocks per year & $R_{\mathrm{blocks}}$ & blocks/yr & 52{,}596 & $365.25 \times 24 \times 6$ \\
-Total block bytes/yr & $B_{\mathrm{all,yr}}$ & bytes/yr & $7.8894\times10^{10}$ & $B_{\mathrm{block}} \times R_{\mathrm{blocks}}$ \\
-\textbf{Cost per byte per year} & \textbf{$c_b$} & USD/(byte$\cdot$yr) & \textbf{$1.17246\times10^{-8}$} & $C / B_{\mathrm{all,yr}}$ (block-average) \\
-Lifetime storage cost/node/block & $L$ & USD/block & 0.175869 & $c_b \times B_{\mathrm{block}} \times T$ \\
-Network lifetime cost/block & $L_{\mathrm{net}}$ & USD/block & 5{,}628 & $L \times N$ ($=32$K) \\
-\textbf{Storage Cost Coverage Ratio} & \textbf{SCCR} & dimensionless & 0.2228 (167 blocks, live 2026-08-02); $\sim$0.29 (156 blocks, dated 2026-08-01); $\sim$0.07--0.71 across the N=10K--100K band & $\mathrm{fee}_{\mathrm{USD}} / L_{\mathrm{net}}$ \\
+Annual node cost & $C$ & USD/yr & 925 (component sum 924.35 rounded) \\
+Replication factor & $N$ & nodes & 26{,}586 measured reachable (floor) \\
+Storage horizon & $T$ & yr & 10 (assumption; does not enter SCCR-A) \\
+Blocks per year & $R_{\mathrm{blocks}}$ & blocks/yr & 52{,}596 \\
+Cost per byte & $c_b$ & USD/byte & $1.17246\times10^{-8}$ ($=C/B_{\mathrm{all,yr}}$) \\
+Annual allocated cost/node/block & $L$ & USD/block & 0.0175869 ($=c_b \times B_{\mathrm{block}}$) \\
+Annual allocated network cost/block & $L_{\mathrm{net}}$ & USD/block & \textbf{467.57} ($=C \times N/R_{\mathrm{blocks}}$) \\
+\textbf{SCCR-A} & & dimensionless & \textbf{2.8965} (frozen 155-block capture) \\
 \bottomrule
 \end{tabular}
 \end{center}
-\begin{center}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{c}
-\rule{0pt}{14pt}$\displaystyle \mathrm{SCCR} = \frac{\text{Fees Paid (USD/block)}}{\text{Modeled Lifetime Storage Cost (USD/block)}} = \frac{\mathrm{fee}_{\mathrm{USD}}}{L_{\mathrm{net}}} = \frac{\mathrm{fee}_{\mathrm{USD}}}{C \cdot T \cdot N / R_{\mathrm{blocks}}}$\rule{0pt}{14pt}
-\end{tabular}
-\end{center}
+\[ \mathrm{SCCR\text{-}A} = \frac{\text{Fees Paid (USD/block)}}{\text{Annual Allocated Node Cost (USD/block)}} = \frac{\mathrm{fee}_{\mathrm{USD}}}{C \cdot N / R_{\mathrm{blocks}}} \]
 
-\textbf{Definition of ``fees paid'' (used once, everywhere).} Throughout this paper, \emph{fees paid} means \textbf{total transaction fees of the block in USD}: $\mathrm{fee_{USD}}(block) = \mathrm{avgFees}(block) \times \mathrm{USD/BTC\ price}$, where $\mathrm{avgFees}$ is the block's total transaction fees in satoshis from the live \texttt{fee\_history} capture (mempool.space 24h block-fee history, into \texttt{captured-data/bsahi.db}). It \textbf{excludes the block subsidy} (miner revenue, not a fee) and is \textbf{not} a fee \emph{rate} (sat/vB). All three independent implementations (JS, Python, standalone C) compute $\mathrm{fee_{USD}} = \mathrm{avgFees}/10^8 \times \mathrm{USD}$ identically. The denominator it is compared against is $L_{\mathrm{net}} = C \times T \times N / R_{\mathrm{blocks}}$ (USD/block).
+\textbf{What ``annual allocated'' means.} $C$ is one node-year of operating cost, in a year the node stores the whole chain. Allocating it across the year's blocks and scaling by $N$ is the steady-state coverage benchmark (equivalently, annual fees vs.\ annual node operating cost). Multiplying by $T$ instead charges every block $T$ years of node cost shared with every other block, counting each node-year $T$ times --- the v2.1.1 dimensional error (\S\ref{sec:6}). SCCR-A is an average operating-cost allocation benchmark, not a marginal storage cost and not a decade-liability ratio.
 
-\textbf{Design principle:} $c_b$ is \textbf{horizon-free} ($C /$ annual bytes). The horizon $T$ enters \textbf{only} through $L = c_b \times B \times T$. This corrects the v1.0.0 implementation, which applied $T$ twice (see \S\ref{sec:6}).
+\textbf{Definition of ``fees paid.''} Total transaction fees of the block in USD, $\mathrm{avgFees}/10^8 \times \mathrm{USD/BTC}$, excluding the block subsidy; not a fee rate. All three implementations (JS, Python, C) compute it identically.
 
-\textbf{Explicit notation (hidden assumptions made visible).} The canonical quantities bundle four assumptions the model treats as scalars; each is stated explicitly so readers see exactly what is and is not modeled. None changes the arithmetic of \S\ref{sec:5}:
-
-\begin{enumerate}[nosep]
-  \item \textbf{$C$ is a bundled cost, not pure storage.} $C = C_{\mathrm{storage}} + C_{\mathrm{bandwidth}} + C_{\mathrm{misc}}$ --- the \$925/yr annual node cost bundles disk/SSD, bandwidth, and electricity/hardware depreciation (component sum 166.67 + 600 + 157.68). The model treats $C$ as a single bundled scalar, so the headline ratio is strictly a \textbf{storage-and-hosting coverage ratio}. The bandwidth-vs-storage decomposition is a documented future refinement --- exactly the RCIR and BCIR legs (\S\ref{sec:7} / roadmap Phase II--III).
-  \item \textbf{$c_b$ is time-dependent, not stationary.} The canonical $c_b$ is a point-in-time ratio $c_b(t) = C(t)/B_{\mathrm{year}}(t)$. $B_{\mathrm{year}}(t)$ depends on block fullness: 95\%-full blocks produce $\sim$7.5$\times$10$^{10}$ bytes/yr vs $\sim$5.5$\times$10$^{10}$ at 70\%-full blocks, moving $c_b$ (and SCCR) even with $C$, $N$, $T$ fixed. SCCR as measured is therefore a \textbf{point-in-time estimate over its capture window} (\S\ref{sec:5.1}).
-  \item \textbf{$N$ is a heterogeneous vector, not a scalar.} The model writes $L_{\mathrm{net}} = L \cdot N$; the explicit forward notation is $L_{\mathrm{net}} = \sum_i L_i$, where each node class $i$ (archival, pruned, exchange, research/indexer) carries different storage behavior and hence a different per-node lifetime cost $L_i$. This is precisely the archival-vs-pruned measurement gap documented in the companion note \texttt{archival-vs-pruned-note.md}: the census measures reachable count $N$ ($\geq$32K, a lower bound), not the retention distribution.
-  \item \textbf{Storage $\neq$ state (UTXO).} SCCR prices replicated \emph{history} --- the permanent record of confirmed blocks --- not the UTXO set, the live ledger \emph{state} nodes maintain in RAM and index structures. State permanence is a separate resource with its own accounting leg (UCIR, \S\ref{sec:7} / roadmap Phase II).
-\end{enumerate}
+\textbf{Explicit notation.} (1) $C$ is bundled ($C_{\mathrm{storage}}+C_{\mathrm{bandwidth}}+C_{\mathrm{misc}}$), so the headline is an allocated operating-cost coverage ratio, not pure storage. (2) $c_b(t)=C(t)/B_{\mathrm{year}}(t)$ is point-in-time; SCCR-A is a capture-window estimate. (3) $N$ is a heterogeneous vector in reality ($L_{\mathrm{net}}=\sum_i L_i$); at the reachable floor SCCR-A is an upper bound on coverage. (4) Storage $\neq$ state (UTXO): SCCR-A prices replicated history, not the live UTXO set.
 
 \subsection{The marginal-inscription attribution (secondary)}\label{sec:4.2}
-The inscription-externality branch uses a \textbf{marginal attribution}: $c_{b,\mathrm{insc}} = C / (\text{inscription bytes/yr}) = 1.92573\times10^{-6}$~USD/(byte$\cdot$yr). This differs from $c_b$ by a factor of \textbf{164.4$\times$ (dimensionless)} --- not an error, but two different denominators (all block bytes vs.\ inscription-only bytes). The paper headline uses the block-average $c_b$; the marginal figure appears only in the inscription-externality analysis. The $16.4\times$ (dimensionless) figure reported in earlier versions was this $164\times$ (dimensionless) denominator gap \textbf{divided by} the $10\times$ (dimensionless) bug --- see \S\ref{sec:6}.
-
-\textbf{Why average, not marginal?} $c_b$ is an \emph{average} (accounting) attribution: total node cost divided by total bytes. The $164\times$ (dimensionless) marginal branch ($c_{b,\mathrm{insc}}$) attributes the same cost to inscription bytes only --- a \emph{marginal} (optimization) view. Both are valid; they answer different questions. Average cost is the right tool for \textbf{accounting} --- ``what share of the network's modeled hosting bill does the fee market cover?'' --- which is this paper's question. Marginal cost is the right tool for \textbf{optimization} --- ``what does one more byte cost the network?'' --- which is the inscription-externality branch's question. The paper uses the average for its headline (accounting) and documents the marginal variant explicitly, rather than burying the choice.
+The marginal branch uses $c_{b,\mathrm{insc}} = C_{\mathrm{insc}}/(\text{inscription bytes/yr}) = 1.92573\times10^{-6}$~USD/byte, a factor of \textbf{164$\times$} from $c_b$ --- two denominators (all block bytes vs.\ inscription-only bytes), not an error. Average attribution answers the accounting question (this paper's headline); marginal answers the optimization question. The $16.4\times$ figure in earlier versions was the $164\times$ gap divided by a $10\times$ horizon bug (\S\ref{sec:6}).
 
 \section{Findings}\label{sec:5}
-\subsection{The Storage Cost Coverage Ratio}\label{sec:5.1}
-Measured from live \texttt{fee\_history} captures. \textbf{The current canonical reading is SCCR 0.4307} (2026-09-23, 137 blocks, $N$=26{,}586, model-spec v2.1.1). The figures below are the \textbf{pre-re-base record at $N=32{,}000$}, retained for reproducibility; because SCCR is inverse-linear in $N$, multiply any of them by \textbf{32{,}000/26{,}586 = 1.2036} for the current basis (see the re-base note above). $N$ is not directly observable: 32{,}000 was the address-manager sample ($\geq$32K gossiped addresses, \textbf{not} a node count) and the measured reachable-node count is 26{,}586 (\S\ref{sec:5.4}). The headline, in four lines (exact numbers in the tables below):
-
-\begin{itemize}
-\item \textbf{Dated baseline band (Aug 02--15): $\approx$0.22} at $N=32$K (\textbf{$\approx$0.27 at $N=26{,}586$}), with $\sim$100\% of sampled blocks below $1\times$ storage cost.
-\item \textbf{Live series (Aug 24): 0.4813} at $N=26{,}586$, \textbf{94.37\% of blocks below $1\times$} (true \textbf{Sep 07 = 0.307344}, 100\% below) --- the coverage ratio is fee-market-driven and time-varying.
-\item \textbf{Dynamic finding:} SCCR moved \textbf{0.16 $\rightarrow$ 0.45 $\rightarrow$ 0.40} across a 22-point daily series (2026-08-02 $\rightarrow$ 2026-09-07).
-\item \textbf{Model uncertainty: depends strongly on the replication factor $N$} --- the true-$N$ band (\textbf{$\sim$0.07--0.71}, \S\ref{sec:5.4}) is a \emph{different} uncertainty from the observed-sample band above.
-\end{itemize}
-
-Two snapshots, dated explicitly:
-\begin{center}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{lcc}
-\toprule
-Metric & Dated capture (2026-08-01) & Live capture (2026-08-02) \\
-\midrule
-Blocks sampled & 156 & 167 \\
-Average SCCR (dimensionless) & $\sim$0.293 & 0.2228 \\
-Min / Max (dimensionless) & $\sim$0.058 / $\sim$1.537 & $\sim$0.058 / $\sim$0.832 \\
-Blocks below $1\times$ & 98.7\% (154/156) & 100.0\% \\
-\bottomrule
-\end{tabular}
-\end{center}
-The ratio moves with the fee market; the single source of truth is \texttt{research/model-spec.json} (v2.1.1, canonical); all surfaces must read the live value from \texttt{node tools/research/storage-ratio.js}, never a hardcoded figure. The v2.0.0 N=60K-era values (0.1719 / 0.1535) are superseded.
-
-\textbf{Fee-regime + node-count dependence:} the ratio tracks both the fee market and the replication factor. Under the earlier N=60K assumption the average was 0.156--0.172 (dimensionless) with 100\% below $1\times$; at the \textbf{pre-re-base} N=32K it rises to $\sim$0.22--0.29 (\textbf{$\sim$0.27--0.35 at $N=26{,}586$}) with $\sim$98.7--100\% below $1\times$ (a few high-fee blocks exceed coverage in the dated capture). Because $N$ is not directly observable and independent estimates span 10K--100K, the honest headline is the \textbf{$N$-band range: $\sim$0.07--0.71} (inverse-linear in $N$, \S\ref{sec:5.4}). The headline is a \emph{distribution over time and parameters}, not a point.
-
-\subsection{The inscription externality (marginal branch)}\label{sec:5.2}
-At 100{,}000 inscriptions/month ($\sim$400 bytes each, in witness):
+\subsection{The Storage Cost Coverage Ratio (SCCR-A)}\label{sec:5.1}
+Frozen capture (\texttt{research/reproduce/input/fee\_history\_capture.json}, 155 blocks, heights 967{,}138--967{,}292; three implementations verified agreeing 2026-12-27):
 \begin{center}
 \begin{tabular}{lc}
 \toprule
 Metric & Value \\
 \midrule
-Cost per byte per year (marginal) & $1.92573\times10^{-6}$ USD/(byte$\cdot$yr) \\
-Lifetime storage cost per inscription (10 yr) & \$0.00770 USD/inscription \\
-New 10-yr storage liabilities created per year at 100K/mo & $\sim$\$9{,}240 USD/yr spread across all nodes \\
-Steady-state annual externality (amortized) & $\sim$\$924 USD/yr spread across all nodes \\
+Average fee & \$1{,}354.28/block \\
+Annual allocated network cost $L_{\mathrm{net}}$ & \$467.57/block \\
+\textbf{Average SCCR-A} & \textbf{2.8965} \\
+Min / Max & 0.590356 / 12.947532 \\
+Blocks below $1\times$ & \textbf{17/155 (11.0\%)} \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Unit note (corrected):} \$9{,}240 is the \emph{undiscounted 10-year liability of one year's inscriptions} (USD/yr), not an annual cost. Amortized over the 10-yr horizon it is $\sim$\$924/yr. This was previously labeled ``annual unpriced externality'' --- a T/1 conflation of the same shape as the fixed $10\times$ bug, in label only.
+\textbf{Interpretation.} At the measured reachable-node floor, average fees cover $\sim$290\% of annual allocated node cost, reversing v2.2.0 ($\sim$22--35\%, most blocks below $1\times$), which rested on the erroneous $\times T$ denominator. Earlier v2.1.1 dated/live series are superseded as published; their below-$1\times$ shares were computed against the wrong threshold and are not restated. This is an \textbf{upper bound} at one capture's fee level: $N$ is a floor, $C$ is a bundled estimate, and fees are time-varying.
 
-\textbf{Pruning-consistency note:} this externality is structurally real but \textbf{not economically significant at current volumes} --- per-node it is well under \$1/yr. The contribution of this paper is the reproducible ratio framework, not the magnitude.
+\subsection{The inscription branch (marginal attribution)}\label{sec:5.2}
+At 100{,}000 inscriptions/month ($\sim$400 bytes each): marginal cost $1.92573\times10^{-6}$ USD/byte; annual allocated cost per inscription per node \textbf{\$0.0007703} ($L_{\mathrm{insc}}=c_{b,\mathrm{insc}}\times I_{\mathrm{bytes}}$, no $\times T$). Earlier decade-liability totals (\$0.00770/inscription, $\sim$\$9{,}240/yr, $\sim$\$924/yr) inherit the horizon error and mixed per-node with network-wide language; they are \textbf{withdrawn} pending re-derivation of the branch's network scaling.
 
-\subsection{Sensitivity}\label{sec:5.3}
-Recomputed at the live capture (2026-08-02, 167 blocks; baseline SCCR $=$ 0.2228 (dimensionless) at N=32K, C=\$925/yr, T=10~yr). The table's parameter ranges bracket the canonical values:
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{lcl}
-\toprule
-Parameter & Value & Avg SCCR (dimensionless) \\
-\midrule
-Node cost, $C$ (USD/yr) & 600 / 925 / 1400 & 0.343 / 0.223 / 0.147 \\
-Node count, $N$ (nodes) & 16{,}000 / 32{,}000 / 100{,}000 & 0.446 / 0.223 / 0.071 \\
-Storage horizon, $T$ (yr) & 5 / 10 / 15 & 0.446 / 0.223 / 0.149 \\
-Avg block size, $B$ (MB) & 1.0 / 1.5 / 2.0 & 0.223 (invariant) \\
-\bottomrule
-\end{tabular}
-\end{center}
-\textbf{BTC price (the dominant omitted driver --- verified in independent implementation):} the ratio is linear in price. At the live N=32K baseline (capture price $\approx$ \$63{,}018 USD/BTC): \$30K$\rightarrow$0.106, \$45K$\rightarrow$0.159, \$62.9K$\rightarrow$0.222, \$100K$\rightarrow$0.354, \$200K$\rightarrow$0.707, \$500K$\rightarrow$1.768.
+\subsection{Sensitivity (grid regenerated under v2.1.3)}\label{sec:5.3}
+The v2.1.1 sensitivity grid is superseded; regenerated 2026-12-29 as an $N\times C$ grid (baseline 2.8965, span 0.4749--14.2459, 2/9 cells below $1\times$, both at $N=100{,}000$; bootstrap 95\% CI 2.564566--3.258589). A Monte Carlo under v2.1.3 remains pending. Qualitatively: SCCR-A is exactly inverse-linear in $N$ and $C$, linear in fee level, and invariant to block size ($B$ cancels --- the model is size-agnostic, not proof size is irrelevant). Price and fee level co-move, so single-lever tables are ceteris-paribus arithmetic, not forecasts.
 
-\textbf{Caveat --- price and fee level are not independent shocks.} The table above varies the BTC price holding the fee level (sat/vB) fixed, but in historical data fee levels and price co-move: bull markets raise both the price \emph{and} on-chain fee demand, so a price rise is typically accompanied by a fee-level rise, compounding the ratio's increase; a price fall in a demand crash carries fee levels down with it. The single-lever rows are \emph{ceteris-paribus} isolations for the model's arithmetic, not forecasts along a realized price path; the joint direction of price-and-fee co-movement is exactly the kind of dynamic question the v3.0 agenda (companion \texttt{future-directions-v3.md}) leaves open.
-
-\textbf{Structural property:} SCCR is \textbf{invariant to block size} --- $c_b \propto 1/B$ while $L \propto B$, so $B$ cancels. Caveat: this invariance follows from attributing \emph{all} node cost per byte then multiplying back by bytes --- it reflects that the model is size-agnostic (contains no size-dependent economics), not that size is economically irrelevant.
-
-\subsection{The knife-edge: node count and the strong claim}\label{sec:5.4}
-\textbf{Pre-re-base record ($N=32{,}000$).} This section preserves the original derivation, which was written against the then-canonical $N=32{,}000$ (an address-manager sample). The canonical $N$ is now \textbf{26{,}586} (see the re-base note at the top of the paper): multiply every SCCR value in this section by \textbf{1.2036} to place it on the current basis. The \emph{reasoning} --- that $N$ dominates and that the strong ``100\% below $1\times$'' form does not survive a favourable $N$ --- is unchanged.
-
-The SCCR is homogeneous of degree 1 in its scale parameters: $\mathrm{SCCR} \propto (\mathrm{fee} \times \mathrm{price}) / (C \times T \times N)$. Two thresholds matter (derived and verified in the independent C implementation):
-\begin{itemize}[nosep]
-  \item The average SCCR crosses 1.0 at $N \approx$ 10{,}300 nodes (or BTC $\approx$ \$366{,}000) --- dated v2.0.0-era reference values (baseline 0.1719 at N=60K)
-  \item The ``100\% of sampled blocks below $1\times$'' claim breaks at $N \approx$ 49{,}200 nodes (or BTC $\approx$ \$76{,}700) --- the highest-fee sampled block (13.75M sats, height 960469) sits at 0.82$\times$ coverage under the old N=60K
-\end{itemize}
-\textbf{Live recompute (2026-08-02 baseline, SCCR $=$ 0.2228 at N=32K):} the average now inverts at $N \approx$ 7{,}130 nodes or BTC $\approx$ \$283{,}000; the ``100\% below $1\times$'' break on the dated capture is unchanged at $N \approx$ 49{,}200. Both thresholds are reported; model-spec v2.1.1 retains the v2.0.0-era values (10.3K / \$366K).
-
-\textbf{The node census --- a primary-source lower-bound census ($\geq$32{,}000 known addresses via Bitcoin Core \texttt{getnodeaddresses}), not a full enumeration.} We replaced the 60K assumption with data from a live Bitcoin Core node: a \textbf{\texttt{getnodeaddresses} RPC query} returned \textbf{32{,}000 known addresses} --- the RPC maximum, meaning the node's address manager is saturated at the cap and the true reachable set is \emph{at least} 32K. At census time the node also reported 8 live outbound P2P connections (2026-08-02), small relative to the 32K known-address lower bound. \textbf{We do not call this a complete census}: 32K is an artifact of the RPC cap, not a measured enumeration, and independent estimates span $\sim$10K--100K. The paper therefore reports the ratio as a \textbf{range across the true-N band}, with 32K as the best-available lower-bound estimate.
-
-\textbf{Consequence of the real N=32{,}000 (recomputed, dated 156-block capture):}
-\begin{center}
-\begin{tabular}{lcc}
-\toprule
-Metric & At N=60K (old assumption) & At N=32K (primary-source lower-bound census) \\
-\midrule
-Average SCCR (dimensionless) & 0.156--0.172 & \textbf{$\sim$0.293} \\
-Max per-block ratio (dimensionless) & 0.820 & \textbf{1.537} \\
-Blocks below $1\times$ & 100.0\% & \textbf{98.7\%} (154/156) \\
-\bottomrule
-\end{tabular}
-\end{center}
-\textbf{This is a substantive finding, not a cosmetic one.} With a defensible node count, fees cover \emph{more} of the modeled storage cost than the 60K assumption implied ($\sim$29\% vs $\sim$17\%), and a handful of high-fee blocks now \emph{exceed} $1\times$ coverage. The direction of the headline is unchanged --- most blocks are still below $1\times$ --- but the strong form (``100\% below $1\times$'') does \textbf{not} survive the primary-source lower-bound census on the dated capture. \textbf{The defensible claim:} $\sim$22--29\% average coverage at N=32K, $\sim$98.7--100\% of sampled blocks below $1\times$, and $\sim$0.07--0.71 average across the true-N band (10K--100K). ($1\times$ remains a descriptive calibration point, not a normative target --- \S\ref{sec:1}.)
-
-\textbf{Joint Monte Carlo on the headline} (\texttt{research/sccr\_monte\_carlo.py}, 10{,}000 samples, $N \sim \mathrm{Tri}(10K,150K,\text{mode }60K)$, $C \sim \mathrm{Tri}(\$500,\$2000,\text{mode }\$925)$, $T \sim \mathrm{Tri}(5,30,\text{mode }10)$, $P \sim \mathrm{Tri}(\$30K,\$120K,\text{mode }\$62.9K)$):
-\begin{center}
-\begin{tabular}{lc}
-\toprule
-Quantile & SCCR (dimensionless) \\
-\midrule
-P5 & 0.034 \\
-P25 & 0.062 \\
-P50 & 0.099 \\
-P75 & 0.163 \\
-P95 & 0.338 \\
-Share below $1\times$ & \textbf{99.8\%} \\
-\bottomrule
-\end{tabular}
-\end{center}
-The median is below the deterministic point estimate because the node-count distribution's right tail (median N $\approx$ 86K) dominates. The result is robust in distribution.
-
-\textbf{Current-N-band Monte Carlo} (\texttt{research/sccr\_monte\_carlo\_range.py}, 10{,}000 draws, $N \sim \mathrm{Tri}(10K,100K,\text{mode }32K)$ --- the paper's stated uncertainty band with the census as mode; $C \sim \mathrm{Tri}(\$600,\$1400,\text{mode }\$925)$, $T \sim \mathrm{Tri}(5,15,\text{mode }10)$, $P \sim \mathrm{Tri}(\$30K,\$120K,\text{mode }\$63{,}018)$; anchored at the live baseline and cross-checked against the frozen capture):
-\begin{center}
-\begin{tabular}{lc}
-\toprule
-Quantile & SCCR (dimensionless, live anchor) \\
-\midrule
-P5 & 0.071 \\
-P25 & 0.117 \\
-P50 & 0.173 \\
-P75 & 0.260 \\
-P95 & 0.467 \\
-Share below $1\times$ & \textbf{99.9\%} \\
-\bottomrule
-\end{tabular}
-\end{center}
-The current-band median (0.17) sits near the N=32K point estimates (0.22--0.29), and the P5--P95 interval (0.07--0.47) brackets the deterministic N-band range ($\sim$0.07--0.71): the confidence interval and the range are two views of the same N-driven uncertainty. The old-N-band result above (99.8\% below $1\times$) remains as the historical conservative check.
+\subsection{The knife-edge, inverted}\label{sec:5.4}
+At the frozen fee level, average SCCR-A falls to $1\times$ only if the true validating population exceeds \textbf{$N\approx77{,}000$} ($\sim$2.9$\times$ the measured floor) or true node cost exceeds \textbf{$C\approx\$2{,}679$/yr}. These are break-even arithmetic, not measurements: the true population is unobservable above the floor, and independent reachable estimates ($\sim$10K--100K) straddle the break-even. The 32{,}000 figure from \texttt{getnodeaddresses} was an address-manager \emph{address} sample at the request ceiling, never a node count; the measured reachable count is 26{,}586. \textbf{Defensible claim:} fees cover $\sim$290\% of annual allocated cost at the measured floor (SCCR-A $=2.8965$, 11.0\% below $1\times$), an upper bound whose average survives unless the unobservables are $\sim$2.9$\times$ their modeled values --- which this paper can neither rule in nor out. ($1\times$ is descriptive, not normative.)
 
 \subsection{The Bandwidth Leg (v1 analytical bound)}\label{sec:5.5}
-*(Added 2026-08-04.)* The storage leg prices \emph{stored} bytes; the bandwidth leg prices the \textbf{marginal propagation} of those bytes: every full node --- pruned or archival --- must download every byte of every block. Quantities live in \texttt{model-spec.json} v2.1.0 (\texttt{cost\_per\_gb} input; derived \texttt{bw\_GB\_yr}, \texttt{bw\_cost\_per\_year\_node}, \texttt{bw\_cost\_per\_year\_net}, \texttt{bw\_insc\_incr\_node}); the formula is \textbf{$B \times$ replication $\times$ \$/GB}:
+*(Added 2026-08-04.)* The storage leg prices \emph{stored} bytes; the bandwidth leg prices the \textbf{marginal propagation} of those bytes: every full node --- pruned or archival --- must download every byte of every block. Quantities live in \texttt{model-spec.json} (\texttt{cost\_per\_gb} input; derived \texttt{bw\_GB\_yr}, \texttt{bw\_cost\_per\_year\_node}, \texttt{bw\_cost\_per\_year\_net}, \texttt{bw\_insc\_incr\_node}); the formula is \textbf{$B \times$ replication $\times$ \$/GB}:
 
 \begin{center}
 \begin{tabular}{lcl}
@@ -300,13 +178,13 @@ Quantity & Value & Meaning \\
 \texttt{bw\_GB\_yr} = $B_{\mathrm{all,yr}}$/1e9 & \textbf{78.894 GB/yr} & full-chain bytes each node downloads \\
 \texttt{cost\_per\_gb} (input) & \textbf{\$0.05/GB} & retail bandwidth proxy (AWS egress $\sim$\$0.09/GB, Hetzner $\sim$\$0.011/GB --- mid-range) \\
 \texttt{bw\_cost\_per\_year\_node} & \textbf{\$3.94/yr per node} & marginal full-chain propagation, one node \\
-\texttt{bw\_cost\_per\_year\_net} & \textbf{$\sim$\$126K/yr} & $\times$ $N=32$K lower-bound census \\
+\texttt{bw\_cost\_per\_year\_net} & \textbf{$\sim$\$104.9K/yr} & $\times$ $N=26{,}586$ measured floor \\
 \texttt{bw\_insc\_incr\_node} & \textbf{\$0.024/yr per node} & inscription-incremental share (480 MB/yr $\times$ \$0.05/GB) --- reconciles the earlier ``$\sim$\$0.02/yr'' \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Honest framing:} this is an \textbf{analytical bound, not a measurement.} Real node bandwidth bills are overwhelmingly flat-rate (residential/colocation unmetered), so \$/GB is a \emph{marginal economic proxy}, not a typical bill. The full-chain marginal cost is $\sim$\$3.94/yr per node ($\sim$\$126K/yr network at $\geq$32K nodes), and the inscription-incremental slice is $\sim$\$0.024/yr per node --- small in both frames, in the same direction as the pruning analysis verdict (\$0.02--0.05/yr unavoidable per node).
+\textbf{Honest framing:} this is an \textbf{analytical bound, not a measurement.} Real node bandwidth bills are overwhelmingly flat-rate (residential/colocation unmetered), so \$/GB is a \emph{marginal economic proxy}, not a typical bill. The full-chain marginal cost is $\sim$\$3.94/yr per node ($\sim$\$104.9K/yr network at $N=26{,}586$), and the inscription-incremental slice is $\sim$\$0.024/yr per node --- small in both frames, in the same direction as the pruning analysis verdict (\$0.02--0.05/yr unavoidable per node).
 
 \subsection{The Validation Leg (v1 order-of-magnitude survey)}\label{sec:5.6}
 *(Added 2026-08-04; full survey: \texttt{research/validation-cost.md}.)* Validation is the CPU work every node pays for every block since genesis --- PoW-header check (trivial), block rules, and \textbf{signature verification} (the dominant term) --- and it is the only leg strictly unavoidable at any replication scale (storage can be pruned; validation cannot be skipped). The v1 bound, \textbf{order-of-magnitude only} (band $\approx$ 0.5$\times$--5$\times$):
@@ -326,7 +204,7 @@ Network-wide ($N=32$K) & $\sim$\$16K--160K/yr & \\
 \end{tabular}
 \end{center}
 
-\textbf{Falsifiable claim (v1):} \emph{validation cost per full node per year is $<$\$100 --- bounded from above by the entire node budget $C=\$925$/yr, central estimate $\sim$\$1--2/yr.} Falsified by a measured benchmark showing $\geq \sim$200 h/yr steady-state validation CPU, or a hardware census showing validation is a \emph{binding} provisioning constraint. Literature anchored on Tschorsch \& Scheuermann (2016, IEEE COMST), Delgado-Segura et al.\ (2018, UTXO analysis), Bitcoin Core's \texttt{src/bench} suite. \textbf{Verdict:} validation is cheap per block, so cheap per node; its network total ($\sim$\$16K--160K/yr) is $\sim$3 orders of magnitude below the storage leg's modeled network burden --- which is itself the finding, not an assertion.
+\textbf{Falsifiable claim (v1):} \emph{validation cost per full node per year is $<$\$100 --- bounded from above by the entire node budget $C=\$925$/yr, central estimate $\sim$\$1--2/yr.} Falsified by a measured benchmark showing $\geq \sim$200 h/yr steady-state validation CPU, or a hardware census showing validation is a \emph{binding} provisioning constraint. Literature anchored on Tschorsch \& Scheuermann (2016, IEEE COMST), Delgado-Segura et al.\ (2018, UTXO analysis), Bitcoin Core's \texttt{src/bench} suite. \textbf{Verdict:} validation is cheap per block, so cheap per node; its network total ($\sim$\$13K--133K/yr at $N=26{,}586$, derived) is 2--3 orders of magnitude below the modeled annual network node cost ($N\times C\approx\$24.6$M/yr) --- which is itself the finding, not an assertion.
 
 \subsection{The UTXO Leg (v1 measurement)}\label{sec:5.7}
 *(Added 2026-08-04.)* \texttt{getblockstats} $\to$ \texttt{utxo\_size\_inc} --- the net byte delta of the UTXO set after each block --- was already captured by agent-06 but \textbf{dropped at DB write} (no \texttt{block\_stats} column). Fixed end-to-end: column added to \texttt{tools/db/schema.sql}, wired through \texttt{tools/db/init.js} (\texttt{insertBlockStats} + idempotent \texttt{ALTER TABLE} migration), live path in \texttt{tools/data-engineering/spool-consumer.js}, and a backfill (\texttt{tools/db/backfill-block-stats.js}) populated history from spool + raw captures. Measured v1 result (2026-08-04, \texttt{captured-data/bsahi.db}):
@@ -370,26 +248,31 @@ Blocks below $1\times$ & 100\% & \textbf{100\% (unchanged)} \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Why the conclusion survived the correction.} Although the correction increased the estimated SCCR by $\sim10\times$ on a same-capture basis (and $\sim$11.5$\times$ across the as-reported headlines v1.0.0 \textbf{0.0149} $\rightarrow$ v2.0.0 \textbf{0.1719}), every sampled block still remained below the modeled full-cost threshold ($1\times$) under the then-assumed node count (N=60K). At the primary-source lower-bound census N=32K the average rose further to $\sim$0.225 on the 2026-08-02 live re-measure (168 blocks), with $\sim$99\% of sampled blocks still below $1\times$. The magnitude moved by an order of magnitude; the \emph{direction} of the finding did not.
+\textbf{Why the conclusion survived the first correction (historical; superseded by \S6.6).} Although the correction increased the estimated SCCR by $\sim10\times$ on a same-capture basis (and $\sim$11.5$\times$ across the as-reported headlines v1.0.0 \textbf{0.0149} $\rightarrow$ v2.0.0 \textbf{0.1719}), every sampled block still remained below the modeled full-cost threshold ($1\times$) under the then-assumed node count (N=60K). At the primary-source lower-bound census N=32K the average rose further to $\sim$0.225 on the 2026-08-02 live re-measure (168 blocks), with $\sim$99\% of sampled blocks still below $1\times$. The magnitude moved by an order of magnitude; the \emph{direction} of the finding did not.
 
 \subsection{Reconciliation}\label{sec:6.4}
 The two cost models (\texttt{storage-ratio.js} and \texttt{utxo\_cost\_model.py}) disagreed by $16.4\times$ (dimensionless). This decomposed as $164\times$ (dimensionless) denominator gap $\div$ $10\times$ (dimensionless) bug $=$ $16.4\times$. The models measure different quantities (block-average vs.\ marginal-inscription attribution); the gap is documented, not erased. See \texttt{verification\_appendix.md}.
 
 \subsection{Reproducibility}\label{sec:6.5}
-Every quantity in this paper is regenerated from \texttt{research/model-spec.json} (v2.1.1) by three independent implementations (JS, Python, standalone C); no script redefines a model constant, and the full capture log is retained in \texttt{captured-data/bsahi.db}. A frozen input capture and a cross-check script ship in \texttt{research/reproduce/} (see README).
+Every quantity is regenerated from \texttt{research/model-spec.json} (v2.1.3) by three independent implementations (JS, Python, C). On the frozen capture they agree: avg SCCR-A \textbf{2.896450}, min 0.590356, max 12.947532, 17/155 below $1\times$, max per-block difference $5\times10^{-7}$ (2026-12-27). \textbf{External reproduction remains pending (D5).}
+
+\subsection{The v2.1.3 correction: the remaining $\times T$}\label{sec:6.6}
+Even after v2.0.0, $L_{\mathrm{net}} = c_b \times B_{\mathrm{block}} \times T \times N$. But $c_b=C/B_{\mathrm{all,yr}}$ has units USD/byte (the years cancel), so $c_b \times B_{\mathrm{block}}$ is already the annual allocated cost; $\times T$ counted it ten times ($L_{\mathrm{net}}$ \$4{,}675.65 instead of \$467.57; frozen capture 0.2896 instead of \textbf{2.8965}). The first correction treated the remaining $T$ as an intended ``lifetime'' horizon, conflating a decade-liability ratio (which double-counts shared node-years) with annual-allocation coverage. \textbf{What changed is the direction, not only the magnitude:} v2.2.0's $\sim$22--35\% coverage, $\sim$94--100\% below $1\times$, Monte Carlo shares, and the ``three of ten years'' framing are retracted. That the error survived one correction round is reported as a limitation of internal review. Full audit: \texttt{research/audits/SCCR-v2.1.3-AUDIT.md}.
 
 \section{Limitations and Future Work}\label{sec:7}
 \textbf{Limitations:}
 \begin{enumerate}[nosep]
-  \item The node count (a measured reachable-node count of 26{,}586, btcnodes 2026-09-16 --- a \textbf{lower bound}, not a complete enumeration; the $\geq$32K figure is an address-manager \emph{address} sample, not a node count) is the dominant uncertainty. SCCR is inversely proportional to N: at the live baseline the average inverts above $1\times$ only below $\sim$7.1K nodes, and the ``100\% below $1\times$'' claim breaks below $\sim$49K nodes at the dated capture (\S\ref{sec:5.4}).
-  \item \textbf{Node costs are homogeneous --- and bundled.} Hardware/bandwidth/electricity vary by geography and operator; the model treats them as one scalar $C = \$925$/yr. Because $C$ is bundled ($C = C_{\mathrm{storage}} + C_{\mathrm{bandwidth}} + C_{\mathrm{misc}}$, \S\ref{sec:4.1}), the headline ratio is strictly a \textbf{storage-and-hosting coverage ratio}, and the bandwidth-vs-storage decomposition is a documented future refinement (RCIR and BCIR legs).
-  \item 10-year horizon is an assumption; pruning shortens actual retention, permanent storage extends it.
-  \item \textbf{No discounting.} A one-time fee (USD/block) is compared against an undiscounted 10-yr storage-cost sum; discounting the liability at $r=5\%$/yr ($8\%$/yr) reduces the present value by $\sim$27\% (45\%).
-  \item Bandwidth is included in the fixed node cost ($C$) yet marginal bandwidth-propagation cost is excluded from the storage leg (fixed-vs-marginal distinction).
-  \item Marginal vs.\ average attribution changes the per-byte cost by $164\times$ (dimensionless) --- the choice is explicit and documented.
-  \item \textbf{Why storage at all?} The paper does not claim storage is Bitcoin's most important resource --- \textbf{it is simply the first measurable one}. Bandwidth, validation, UTXO, relay, and indexer serving are named research hypotheses with their own metrics (roadmap \S4), none yet measured.
+  \item \textbf{Node count unobservable above its floor.} $N=26{,}586$ measured reachable; SCCR-A $=2.8965$ is an upper bound. Average coverage falls to $1\times$ only above $N\approx77{,}000$ at the frozen fee level (\S\ref{sec:5.4}), but the true population cannot be measured here.
+  \item \textbf{Node costs homogeneous and bundled} ($C=\$925$/yr estimate, not a measured bill); the headline is an allocated operating-cost coverage ratio. Break-even $C\approx\$2{,}679$/yr at the frozen fee level.
+  \item \textbf{Annual allocation is a steady-state benchmark}, not a permanence price; no discounting/cost-trend term arises inside it, and forward-looking permanence claims are not made.
+  \item \textbf{One capture, one fee regime}; SCCR-A moves linearly with fee level and price, which co-move. No regime-averaged value is established.
+  \item Bandwidth is in $C$ yet marginal propagation cost is excluded from the storage leg (bounded in \S\ref{sec:5}.5).
+  \item Marginal vs.\ average attribution differs by $164\times$ --- explicit, not hidden; inscription network scaling withdrawn pending re-derivation (\S\ref{sec:5.2}).
+  \item \textbf{Sensitivity/Monte Carlo pending} regeneration under v2.1.3; no joint-uncertainty interval claimed.
+  \item \textbf{Internal review missed this error class twice} (\S\ref{sec:6}); external reproduction (D5) is not a formality.
+  \item Storage is the first \emph{measurable} resource, not claimed most important.
 \end{enumerate}
-\textbf{Future work (the resource-pricing program; statuses updated 2026-08-04):} UTXO leg --- v1 DONE (measurement: \texttt{utxo\_size\_inc} persisted end-to-end, \S\ref{sec:5}.7; $\sim$29.9 KB/block avg, 165 backfilled heights); remaining: \$/byte pricing of the UTXO delta. Bandwidth leg --- v1 DONE (analytical bound: model-spec v2.1.0, \$3.94/yr per node marginal propagation, \S\ref{sec:5}.5); remaining: measured per-node bills. Validation leg --- v1 STARTED (OOM survey, \texttt{validation-cost.md}, <\$100/yr/node central \$1--2/yr, \S\ref{sec:5}.6); remaining: pinned Core benchmark + hardware census. Node distribution (\texttt{node\_geo}, 224 rows); BIP-110 pre/post measurement protocol if ever signaled; v3.0 economic-dynamics program (companion \texttt{future-directions-v3.md}, agenda summary \S\ref{sec:10}).
+\textbf{Future work:} sensitivity/Monte Carlo regeneration under v2.1.3 (in progress); UTXO \$/byte pricing; measured bandwidth bills; pinned validation benchmark; node-distribution measurement; v3.0 dynamics companion (outputs predate v2.1.3, \S\ref{sec:10}).
 
 \subsection{What would falsify this framework?}\label{sec:7.1}
 \textit{(Added 2026-08-03, post-advisor review --- see
@@ -407,19 +290,19 @@ protocol can end in exactly two ways, and they are categorically different:
 \begin{itemize}[nosep]
   \item \textbf{``Failed to reproduce''} --- an independent party following the
   published protocol from a clean clone gets a materially different number: not
-  the published avg 0.2186, not the 0.07--0.71 band, or a per-block mismatch
+  the published avg SCCR-A 2.8965 on the frozen capture, or a per-block mismatch
   that cannot be reconciled. This is a \textbf{genuine falsification of the
   measurement}: the number is not trustworthy as stated, and the paper's
   headline falls until the discrepancy is reconciled. This is the only
   external-outcome class that blocks submission (falsifier 1 below; D5).
   \item \textbf{``Reproduced the number, disagrees with
   framing/assumptions''} --- an independent party runs the protocol, confirms
-  the arithmetic (avg 0.2186, the band, the below-$1\times$ share), but
-  disputes a modeling choice: the $C = \$925$/yr bundling, the $T=10$ horizon,
+  the arithmetic (avg SCCR-A 2.8965, 17/155 below $1\times$), but
+  disputes a modeling choice: the $C = \$925$/yr bundling, the annual-allocation definition,
   storage-as-the-first-resource priority, or whether an unpriced-but-avoidable
   cost is an externality at all. This is \textbf{NOT a falsification}. It is
   honest scientific disagreement about documented assumptions --- the paper
-  states these choices as assumptions (\S7, items 1--7) and anticipates exactly
+  states these choices as assumptions (\S7, items 1--9) and anticipates exactly
   this class of challenge. It is folded into future revisions the way the Liu
   et al.\ (2021) prior work was reconciled (\S\ref{sec:8.2}): acknowledged,
   engaged, absorbed into the next version. The measurement stands.
@@ -431,19 +314,19 @@ $\rightarrow$ \texttt{research/community-feedback.md}) and addressed in the
 next revision, while the reproduced number stands. A failed reproduction is a
 claim about the number itself and is handled under falsifier 1.
 
-\textbf{Falsifiers of the SCCR measurement:}
+\textbf{Falsifiers of the SCCR-A measurement:}
 \begin{enumerate}[nosep]
-  \item \textbf{Independent implementations cannot reproduce the ratio.} The framework ships a frozen capture plus three independent implementations (JS/Python/C, verified agreeing per-block). If an uninvolved party running the protocol on the same inputs cannot reproduce SCCR $\approx$ 0.22 (or the discrepancy cannot be reconciled), the measurement is not trustworthy and the paper's headline falls. This is the external-reproduction critical path (\texttt{research/reproduce/external-reproduction.md}).
-  \item \textbf{A better storage-cost model reverses the conclusion.} The denominator ($C \cdot T \cdot N / R_{\mathrm{blocks}}$) rests on a homogeneous node-cost model, an assumed $T=10$ horizon, and the measured reachable-node count (26{,}586; a floor). If a defensible refinement --- measured pruned-vs-archival retention, regional cost heterogeneity, or corrected discounting --- moves the banded result ($\sim$22--29\% coverage, most blocks below $1\times$) to a qualitatively different conclusion, the paper's central claim is falsified in its current form.
-  \item \textbf{Fees consistently exceed modeled long-term costs.} If sustained fee regimes (or re-measured 2017--2024 fee-peak years) show fees \emph{covering} modeled costs in a stationary way, the partial-internalization reading collapses into ``the market internalizes storage when it matters'' --- a different result, and the banded headline (\S\ref{sec:5}) would be wrong.
+  \item \textbf{Independent implementations cannot reproduce the ratio} (SCCR-A $\approx2.8965$, 17/155 below $1\times$, on the frozen capture). Headline falls; D5 critical path --- live, given \S\ref{sec:6}'s history.
+  \item \textbf{The unobservables are past break-even:} a defensible census/cost measurement above $N\approx77{,}000$ or $C\approx\$2{,}679$/yr at comparable fee levels falsifies the coverage reading. This paper cannot rule it out.
+  \item \textbf{The fee regime does not persist:} a regime-averaged SCCR-A at or below $1\times$ falsifies generalizing from this capture.
 \end{enumerate}
 
 \textbf{Falsifiers of the framework (the RIR family and the ``no single resource market'' thesis):}
 \begin{enumerate}[nosep]
   \setcounter{enumi}{3}
   \item \textbf{Resource-cost attribution is shown economically inappropriate.} If the planned attribute-pricing regression (companion \texttt{future-directions-v3.md} \S2 Q2) shows the single fee price carries \emph{no} persistence signal, then per-resource internalization ratios are category errors, not measurements --- the RIR family premise fails even though SCCR-as-computed may stand.
-  \item \textbf{The pruned-vs-archival census shows the storage burden is avoidable at scale.} The $T=10$ replicated-storage denominator assumes archival retention across the network. A measured pruning distribution showing most nodes avoid most of the burden (companion note \texttt{archival-vs-pruned-note.md}) would reframe SCCR as an upper bound on an avoidable cost --- a genuine falsification of the externality reading, though not of the measurement.
-  \item \textbf{Measured response functions close the dynamic loop at or above $1\times$.} If node-entry/exit and fee-demand response functions (companion \texttt{future-directions-v3.md} \S2 Q1) are measured and exhibit a stable fixed point at or above $1\times$, the persistent-partial-internalization equilibrium hypothesis is falsified.
+  \item \textbf{The pruned-vs-archival census shows the storage burden is avoidable at scale.} The annual-allocation denominator charges every counted node the full bundled $C$ regardless of retention. A measured pruning distribution showing most nodes avoid most of the burden (companion note \texttt{archival-vs-pruned-note.md}) would reframe SCCR as an upper bound on an avoidable cost --- a genuine falsification of the externality reading, though not of the measurement.
+  \item \textbf{Measured response functions close the dynamic loop at or above $1\times$.} If node-entry/exit and fee-demand response functions (companion \texttt{future-directions-v3.md} \S2 Q1) are measured and exhibit a stable fixed point, the open-equilibrium framing is falsified in whichever direction it lies relative to $1\times$.
 \end{enumerate}
 
 We do not believe any of these falsifiers currently obtain; we list them so the
@@ -464,7 +347,7 @@ paper therefore belongs to exactly one of two categories, stated here in advance
 assumption's current value, not by who makes it:
 \begin{itemize}[nosep]
   \item \textbf{If a critic simply asserts a different value or a different
-  modeling choice} (T = 20, marginal attribution, ``validation matters more'')
+  modeling choice} (marginal attribution, a decade-liability definition, ``validation matters more'')
   --- there is no evidence the current value is wrong. That is \textbf{Type C
   territory: recorded as feedback} (community-feedback triage,
   \texttt{research/community-review-plan.md} \S4), engaged in the next revision,
@@ -500,15 +383,15 @@ reconciled.
 \toprule
 \textbf{\#} & \textbf{Assumption} & \textbf{Type} & \textbf{Why it's that type} & \textbf{What would reclassify or falsify it}\\
 \midrule
-1 & Storage horizon $T = 10$ yr & \textbf{C} & A selection within a defensible range (pruning shortens retention, permanent storage extends it, \S7 item 3); sensitivity disclosed (\S\ref{sec:5.3}: $T=5/10/15 \rightarrow 0.446/0.223/0.149$), direction robust & A measured network-wide retention distribution showing effective retention is an order of magnitude shorter --- reframes the externality reading (falsifier 5); does not make $T=10$ an error\\
-2 & Replication factor $N = 32$K & \textbf{M} & An empirical bound from the primary-source census (addrman cap at 32{,}000 known addresses), explicitly \emph{not} a complete enumeration (\S\ref{sec:5.4}); true set estimated 10K--100K; SCCR $\propto 1/N$ & A defensible complete census showing the true reachable set differs materially from 32K in a direction that moves the $\sim$0.07--0.71 band; the ``$\sim$99--100\% below $1\times$'' claim already breaks at $N \approx 49$K (\S\ref{sec:5.4})\\
+1 & Annual-allocation definition (T does not enter) & \textbf{C} & Definitional choice, explicit in \S\ref{sec:4.1}/\S6.6; decade ratio is a different quantity & Showing the allocation double-counts/omits a cost class on its own terms\\
+2 & Replication factor $N=26{,}586$ & \textbf{M} & Measured reachable floor; SCCR-A inverse-linear in $N$, headline is an upper bound & Census above $\approx$77{,}000 at frozen fee levels falsifies coverage reading\\
 3 & \textbf{C bundling} ($C = C_{\mathrm{storage}} + C_{\mathrm{bandwidth}} + C_{\mathrm{misc}}$) & \textbf{M (leaning --- the blurry case)} & Bundling is presented as a simplification (Type C-like), but it embeds an implicit empirical claim that the components are as measured --- and the component sum is bandwidth-dominated (600 + 166.67 + 157.68, \S\ref{sec:4.1}), so the \emph{storage} reading of the headline is fragile if the decomposition is wrong & A measured node-cost decomposition (operator surveys, hosting bills) showing the storage share is materially different, or a double-counted component --- reframes the headline from ``storage-and-hosting coverage'' (\S\ref{sec:4.1}) and re-bands the ratio\\
 4 & Average block size $B_{\mathrm{block}} = 1.5$MB & \textbf{M (narrow surface)} & An empirical quantity from the fee-history capture --- but \S\ref{sec:5.3} shows SCCR is invariant to $B$ ($B$ cancels), so a wrong value changes the per-byte presentation ($c_b$), not the headline ratio & A material mis-statement of the capture (wrong byte basis in the fee history) propagating through $c_b(t)$; a data-quality flag, not headline-moving under the current spec\\
 5 & \textbf{``Fees paid'' definition} ($\mathrm{fee\_USD} = \mathrm{avgFees} \times \mathrm{USD/BTC}$; subsidy excluded, \S\ref{sec:4.1}) & \textbf{M} & The numerator is a measurement from the live capture (mempool.space 24h block-fee history); the definition is explicit but the value is empirical & A reproduction mismatch on the fee side, a corrected capture, or evidence the conversion/attribution is wrong --- direct falsifier 1/3 territory: the number falls until reconciled\\
 6 & \textbf{Storage-first sequencing} & \textbf{C} & A program ordering, explicitly ``the first measurable one,'' not ``the most important'' (\S7 item 7) & Only evidence that storage is \emph{not} reproducibly measurable (falsifier 1) touches it; asserting validation/UTXO is more important is feedback, not falsification\\
 7 & \textbf{Average-vs-marginal attribution} & \textbf{C} & A documented choice (the $164\times$ denominator gap is disclosed; both branches reported, \S\ref{sec:4.2}); average answers the accounting question, marginal the optimization question & Showing the marginal object is the only economically correct one for the externality claim --- the paper reports both, so this is engagement, not error\\
 8 & \textbf{Homogeneous node cost structure} & \textbf{C (with an empirical seam)} & The single-scalar structure is a deliberate simplification, documented (\S7 item 2); heterogeneity is a refinement direction, not an error & The \emph{value inside} the structure ($C = \$925$/yr) is empirical --- a defensible regional refinement that moves the band is already named falsifier 2; the structural choice itself is not falsifiable by asserting heterogeneity\\
-9 & \textbf{No discounting; constant cost} & \textbf{C} & A documented choice with disclosed sensitivity (\S7 item 4): discounting at $r=5\%/8\%$ cuts the liability's present value by $\sim$27\%/45\%, moving the average up ($\sim$0.30--0.53 at $N=32$K) --- still below the $1\times$ average threshold; the majority-below-$1\times$ direction is robust & A corrected treatment that flips the headline's direction --- none identified under the disclosed sensitivity; a critic asserting discounting records feedback, not falsification\\
+9 & \textbf{No discounting/cost-trend term} & \textbf{C} & Same-year allocation; no intertemporal term arises inside SCCR-A & An intertemporal model is a companion quantity, not a correction\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -549,7 +432,7 @@ Following standard environmental-economics usage (Pigou, 1920; Coase, 1960), a \
 \subsection{The efficient-markets objection (named rebuttal)}\label{sec:8.3}
 \textbf{Objection:} if block space is priced at the margin by a market that clears, then marginal cost is internalized by definition --- the fee IS the price, so there is no externality to measure.
 
-\textbf{Rebuttal:} this conflates two different horizons. The fee market prices \emph{inclusion in the next block} --- a static, congestion-clearing price with a $\sim$10-min horizon. The storage cost the SCCR measures is a \emph{recurring} cost over an indefinite horizon (the data persists in every full node's history). A market can clear for the short-horizon good (block space now) while not pricing the long-horizon good (permanent replicated storage). The paper's measurement question is precisely whether the one-time congestion price also covers the recurring storage cost; \S\ref{sec:5} shows the empirical answer (banded $\sim$22--29\% coverage at N=32K). The efficient-markets framing is therefore not contradicted --- it is \emph{scoped}: it describes the short-horizon market, and the paper measures the long-horizon gap.
+\textbf{Rebuttal:} this conflates two different horizons. The fee market prices \emph{inclusion in the next block} --- a static, congestion-clearing price with a $\sim$10-min horizon. The storage cost the SCCR measures is a \emph{recurring} cost over an indefinite horizon (the data persists in every full node's history). A market can clear for the short-horizon good (block space now) while not pricing the long-horizon good (permanent replicated storage). The paper's measurement question is precisely whether the one-time congestion price also covers the recurring storage cost; \S\ref{sec:5} shows the empirical answer (SCCR-A $=2.8965$ on the frozen capture --- coverage, not a gap, as an upper bound). The efficient-markets framing is therefore not contradicted --- it is \emph{scoped}: it describes the short-horizon market, and the paper measures the long-horizon quantity, whichever side of $1\times$ it lands on.
 
 \textbf{Designer-intent corroboration (primary sources).} The scoped reading is not a reinterpretation --- it matches the system's own design intent. The whitepaper defines the fee solely as an incentive to create blocks: \emph{``If the output value of a transaction is less than its input value, the difference is a transaction fee that is added to the incentive value of the block''} (\S6), and storage is explicitly designed \emph{around}, not priced: the 80-byte block-header estimate (\emph{``80 bytes $*$ 6 $*$ 24 $*$ 365 $=$ 4.2MB per year''}) is dismissed with \emph{``storage should not be a problem''} (\S7) --- a claim about block headers kept in memory for SPV, not full-chain replication, which is precisely the storage this paper measures. When Satoshi later moved to protect disk space, he used quantity control, not price: the block-size threshold should be kept \emph{``lower as a circuit breaker''}, explicitly to \emph{``limit the amount of wasted disk space in that event''} (BitcoinTalk post 441, Sep 2010), and the cap was designed to be raised by a block-height trigger, \emph{``if (blocknumber $>$ 115000) maxblocksize $=$ largerlimit''} (post 485, Oct 2010). The efficient-markets objection therefore fails on the designer's own terms: the single price was specified as an inclusion incentive; storage was handled --- where it was handled at all --- by quantity controls, never by price. (Full verification, exact sources, the apocryphal-quote flag, and a falsifiable-claims table derived from these primary texts: companion note \texttt{research/satoshi-primary-source-note.md}; the ``node equilibrium self-corrects'' claim maps to roadmap Q1.)
 
@@ -557,28 +440,10 @@ Following standard environmental-economics usage (Pigou, 1920; Coase, 1960), a \
 This paper's primary name for the metric is \textbf{Storage Cost Coverage Ratio (SCCR)} --- a fee-to-modeled-cost comparison, \emph{not} a coverage ratio in the insurance/solvency sense. The broader economics family generalizes it: \textbf{Cost Internalization Ratio} is the family name for ``the share of a long-lived resource cost internalized by the one-time fee,'' of which SCCR (storage) is the first measured member (Metric \#1 of the RIR family; companion \texttt{future-directions-v3.md} \S2 Q3). We use SCCR / Storage Cost Coverage Ratio as the established name throughout; Cost Internalization Ratio appears here once to locate the family.
 
 \section{Conclusion}\label{sec:9}
-Whether the fee market internalizes long-lived resource costs is an \textbf{open empirical question}, and this paper contributes the first reproducible measurement using a \textbf{measured reachable-node count of 26{,}586} (btcnodes, 2026-09-16; the address-manager sample of $\geq$32K refers to gossiped \emph{addresses}, not nodes): a storage-cost-internalization ratio of \textbf{$\sim$0.22--0.29 at N=32K} (167--156 blocks, dated captures; \textbf{$\sim$0.27--0.35 re-based to N=26{,}586}), with \textbf{$\sim$98.7--100\% of sampled blocks below the $1\times$ threshold} at that node count. Because the replication factor $N$ is the dominant input and is only bounded ($\geq$32K; independent estimates 10K--100K), the honest headline is a \textbf{range}: fees currently cover roughly \textbf{7\% to 71\%} of the modeled 10-year replicated storage cost depending on the true node count, with the \emph{direction} (most blocks below $1\times$ under any $N \geq \sim$32K census) robust to every correction made in this paper's review. \textbf{Status:} external reproduction is pending (D5, the only submission blocker); every figure is stated to the precision the current evidence licenses, and the N-band range carries the dominant uncertainty.
+The fee market solves block-space allocation well. Whether it internalizes long-lived resource costs remains open, and the corrected measurement narrows it without settling it: on the frozen 155-block capture under model-spec v2.1.3, fees cover $\sim$290\% of annual allocated node cost at the measured reachable-node floor (SCCR-A $=2.8965$, $L_{\mathrm{net}}=\$467.57$/block, 11.0\% of blocks below $1\times$). The previous opposite headline was a $\times T$ artifact and is retracted (\S6.6). The corrected figure is an upper bound with named fragility (break-evens $N\approx77{,}000$, $C\approx\$2{,}679$/yr at the capture fee level); sensitivity regeneration and external reproduction (D5) are pending. What survives both corrections is the framework: a reproducible, falsifiable ratio with explicit break-evens and stated conditions under which its headline falls.
 
 \section{Future Directions (v3.0) --- the agenda, in a companion}\label{sec:10}
-The paper's measurement question is answered in \S\ref{sec:5}; its falsifiers are \S\ref{sec:7.1}. The program's forward agenda --- the v3.0 economic-dynamics questions, their first answers, and the cross-chain generalization --- \textbf{deliberately lives outside this core paper} in the companion \texttt{research/future-directions-v3.md} (plan-of-record: \texttt{roadmap.md} \S8/\S9/\S11). This keeps the paper a \emph{measurement}, not a research-program pitch. The eight v3.0 questions (headline model output at the live baseline, SCCR $=$ 0.2228 at N=32K, T=10, C=\$925/yr):
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{cll}
-\toprule
-\# & Question & Headline model output (live baseline) \\
-\midrule
-1 & Storage horizon: SCCR at $T = 5, 10, 20, 30, 50$ yr & 0.446 / 0.223 / 0.111 / 0.074 / 0.045 (inverse-linear) \\
-2 & Storage $10\times$ cheaper: $C = \$92.5$/yr & SCCR $=$ 2.228 --- the gap flips sign \\
-3 & BTC $= \$500{,}000$ & SCCR $=$ 1.768; average crosses $1\times$ at $\sim$\$283K \\
-4 & Fees sustained at 100 sat/vB for 5 yr & SCCR $\approx$ 11.2 (22.4 at $T{=}5$); crosses $1\times$ at $\sim$9 sat/vB \\
-5 & Lightning moves 90\% of payments off-chain & Two-sided; net effect open \\
-6 & Nodes double / triple: $N = 32K \to 64K \to 128K$ & 0.223 $\to$ 0.111 $\to$ 0.056 (inverse-linear) \\
-7 & Can SCCR reach 1 without protocol changes? & Historically yes: above $1\times$ in 2017--2024 fee-peak years \\
-8 & What is the equilibrium? & \textbf{Open.} The model measures a ratio; it does not close the loop \\
-\bottomrule
-\end{tabular}
-\end{center}
-\textbf{Open-question honesty.} Nothing in this section claims the fee market \emph{will} internalize these costs, nor that it \emph{should}. The claim is narrower: the question is now well-posed, the drivers are identified, and each driver's lever on the ratio is measured.
+The v3.0 agenda lives in \texttt{research/future-directions-v3.md}. \textbf{Status warning:} its model outputs were computed under the superseded v2.1.1 formula, are not restated here, and must be recomputed under v2.1.3 before citation. The questions --- equilibrium dynamics, attribute pricing, the RIR family, price-only internalization, long-horizon scenarios, cross-chain methodology --- remain the agenda.
 
 \begin{thebibliography}{9}
 \bibitem{pigou1920} Pigou, A.~C. \emph{The Economics of Welfare}. Macmillan, 1920.
