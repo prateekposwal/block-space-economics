@@ -1,39 +1,39 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T11:57:23.955Z",
+  "generated_at": "2026-12-28T12:27:47.407Z",
   "freshness_min": 0,
-  "payload_ts": "2026-12-28T11:57:13.500Z",
-  "fees_ts": "2026-12-28T11:57:13.500Z",
-  "price_ts": "2026-12-28T11:57:15.269Z",
-  "height_ts": "2026-12-28T11:57:17.412Z",
-  "mempool_ts": "2026-12-28T11:57:23.211Z",
-  "lightning_ts": "2026-12-28T11:57:23.953Z",
+  "payload_ts": "2026-12-28T12:27:36.937Z",
+  "fees_ts": "2026-12-28T12:27:36.937Z",
+  "price_ts": "2026-12-28T12:27:37.658Z",
+  "height_ts": "2026-12-28T12:27:40.944Z",
+  "mempool_ts": "2026-12-28T12:27:46.681Z",
+  "lightning_ts": "2026-12-28T12:27:47.405Z",
   "fees": {
-    "fastestFee": 2,
+    "fastestFee": 1,
     "halfHourFee": 1,
     "hourFee": 1,
     "economyFee": 1,
     "minimumFee": 1
   },
-  "btc_price": 48212,
-  "block_height": 981997,
-  "mempool_tx": 146976,
+  "btc_price": 48104,
+  "block_height": 981999,
+  "mempool_tx": 145279,
   "lightning": {
     "latest": {
       "id": 136216,
       "added": "2026-12-28T00:00:00.000Z",
-      "channel_count": 25122,
+      "channel_count": 25120,
       "node_count": 13654,
-      "total_capacity": 297149789166,
+      "total_capacity": 297142789166,
       "tor_nodes": 7579,
       "clearnet_nodes": 2714,
       "unannounced_nodes": 2007,
-      "avg_capacity": 11828270,
-      "avg_fee_rate": 812,
-      "avg_base_fee_mtokens": 889,
+      "avg_capacity": 11828933,
+      "avg_fee_rate": 811,
+      "avg_base_fee_mtokens": 890,
       "med_capacity": 2688000,
       "med_fee_rate": 100,
-      "med_base_fee_mtokens": 215,
+      "med_base_fee_mtokens": 235,
       "clearnet_tor_nodes": 1354
     },
     "previous": {
@@ -72,8 +72,8 @@
     }
   ],
   "alerts": [
-    "🛡 SPOOL: stale sources: bip110_signal,block_interval",
-    "🛡 CAPTURE: failure ratio 39% (last 24h) > 20%"
+    "⏳ STALE data/inbound_census.json — 36.8h old (max 6h; inbound census (hourly collector))",
+    "⏳ STALE data/addrman_churn.json — 36.8h old (max 30h; addrman churn (12-h collector))"
   ],
   "history": [
     {
@@ -175,6 +175,10 @@
     {
       "date": "2026-12-28",
       "fastestFee": 1
+    },
+    {
+      "date": "2026-12-28",
+      "fastestFee": 0
     },
     {
       "date": "2026-12-28",
