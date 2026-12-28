@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:39:55.383Z",
+  "generated_at": "2026-12-28T23:09:56.087Z",
   "host": "bitcoinsahi.com",
   "status": "DEGRADED",
   "checks": [
@@ -7,15 +7,15 @@
       "route": "/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 523,
-      "bytes": 41103,
+      "ttfbMs": 955,
+      "bytes": 41919,
       "ok": true
     },
     {
       "route": "/live",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 505,
+      "ttfbMs": 1309,
       "bytes": 75603,
       "ok": true
     },
@@ -23,31 +23,31 @@
       "route": "/capacity",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 493,
-      "bytes": 39397,
+      "ttfbMs": 1389,
+      "bytes": 40701,
       "ok": true
     },
     {
       "route": "/learn",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 576,
-      "bytes": 64456,
+      "ttfbMs": 950,
+      "bytes": 65285,
       "ok": true
     },
     {
       "route": "/fork-tracker",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 460,
-      "bytes": 38987,
+      "ttfbMs": 939,
+      "bytes": 39058,
       "ok": true
     },
     {
       "route": "/feed.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 462,
+      "ttfbMs": 889,
       "bytes": 509,
       "ok": true
     },
@@ -55,23 +55,23 @@
       "route": "/data/snapshot.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 450,
-      "bytes": 3815,
+      "ttfbMs": 1715,
+      "bytes": 3743,
       "ok": true
     },
     {
       "route": "/data/ops-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 452,
-      "bytes": 699,
+      "ttfbMs": 885,
+      "bytes": 641,
       "ok": true
     },
     {
       "route": "/data/site-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 457,
+      "ttfbMs": 887,
       "bytes": 3462,
       "ok": true
     },
@@ -79,7 +79,7 @@
       "route": "/api/v1/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 479,
+      "ttfbMs": 884,
       "bytes": 4141,
       "ok": true
     },
@@ -87,7 +87,7 @@
       "route": "/robots.txt",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 463,
+      "ttfbMs": 884,
       "bytes": 469,
       "ok": true
     },
@@ -95,7 +95,7 @@
       "route": "/sitemap.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 455,
+      "ttfbMs": 892,
       "bytes": 5918,
       "ok": true
     }
@@ -106,7 +106,7 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 47.1,
+      "ageHours": 47.6,
       "ok": false
     },
     {
@@ -120,35 +120,35 @@
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 47.1,
+      "ageHours": 47.6,
       "ok": false
     },
     {
       "file": "data/seed_census.json",
       "why": "DNS-seed census (12-h collector)",
       "maxHours": 30,
-      "ageHours": 10.1,
+      "ageHours": 10.6,
       "ok": true
     },
     {
       "file": "data/node_census_series.json",
       "why": "reachable-node crawl / canonical N (daily)",
       "maxHours": 48,
-      "ageHours": 3.2,
+      "ageHours": 3.7,
       "ok": true
     },
     {
       "file": "data/mining_concentration.json",
       "why": "mining concentration (daily)",
       "maxHours": 48,
-      "ageHours": 3.2,
+      "ageHours": 3.7,
       "ok": true
     },
     {
       "file": "data/sccr.json",
       "why": "SCCR reading (daily / cloud tier)",
       "maxHours": 48,
-      "ageHours": 2.1,
+      "ageHours": 2.6,
       "ok": true
     }
   ],
@@ -157,14 +157,14 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 47.1,
+      "ageHours": 47.6,
       "ok": false
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 47.1,
+      "ageHours": 47.6,
       "ok": false
     }
   ]
