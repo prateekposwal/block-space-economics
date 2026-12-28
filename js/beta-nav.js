@@ -5,7 +5,7 @@
  *
  * Read-only UI consumer of the public beta roster — never redirects, never
  * calls BSAHIGate.guard(), never removes the key (except on explicit Sign out).
- * Degrades gracefully: roster outage → chip from key-presence + email prefix.
+ * Degrades gracefully: roster outage → chip from key-presence alone.
  *
  * Mirrors js/beta-gate.js verifyKeyStatic() so it works standalone on pages
  * that do NOT load the gate.
@@ -26,29 +26,39 @@
     try { global.localStorage.removeItem(KEY_NAME); } catch (e) {}
   }
 
-  /* decodeKey(key) → { email, spot } | null */
-  function decodeKey(key) {
-    try {
-      var decoded = atob(String(key || '').replace(/-/g, '+').replace(/_/g, '/'));
-      var parts = decoded.split('|');
-      if (parts.length !== 3 || parts[2] !== 'bsahi-beta') return null;
-      return { email: parts[0], spot: parts[1] };
-    } catch (e) { return null; }
+  function normalizeKey(key) {
+    return String(key == null ? '' : key).replace(/\s+/g, '').replace(/=+$/, '');
   }
 
-  /* verify(key) → Promise<{state:'ok',user} | {state:'outage'} | {state:'expired'} | {state:'invalid'}> */
+  function sha256Hex(str) {
+    if (!(global.crypto && global.crypto.subtle && global.TextEncoder)) {
+      return Promise.reject(new Error('crypto.subtle unavailable'));
+    }
+    return global.crypto.subtle.digest('SHA-256', new global.TextEncoder().encode(str))
+      .then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ('0' + b.toString(16)).slice(-2);
+        }).join('');
+      });
+  }
+
+  /* verify(key) → Promise<{state:'ok',user} | {state:'outage'} | {state:'expired'} | {state:'invalid'}>
+   * Keys are random; roster stores only SHA-256 hashes (no PII). Mirror
+   * js/beta-gate.js verifyKeyStatic(). */
   function verify(key) {
-    var parsed = decodeKey(key);
-    if (!parsed) return Promise.resolve({ state: 'invalid' });
-    return fetch(ROSTER_URL).then(function (r) { return r.json(); }).then(function (roster) {
-      var u = (roster.users || []).find(function (x) { return x.email === parsed.email; });
-      if (!u) return { state: 'invalid' };
-      if (!u.active) return { state: 'invalid' };
-      if (u.expiry && new Date(u.expiry) < new Date()) return { state: 'expired', user: u, email: parsed.email };
-      return { state: 'ok', user: u, email: parsed.email };
+    var k = normalizeKey(key);
+    if (!k) return Promise.resolve({ state: 'invalid' });
+    return sha256Hex(k).then(function (hash) {
+      return fetch(ROSTER_URL).then(function (r) { return r.json(); }).then(function (roster) {
+        var u = (roster.users || []).find(function (x) { return x.key_sha256 === hash; });
+        if (!u) return { state: 'invalid' };
+        if (!u.active) return { state: 'invalid' };
+        if (u.expiry && new Date(u.expiry) < new Date()) return { state: 'expired', user: u };
+        return { state: 'ok', user: u };
+      });
     }).catch(function () {
-      // Roster unreachable — degrade to key-presence (fail open, like the gate).
-      return { state: 'outage', email: parsed.email };
+      // Roster/crypto unreachable — degrade to key-presence (fail open, like the gate).
+      return { state: 'outage' };
     });
   }
 
@@ -145,13 +155,13 @@
    * the ENTIRE visitor funnel is hidden (hero, status, perks, how-it-works,
    * login nudge, registration form wrap incl. heading/sub/form/terms).
    * Pattern rule: logged-in view = ONLY the account/identity surface. */
-  function accountifyBetaPage(user, email) {
+  function accountifyBetaPage(user) {
     // beta.html-specific guard: the registration form only exists on this page,
     // so this never fires (or hides anything) on product/home/nav pages.
     if (!document.getElementById('beta-form')) return;
     if (document.getElementById(PANEL_ID)) return; // already mounted
     var container = document.querySelector('.container') || document.body;
-    var name = (user && user.name) || (email || '').split('@')[0] || 'member';
+    var name = (user && user.label) || 'member';
     var exp = (user && user.expiry) ? String(user.expiry).slice(0, 10) : '';
     // Hide every visitor-funnel section — the account panel is the ONLY
     // surface a logged-in member should see on beta.html.
@@ -177,12 +187,11 @@
     var key = getKey();
     if (!key) return; // visitor — do nothing
 
-    // A present key IS the membership signal (key = base64(email|spot|bsahi-beta)).
-    // Swap CTAs SYNCHRONOUSLY from the key alone — never gated behind the roster
-    // fetch, so a stale/offline roster can't leave a member staring at "Join".
-    var parsed = decodeKey(key);
+    // A present key IS the membership signal. Swap CTAs SYNCHRONOUSLY from
+    // key-presence alone — never gated behind the roster fetch, so a
+    // stale/offline roster can't leave a member staring at "Join".
     var onLoginPage = !!document.getElementById('login-signout');
-    if (parsed && !onLoginPage) swapCTAs({ email: parsed.email });
+    if (!onLoginPage) swapCTAs(null);
 
     verify(key).then(function (res) {
       var user = res.user;
@@ -191,17 +200,16 @@
       toggleLoginHeader(res.state);
       if (onLoginPage) return;
       if (res.state === 'ok') {
-        var name = (user && user.name) || '';
+        var name = (user && user.label) || '';
         var exp = (user && user.expiry) ? String(user.expiry).slice(0, 10) : '';
         mountChip((name ? name + ' · ' : '') + 'until ' + exp, '/beta-login.html', { signOut: true });
         swapCTAs(user);
-        accountifyBetaPage(user, res.email);
+        accountifyBetaPage(user);
       } else if (res.state === 'outage') {
-        // Degrade: key-presence + email prefix, no date.
-        var pre = (res.email || '').split('@')[0] || 'member';
-        mountChip(pre + ' · beta', '/beta-login.html', { signOut: true });
+        // Degrade: key-presence only, no identity/date.
+        mountChip('Beta member', '/beta-login.html', { signOut: true });
         swapCTAs(user);
-        accountifyBetaPage(user, res.email);
+        accountifyBetaPage(user);
       } else if (res.state === 'expired') {
         mountChip('Beta expired · Sign in →', '/beta-login.html?reason=expired');
       }

@@ -102,7 +102,7 @@ def _tokens():
 
 
 def _table_unpublicised(curve):
-    rows = ['| N | L_net (USD/block) | SCCR | externality vs baseline |',
+    rows = ['| N | L_net (USD/block) | SCCR-A | externality vs baseline |',
             '|---:|---:|---:|---:|']
     for i, c in enumerate(curve):
         n_ = _comma(c['N']); ln = '$' + _comma(c['l_net_usd_per_block']); s_ = _f(c['sccr'], 4)
@@ -113,7 +113,7 @@ def _table_unpublicised(curve):
 
 
 def _table_unpublicised_wp(curve):
-    rows = ['| N | status | L_net (USD/block) | SCCR | fee coverage | externality vs baseline |',
+    rows = ['| N | status | L_net (USD/block) | SCCR-A | fee coverage | externality vs baseline |',
             '|---:|---|---:|---:|---:|---:|']
     for c in curve:
         rows.append('| %s | %s · %s | $%s | %s | %s%% | %.2f× |' % (

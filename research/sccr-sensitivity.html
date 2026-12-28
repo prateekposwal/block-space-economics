@@ -74,82 +74,71 @@ p,li,dd,blockquote{overflow-wrap:anywhere}
 <script src="/js/site-nav.js"></script>
 <div class="container">
 <h1>SCCR sensitivity, confidence intervals, and a stress test</h1>
-<p><strong>BSAHI — SCCR hardening (P2)</strong> <em>Refreshed: 2026-09-17 · Instrument: <code>tools/research/sccr_sensitivity.py</code></em></p>
-<blockquote><strong>⚠️ Superseded grid — read this first (2026-12-27).</strong> The current canonical</blockquote>
-<blockquote>reading is <strong>SCCR-A ≤ 2.8965</strong> under model-spec v2.1.3 (annual allocation).</blockquote>
-<blockquote>The assumption grid, distribution, stress test, and unpublicised-node tables</blockquote>
-<blockquote>below were computed under the superseded v2.1.1 formula (`L_net = N × T × C /</blockquote>
-<blockquote>R_blocks`, with the erroneous ×T multiplier) and on older fee samples, so</blockquote>
-<blockquote>their levels (e.g. mean 0.2896, &quot;below 1.0 in 22 of 27 combinations&quot;) are</blockquote>
-<blockquote><strong>not comparable</strong> to SCCR-A and must not be quoted as current. They are kept</blockquote>
-<blockquote>as the dated record until <code>tools/research/sccr_sensitivity.py</code> is regenerated</blockquote>
-<blockquote>under v2.1.3 — that regeneration is still outstanding. The qualitative point</blockquote>
-<blockquote>that N dominates the uncertainty is unaffected (SCCR-A is inverse-linear in N).</blockquote>
+<p><strong>BSAHI — SCCR hardening (P2)</strong> <em>Refreshed: 2026-12-29 · Instrument: <code>tools/research/sccr_sensitivity.py</code> · Data: <code>data/sccr_sensitivity.json</code></em></p>
+<blockquote><strong>Methodology and series break (2026-12-29).</strong> This page was regenerated</blockquote>
+<blockquote>under <strong>model-spec v2.1.3 (annual allocation)</strong>: <code>L_net = N × C / R_blocks</code>,</blockquote>
+<blockquote>with no storage-horizon multiplier. The superseded v2.1.1 formula</blockquote>
+<blockquote>(<code>L_net = N × T × C / R_blocks</code>) multiplied by T=10 in error, understating</blockquote>
+<blockquote>the ratio tenfold (old baseline 0.2896 vs canonical SCCR-A 2.8965 on the</blockquote>
+<blockquote>same frozen sample). The assumption grid is now <strong>N × C (9 combinations)</strong></blockquote>
+<blockquote>over the same N and C ranges as the old N × T × C grid — the T axis is</blockquote>
+<blockquote>dropped, not replaced; fee variation is covered empirically by the</blockquote>
+<blockquote>per-block distribution below. Levels and below-1× shares (old: 23/27) are</blockquote>
+<blockquote><strong>not comparable across this break</strong> and the old figures must not be quoted</blockquote>
+<blockquote>as current.</blockquote>
 <h2>Headline</h2>
-<p>The current reading is <strong>SCCR-A ≤ 2.8965</strong> — an <strong>upper bound</strong>, for the reason below (2026-12-27, 155 blocks, N=26,586, C=$925, model-spec v2.1.3; T no longer enters the formula). Across the assumption grid the index spans <strong>0.030 – 3.565</strong> (median 0.356), and stays <strong>below 1.0 in 22 of 27 combinations (81.5%)</strong> — it crosses only at the corner most favourable to coverage (high N, long T, high C).</p>
-<p><strong>The node count N dominates the uncertainty</strong> (10.0× across the tested range), so the honest statement is &quot;SCCR is below 1× across essentially all plausible assumptions, dominated by uncertainty in N&quot;.</p>
+<p>The current reading is <strong>SCCR-A ≤ 2.8965</strong> — an <strong>upper bound</strong>, for the reason below (2026-12-27, 155 blocks, N=26,586, C=$925, L_net=$467.57/block, model-spec v2.1.3; T does not enter the formula). Across the N × C assumption grid the index spans <strong>0.4749 – 14.2459</strong> (median 2.8965, the baseline cell), and is <strong>below 1.0 in 2 of 9 combinations (22.2%)</strong> and at or above 1.0 in 7 of 9 (77.8%) — it crosses below 1.0 only at the high-N / high-C corner (N=100,000 with C=$925 or $1,500), because a larger assumed cost base lowers the ratio.</p>
+<p><strong>The node count N dominates the uncertainty</strong> (10.0× across the tested range, vs 3.0× for C), so the honest statement is &quot;at the measured reachable-node floor, fees cover about 2.9× the modelled annual storage cost; SCCR-A falls below 1× only if the true validating population is far above that floor (or per-node cost far above baseline), and N is the dominant unknown&quot;.</p>
 <h2>Why the sensitivity is exact, not simulated</h2>
-<p>The SCCR is analytic in its assumptions:</p>
+<p>The SCCR-A is analytic in its assumptions:</p>
 <pre><code>R_blocks = 365.25 × 24 × 6               (blocks/year)
-L_net    = N × T × C / R_blocks           (USD/block)
-SCCR     = fee_USD_per_block / L_net</code></pre>
-<p>So SCCR is <strong>inverse-linear in N, T and C</strong>, and linear in the fee. The bands are exact for the stated ranges; no Monte-Carlo approximation is needed for the <em>grid</em>. (A bootstrap is used only for the <em>distribution</em> CI below, where it is the right tool.)</p>
-<h2>1. Assumption grid (N × T × C)</h2>
+cb       = C / (B_block × R_blocks)       (USD/byte/year)
+L_node   = B_block × cb = C / R_blocks    (annual allocated cost / node / block)
+L_net    = N × C / R_blocks               (USD/block)
+SCCR-A   = fee_USD_per_block / L_net</code></pre>
+<p>C is already an <strong>annual</strong> cost, so the storage horizon T cancels in the annual allocation and does not enter — multiplying by T was the superseded v2.1.1 error. So SCCR-A is <strong>inverse-linear in N and C</strong> (it falls as either rises), and linear in the fee. The bands are exact for the stated ranges; no Monte-Carlo approximation is needed for the <em>grid</em>. (A bootstrap is used only for the <em>distribution</em> CI below, where it is the right tool.)</p>
+<h2>1. Assumption grid (N × C)</h2>
+<p>Same N and C ranges as the superseded grid; the erroneous T axis is dropped (see the series-break note above), leaving 9 combinations. The baseline cell (N=26,586, C=$925) reproduces the canonical reading exactly.</p>
 <div class="table-wrap">
 <table>
-<tr><th>N (nodes)</th><th>T (yr)</th><th>C (USD)</th><th>L_net (USD/block)</th><th>SCCR</th><th>vs 1×</th></tr>
-<tr><td>10,000</td><td>5</td><td>$500</td><td>475</td><td><strong>3.565</strong></td><td><strong>above</strong></td></tr>
-<tr><td>10,000</td><td>5</td><td>$925</td><td>879</td><td><strong>1.927</strong></td><td><strong>above</strong></td></tr>
-<tr><td>10,000</td><td>5</td><td>$1,500</td><td>1,426</td><td><strong>1.188</strong></td><td><strong>above</strong></td></tr>
-<tr><td>10,000</td><td>10</td><td>$500</td><td>951</td><td><strong>1.782</strong></td><td><strong>above</strong></td></tr>
-<tr><td>10,000</td><td>10</td><td>$925</td><td>1,759</td><td><strong>0.963</strong></td><td>below</td></tr>
-<tr><td>10,000</td><td>10</td><td>$1,500</td><td>2,852</td><td><strong>0.594</strong></td><td>below</td></tr>
-<tr><td>10,000</td><td>20</td><td>$500</td><td>1,901</td><td><strong>0.891</strong></td><td>below</td></tr>
-<tr><td>10,000</td><td>20</td><td>$925</td><td>3,517</td><td><strong>0.482</strong></td><td>below</td></tr>
-<tr><td>10,000</td><td>20</td><td>$1,500</td><td>5,704</td><td><strong>0.297</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>5</td><td>$500</td><td>1,264</td><td><strong>1.341</strong></td><td><strong>above</strong></td></tr>
-<tr><td>26,586</td><td>5</td><td>$925</td><td>2,338</td><td><strong>0.725</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>5</td><td>$1,500</td><td>3,791</td><td><strong>0.447</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>10</td><td>$500</td><td>2,527</td><td><strong>0.670</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>10</td><td>$925</td><td>4,676</td><td><strong>0.362</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>10</td><td>$1,500</td><td>7,582</td><td><strong>0.224</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>20</td><td>$500</td><td>5,055</td><td><strong>0.335</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>20</td><td>$925</td><td>9,351</td><td><strong>0.181</strong></td><td>below</td></tr>
-<tr><td>26,586</td><td>20</td><td>$1,500</td><td>15,164</td><td><strong>0.112</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>5</td><td>$500</td><td>4,753</td><td><strong>0.356</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>5</td><td>$925</td><td>8,793</td><td><strong>0.193</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>5</td><td>$1,500</td><td>14,260</td><td><strong>0.119</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>10</td><td>$500</td><td>9,506</td><td><strong>0.178</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>10</td><td>$925</td><td>17,587</td><td><strong>0.096</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>10</td><td>$1,500</td><td>28,519</td><td><strong>0.059</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>20</td><td>$500</td><td>19,013</td><td><strong>0.089</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>20</td><td>$925</td><td>35,174</td><td><strong>0.048</strong></td><td>below</td></tr>
-<tr><td>100,000</td><td>20</td><td>$1,500</td><td>57,039</td><td><strong>0.030</strong></td><td>below</td></tr>
+<tr><th>N (nodes)</th><th>C (USD/yr)</th><th>L_net (USD/block)</th><th>SCCR-A</th><th>vs 1×</th></tr>
+<tr><td>10,000</td><td>$500</td><td>$95.06</td><td><strong>14.2459</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>$925</td><td>$175.87</td><td><strong>7.7005</strong></td><td><strong>above</strong></td></tr>
+<tr><td>10,000</td><td>$1,500</td><td>$285.19</td><td><strong>4.7486</strong></td><td><strong>above</strong></td></tr>
+<tr><td>26,586</td><td>$500</td><td>$252.74</td><td><strong>5.3584</strong></td><td><strong>above</strong></td></tr>
+<tr><td><strong>26,586</strong></td><td><strong>$925</strong></td><td><strong>$467.57</strong></td><td><strong>2.8965</strong></td><td><strong>above (baseline)</strong></td></tr>
+<tr><td>26,586</td><td>$1,500</td><td>$758.21</td><td><strong>1.7861</strong></td><td><strong>above</strong></td></tr>
+<tr><td>100,000</td><td>$500</td><td>$950.64</td><td><strong>1.4246</strong></td><td><strong>above</strong></td></tr>
+<tr><td>100,000</td><td>$925</td><td>$1,758.69</td><td><strong>0.7701</strong></td><td>below</td></tr>
+<tr><td>100,000</td><td>$1,500</td><td>$2,851.93</td><td><strong>0.4749</strong></td><td>below</td></tr>
 </table>
 </div>
+<p>Reading the grid: SCCR-A <strong>falls</strong> as N rises (down each C column) and as C rises (across each N row). It is below 1× only where the assumed cost base is largest — N=100,000 combined with C ≥ $925.</p>
 <h2>2. Distribution and confidence interval</h2>
-<p>From the frozen reproduction capture — <strong>155 real blocks</strong> (not a model):</p>
+<p>From the frozen reproduction capture — <strong>155 real blocks</strong> (2026-12-27, model-spec v2.1.3; not a model):</p>
 <div class="table-wrap">
 <table>
 <tr><th>statistic</th><th>value</th></tr>
-<tr><td>mean</td><td>0.2896</td></tr>
-<tr><td>median</td><td>0.2326</td></tr>
-<tr><td>IQR</td><td>0.1394 – 0.3555</td></tr>
-<tr><td>P5–P95</td><td>0.0827 – 0.7019</td></tr>
-<tr><td>min–max</td><td>0.0590 – 1.2948</td></tr>
-<tr><td><strong>bootstrap 95% CI for the mean</strong></td><td><strong>0.2565 – 0.3259</strong></td></tr>
+<tr><td>mean</td><td>2.89645</td></tr>
+<tr><td>median</td><td>2.326312</td></tr>
+<tr><td>IQR</td><td>1.394411 – 3.555252</td></tr>
+<tr><td>P5–P95</td><td>0.826618 – 7.018868</td></tr>
+<tr><td>min–max</td><td>0.590356 – 12.947532</td></tr>
+<tr><td>blocks below 1×</td><td>17/155 (11.0%)</td></tr>
+<tr><td><strong>bootstrap 95% CI for the mean</strong></td><td><strong>2.564566 – 3.258589</strong></td></tr>
 </table>
 </div>
+<p>The bootstrap CI (10,000 resamples, fixed seed) sits entirely above 1×: on this frozen sample the mean fee coverage of the modelled annual storage cost is above parity, while about one block in nine individually falls below 1×.</p>
 <h2>3. Stress test — which assumption dominates</h2>
+<p>Moving one assumption across its tested range, the other held at baseline (SCCR-A falls as the assumption rises):</p>
 <div class="table-wrap">
 <table>
-<tr><th>assumption</th><th>range tested</th><th>SCCR at low</th><th>SCCR at high</th><th>spread</th></tr>
-<tr><td>N</td><td>10,000–100,000</td><td>0.9634</td><td>0.0963</td><td><strong>10.0×</strong></td></tr>
-<tr><td>T</td><td>5–20</td><td>0.7248</td><td>0.1812</td><td><strong>4.0×</strong></td></tr>
-<tr><td>C</td><td>500–1,500</td><td>0.6704</td><td>0.2235</td><td><strong>3.0×</strong></td></tr>
+<tr><th>assumption</th><th>range tested</th><th>SCCR-A at low</th><th>SCCR-A at high</th><th>spread</th></tr>
+<tr><td>N</td><td>10,000–100,000</td><td>7.7005</td><td>0.7701</td><td><strong>10.0×</strong></td></tr>
+<tr><td>C</td><td>$500–$1,500</td><td>5.3584</td><td>1.7861</td><td><strong>3.0×</strong></td></tr>
 </table>
 </div>
-<p><strong>Verdict:</strong> SCCR is below 1.0 in 22/27 combinations; it crosses only at the most favourable-for-coverage corner (high N, long T, high C).</p>
+<p><strong>Verdict:</strong> SCCR-A is below 1.0 in 2/9 combinations (N=100,000, C=$925; N=100,000, C=$1,500) and at or above 1.0 in 7/9; it crosses below 1.0 only at the high-N / high-C corner (a larger assumed cost base lowers the ratio). N dominates the uncertainty.</p>
 <h2>Reproduction (copy-paste)</h2>
 <pre><code># the full sensitivity + CI + stress test, deterministic
 python3 tools/research/sccr_sensitivity.py
@@ -157,22 +146,23 @@ python3 tools/research/sccr_sensitivity.py
 bash research/reproduce/cross_check.sh</code></pre>
 <p>The script reads <code>data/sccr.json</code> (the dated reading) and the frozen kit output, so both the grid and the CI are reproducible from the repository alone.</p>
 <h2>Unpublicised-node sensitivity (baseline = strict floor)</h2>
-<p>Baseline <code>N = 26,586</code> is <strong>Grade B</strong> (measured reachable). Unpublicised nodes are <strong>Grade D</strong> and excluded from the index; they are shown here as an explicit band. Excluding them makes <code>L_net</code> a lower bound and the SCCR an upper bound — the baseline is <strong>conservative</strong>.</p>
+<p>Baseline <code>N = 26,586</code> is <strong>Grade B</strong> (measured reachable). Unpublicised nodes are <strong>Grade D</strong> and excluded from the index; they are shown here as an explicit band. Excluding them makes <code>L_net</code> a lower bound and SCCR-A an upper bound — the baseline is <strong>conservative</strong>. SCCR-A falls as the assumed total N rises, crossing 1× between N=50,000 and N=80,000 on this fee sample.</p>
 <div class="table-wrap">
 <table>
-<tr><th>N</th><th>layer</th><th>L_net (USD/block)</th><th>SCCR</th><th>fee coverage</th><th>externality vs baseline</th></tr>
+<tr><th>N</th><th>layer</th><th>L_net (USD/block)</th><th>SCCR-A</th><th>fee coverage</th><th>externality vs baseline</th></tr>
 <tr><td>---:</td><td>---</td><td>---:</td><td>---:</td><td>---:</td><td>---:</td></tr>
-<tr><td>26,586</td><td>B</td><td>$4,676</td><td>0.3624</td><td>36.2%</td><td>1.00×</td></tr>
-<tr><td>32,000</td><td>C</td><td>$5,628</td><td>0.3011</td><td>30.1%</td><td>1.20×</td></tr>
-<tr><td>50,000</td><td>D</td><td>$8,793</td><td>0.1927</td><td>19.3%</td><td>1.88×</td></tr>
-<tr><td>80,000</td><td>D</td><td>$14,070</td><td>0.1204</td><td>12.0%</td><td>3.01×</td></tr>
-<tr><td>100,000</td><td>D</td><td>$17,587</td><td>0.0963</td><td>9.6%</td><td>3.76×</td></tr>
-<tr><td>150,000</td><td>D</td><td>$26,380</td><td>0.0642</td><td>6.4%</td><td>5.64×</td></tr>
-<tr><td>200,000</td><td>D</td><td>$35,174</td><td>0.0482</td><td>4.8%</td><td>7.52×</td></tr>
-<tr><td>265,860</td><td>D</td><td>$46,756</td><td>0.0362</td><td>3.6%</td><td>10.00×</td></tr>
+<tr><td>26,586</td><td>B</td><td>$467.57</td><td>2.8965</td><td>289.6%</td><td>1.00×</td></tr>
+<tr><td>32,000</td><td>C</td><td>$562.78</td><td>2.4064</td><td>240.6%</td><td>1.20×</td></tr>
+<tr><td>50,000</td><td>D</td><td>$879.34</td><td>1.5401</td><td>154.0%</td><td>1.88×</td></tr>
+<tr><td>80,000</td><td>D</td><td>$1,406.95</td><td>0.9626</td><td>96.3%</td><td>3.01×</td></tr>
+<tr><td>100,000</td><td>D</td><td>$1,758.69</td><td>0.7701</td><td>77.0%</td><td>3.76×</td></tr>
+<tr><td>150,000</td><td>D</td><td>$2,638.03</td><td>0.5134</td><td>51.3%</td><td>5.64×</td></tr>
+<tr><td>200,000</td><td>D</td><td>$3,517.38</td><td>0.3850</td><td>38.5%</td><td>7.52×</td></tr>
+<tr><td>265,860</td><td>D</td><td>$4,675.65</td><td>0.2896</td><td>29.0%</td><td>10.00×</td></tr>
 </table>
 </div>
-<p><strong>What the baseline means.</strong> <code>N = 26,586</code> is the <strong>observed reachable</strong> population. Because SCCR = fees ÷ (N × cost), any additional cost-bearing node (private, NAT&#x27;d, Tor-hidden) enlarges the denominator and <strong>lowers</strong> SCCR. The measured floor is therefore an <strong>upper bound</strong> — <code>SCCR ≤ 0.3624</code> — and the externality is a <strong>lower bound</strong>. This holds unconditionally: it requires only that non-listening nodes bear <em>some</em> positive cost, not that they match the per-node cost model.</p>
+<p>(The N=265,860 row&#x27;s 0.2896 equals the superseded v2.1.1 baseline numerically — a 10× larger assumed population and the old erroneous ×T=10 multiplier have the same arithmetic effect; the two must not be conflated.)</p>
+<p><strong>What the baseline means.</strong> <code>N = 26,586</code> is the <strong>observed reachable</strong> population. Because SCCR-A = fees ÷ (N × cost), any additional cost-bearing node (private, NAT&#x27;d, Tor-hidden) enlarges the denominator and <strong>lowers</strong> SCCR-A. The measured floor is therefore an <strong>upper bound</strong> — <code>SCCR-A ≤ 2.8965</code> — and the externality is a <strong>lower bound</strong>. This holds unconditionally: it requires only that non-listening nodes bear <em>some</em> positive cost, not that they match the per-node cost model.</p>
 <h3>Population scenarios — a band, not a measured total</h3>
 <p>The figures below are <strong>scenarios</strong>, and they are deliberately not presented as an established interval. <code>~265,860</code> is <em>not a measured Bitcoin node count</em>: it applies a <strong>historical 9:1 private-to-public topology assumption</strong> to today&#x27;s observed reachable population.</p>
 <div class="table-wrap">
@@ -204,11 +194,11 @@ bash research/reproduce/cross_check.sh</code></pre>
 </table>
 </div>
 <p>The estimator yields a <strong>falsifiable prediction</strong>: Erlay&#x27;s 9:1 is algebraically equivalent to a typical listening node holding <strong><code>i ≈ 80</code></strong> inbound connections (<code>R/P = i/o − 1</code> with <code>o = 8</code>). Measuring <code>i</code> either corroborates the 2019 ratio on 2026 data or shows the network has become far more listening-heavy (i ≈ 20–40 ⇒ ratio 1.5:1–4:1). See <code>research/private-population-estimator.md</code>.</p>
-<blockquote>The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher — and the localized fee coverage (SCCR) lower — than reported. The baseline is therefore conservative.</blockquote>
+<blockquote>The baseline infrastructure size (N = 26586) is a strict empirical floor. Because non-listening, private and Tor-hidden validating nodes cannot be audited with Grade B certainty, they are excluded from the primary index. However, because every hidden node independently bears the replication and validation burden, their exclusion means the true network-wide storage externality (L_net) is higher — and the localized fee coverage (SCCR-A) lower — than reported. The baseline is therefore conservative.</blockquote>
 <h2>What this does and does not claim</h2>
 <ul>
 <li><strong>Does:</strong> quantify exactly how the index moves with each assumption; give a legitimate CI for the mean of the measured per-block sample.</li>
-<li><strong>Does not:</strong> describe the population of all blocks (the CI is for the sample mean), or claim an SCCR point estimate independent of N — N is the dominant unknown, and that is stated, not hidden.</li>
+<li><strong>Does not:</strong> describe the population of all blocks (the CI is for the sample mean), or claim an SCCR-A point estimate independent of N — N is the dominant unknown, and that is stated, not hidden.</li>
 </ul>
 <div class="datacard"><div class="kv">Data source: <code>data/sccr_sensitivity.json</code> — deterministic, frozen-input instrument; re-runnable offline.</div></div>
 <p style="margin-top:32px;"><a href="/research">← All research</a> · <a href="/learn">← Back to Learn</a></p>
