@@ -1,16 +1,15 @@
 {
-  "generated_at": "2026-12-28T22:02:52.036Z",
+  "generated_at": "2026-12-28T22:51:08.659Z",
   "status": "DEGRADED",
   "issues": [
-    "SPOOL: stale sources: bip110_signal,block_interval",
-    "CAPTURE: failure ratio 49% (last 24h) > 20%"
+    "CAPTURE: failure ratio 47% (last 24h) > 20%"
   ],
   "checks": {
     "spool": {
       "accountingOk": true,
       "pending": 0,
       "dead": 0,
-      "stale": 2
+      "stale": 0
     },
     "de_server": {
       "ok": true,
@@ -18,7 +17,7 @@
       "agent": "running"
     },
     "de_agent": {
-      "lastRunAgeMin": 28
+      "lastRunAgeMin": 19
     },
     "orchestrator": {
       "heartbeatAgeMin": null,
@@ -26,9 +25,9 @@
       "scheduled": false
     },
     "capture": {
-      "failureRatioPct": 49,
+      "failureRatioPct": 47,
       "windowHours": 24,
-      "windowTotal": 414,
+      "windowTotal": 432,
       "windowFailed": 201
     }
   }

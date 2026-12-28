@@ -1,19 +1,19 @@
 {
   "schema": "bsahi.d5-status/1",
   "layer": "observed",
-  "generated_at": "2026-12-28T21:36:00.922787+00:00",
+  "generated_at": "2026-12-28T22:22:13.287650+00:00",
   "source": "tunnel status (scoped sudo) + external reachability self-test via the Tor exit network + data/inbound_census.json",
   "census_endpoint": "2a11:6c7:f34:3a::2",
   "endpoint": {
-    "handshake_age_s": 189,
-    "handshake_fresh": false,
+    "handshake_age_s": 94,
+    "handshake_fresh": true,
     "global_v6_routed_via_tunnel": true
   },
   "external_reachability": {
     "reachable": true,
     "reason": "Can't complete SOCKS5 connection to 2a11:6c7:f34:3a::2. (1)"
   },
-  "measurement_live": false,
+  "measurement_live": true,
   "inbound": {
     "now": 1,
     "distinct_ever": 5,
@@ -21,6 +21,6 @@
     "known_crawlers_ever": 7
   },
   "tier_c_value": 5,
-  "statement": "No census endpoint: tunnel not up/unrouted \u2014 private nodes unobservable.",
+  "statement": "Census endpoint live (Route64 IPv6); inbound reachable \u2014 externally verified. 1 inbound peer(s) observed so far.",
   "note": "Tier C is reported as null until real inbound peers are observed; a live instrument is not a measurement. Source IPs are preserved end-to-end, so distinct inbound IPs count nodes that dialled us \u2014 an upper bound on private participation, not a non-listening count."
 }

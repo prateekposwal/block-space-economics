@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-28T21:35:01.424901+00:00",
-  "data_points": 35,
+  "generated_at": "2026-12-28T22:31:56.311026+00:00",
+  "data_points": 36,
   "first_capture": "2026-12-27_05-31-19",
-  "last_capture": "2026-12-29_03-03-08",
-  "latest_fastest_fee": 1,
-  "slope": 0.043,
+  "last_capture": "2026-12-29_04-00-26",
+  "latest_fastest_fee": 2,
+  "slope": 0.075,
   "trend": "stable",
   "forecast": [
     {
       "day_offset": 1,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 1.3,
       "trend": "stable"
     },
     {
       "day_offset": 2,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 1.4,
       "trend": "stable"
     },
     {
       "day_offset": 3,
-      "predicted_fastest_fee": 1,
+      "predicted_fastest_fee": 1.5,
       "trend": "stable"
     }
   ],
@@ -31,14 +31,14 @@
     "regime_window": 24
   },
   "regime": {
-    "current": "normal",
-    "changes": 0,
+    "current": "spike",
+    "changes": 1,
     "window": 24
   },
   "quality": {
-    "rmse": 0.681,
-    "mae": 0.454,
-    "lastResidual": 0.174,
+    "rmse": 0.695,
+    "mae": 0.472,
+    "lastResidual": 1.079,
     "algorithm": "holt-linear-trend"
   },
   "disclaimer": "Holt linear-trend exponential smoothing on spool capture history (holt-linear-trend). Not financial advice."
