@@ -1,11 +1,11 @@
 {
   "schema": "bsahi.pool-infrastructure/1",
   "layer": "observed",
-  "generated_at": "2026-09-21T23:08:58.992768+00:00",
+  "generated_at": "2026-12-28T19:38:52.767212+00:00",
   "source": "DNS resolution + TCP connect RTT of public pool stratum endpoints, geolocated with the offline ip2asn DB",
   "pools_probed": 9,
   "addresses_geolocated": 14,
-  "fronted_by_cdn": 10,
+  "fronted_by_cdn": 0,
   "verdict": "CDN-fronted: pool endpoint IPs are edge addresses, so this method CANNOT locate mining. Miner geography needs pool-held worker IPs (CBECI method) or on-chain exchange-flow inference.",
   "pools": [
     {
@@ -19,21 +19,21 @@
           "addresses": [
             {
               "ip": "172.65.196.131",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 10.9
+              "rtt_ms": 12.7
             },
             {
               "ip": "2606:4700:90:0:dfdc:ec63:837f:96af",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 268.9
+              "rtt_ms": 281.0
             }
           ]
         }
@@ -50,12 +50,12 @@
           "addresses": [
             {
               "ip": "172.65.233.152",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 9.2
+              "rtt_ms": 12.5
             },
             {
               "ip": "::ffff:172.65.233.152",
@@ -64,7 +64,7 @@
               "org": null,
               "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 9.0
+              "rtt_ms": 9.4
             }
           ]
         }
@@ -75,27 +75,27 @@
       "hosts": {
         "stratum.antpool.com": {
           "resolved": [
-            "172.65.220.229",
-            "2606:4700:90:0:d5d6:266f:5bd9:52e6"
+            "172.65.222.236",
+            "::ffff:172.65.222.236"
           ],
           "addresses": [
             {
-              "ip": "172.65.220.229",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "ip": "172.65.222.236",
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 9.0
+              "rtt_ms": 9.9
             },
             {
-              "ip": "2606:4700:90:0:d5d6:266f:5bd9:52e6",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "ip": "::ffff:172.65.222.236",
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 269.1
+              "rtt_ms": 9.8
             }
           ]
         }
@@ -106,31 +106,23 @@
       "hosts": {
         "stratum.binance.com": {
           "resolved": [
-            "16.76.3.81",
-            "13.112.235.215",
-            "13.113.172.32",
-            "::ffff:16.76.3.81",
-            "::ffff:13.112.235.215",
-            "::ffff:13.113.172.32"
+            "49.44.79.236",
+            "2405:200:1607:2820:41::36"
           ],
           "addresses": [
             {
-              "ip": "16.76.3.81",
-              "country": "US",
-              "asn": "16509",
-              "org": "AMAZON-02",
-              "fronted_by_cdn": true,
-              "stratum_port_open": 443,
-              "rtt_ms": 148.2
+              "ip": "49.44.79.236",
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false
             },
             {
-              "ip": "13.112.235.215",
-              "country": "US",
-              "asn": "16509",
-              "org": "AMAZON-02",
-              "fronted_by_cdn": true,
-              "stratum_port_open": 443,
-              "rtt_ms": 146.2
+              "ip": "2405:200:1607:2820:41::36",
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false
             }
           ]
         }
@@ -147,12 +139,12 @@
           "addresses": [
             {
               "ip": "172.65.65.63",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 19.2
+              "rtt_ms": 23.2
             },
             {
               "ip": "::ffff:172.65.65.63",
@@ -161,7 +153,7 @@
               "org": null,
               "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 20.3
+              "rtt_ms": 21.1
             }
           ]
         }
@@ -174,26 +166,26 @@
           "resolved": [
             "104.18.13.119",
             "104.18.12.119",
-            "2606:4700:9640:22f9:f1a8:bac:c78e:965e"
+            "2606:4700:90c0:22f9:f164:db7:c78e:965e"
           ],
           "addresses": [
             {
               "ip": "104.18.13.119",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 443,
-              "rtt_ms": 34.5
+              "rtt_ms": 9.9
             },
             {
               "ip": "104.18.12.119",
-              "country": "US",
-              "asn": "13335",
-              "org": "CLOUDFLARENET",
-              "fronted_by_cdn": true,
+              "country": null,
+              "asn": null,
+              "org": null,
+              "fronted_by_cdn": false,
               "stratum_port_open": 443,
-              "rtt_ms": 35.3
+              "rtt_ms": 10.0
             }
           ]
         }
@@ -228,12 +220,12 @@
           "addresses": [
             {
               "ip": "167.179.108.82",
-              "country": "US",
-              "asn": "20473",
-              "org": "AS-VULTR",
+              "country": null,
+              "asn": null,
+              "org": null,
               "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 264.8
+              "rtt_ms": 153.0
             },
             {
               "ip": "::ffff:167.179.108.82",
@@ -242,7 +234,7 @@
               "org": null,
               "fronted_by_cdn": false,
               "stratum_port_open": 3333,
-              "rtt_ms": 138.4
+              "rtt_ms": 149.0
             }
           ]
         }
