@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T13:30:50.874Z",
+  "generated_at": "2026-12-28T19:37:21.963Z",
   "freshness_min": 0,
-  "payload_ts": "2026-12-28T13:30:35.013Z",
-  "fees_ts": "2026-12-28T13:30:35.013Z",
-  "price_ts": "2026-12-28T13:30:36.954Z",
-  "height_ts": "2026-12-28T13:30:39.066Z",
-  "mempool_ts": "2026-12-28T13:30:50.368Z",
-  "lightning_ts": "2026-12-28T13:30:50.870Z",
+  "payload_ts": "2026-12-28T19:37:13.501Z",
+  "fees_ts": "2026-12-28T19:37:13.501Z",
+  "price_ts": "2026-12-28T19:37:14.256Z",
+  "height_ts": "2026-12-28T19:37:15.359Z",
+  "mempool_ts": "2026-12-28T19:37:21.195Z",
+  "lightning_ts": "2026-12-28T19:37:21.961Z",
   "fees": {
     "fastestFee": 1,
     "halfHourFee": 1,
@@ -15,25 +15,25 @@
     "economyFee": 1,
     "minimumFee": 1
   },
-  "btc_price": 48612,
-  "block_height": 982005,
-  "mempool_tx": 143126,
+  "btc_price": 48502,
+  "block_height": 982054,
+  "mempool_tx": 138269,
   "lightning": {
     "latest": {
       "id": 136216,
       "added": "2026-12-28T00:00:00.000Z",
-      "channel_count": 25124,
-      "node_count": 13655,
-      "total_capacity": 297316909206,
-      "tor_nodes": 7579,
-      "clearnet_nodes": 2714,
-      "unannounced_nodes": 2008,
-      "avg_capacity": 11833980,
-      "avg_fee_rate": 812,
-      "avg_base_fee_mtokens": 890,
-      "med_capacity": 2690000,
+      "channel_count": 25155,
+      "node_count": 13657,
+      "total_capacity": 296090091090,
+      "tor_nodes": 7580,
+      "clearnet_nodes": 2713,
+      "unannounced_nodes": 2010,
+      "avg_capacity": 11770626,
+      "avg_fee_rate": 809,
+      "avg_base_fee_mtokens": 889,
+      "med_capacity": 2700000,
       "med_fee_rate": 100,
-      "med_base_fee_mtokens": 235,
+      "med_base_fee_mtokens": 210,
       "clearnet_tor_nodes": 1354
     },
     "previous": {
@@ -72,8 +72,9 @@
     }
   ],
   "alerts": [
-    "🛡 SPOOL: stale sources: bip110_signal,block_interval",
-    "🛡 CAPTURE: failure ratio 41% (last 24h) > 20%"
+    "⏳ STALE data/inbound_census.json — 43.9h old (max 6h; inbound census (hourly collector))",
+    "⏳ STALE data/perblock_validation.json — 5.9h old (max 4h; per-block spot samples (30-min collector))",
+    "⏳ STALE data/addrman_churn.json — 43.9h old (max 30h; addrman churn (12-h collector))"
   ],
   "history": [
     {
@@ -199,6 +200,14 @@
     {
       "date": "2026-12-28",
       "fastestFee": 0
+    },
+    {
+      "date": "2026-12-28",
+      "fastestFee": 2
+    },
+    {
+      "date": "2026-12-29",
+      "fastestFee": 1
     }
   ],
   "totalPosts": 0
