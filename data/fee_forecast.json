@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-28T22:31:56.311026+00:00",
-  "data_points": 36,
+  "generated_at": "2026-12-28T23:32:04.150696+00:00",
+  "data_points": 37,
   "first_capture": "2026-12-27_05-31-19",
-  "last_capture": "2026-12-29_04-00-26",
-  "latest_fastest_fee": 2,
-  "slope": 0.075,
+  "last_capture": "2026-12-29_05-00-26",
+  "latest_fastest_fee": 1,
+  "slope": 0.066,
   "trend": "stable",
   "forecast": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "day_offset": 3,
-      "predicted_fastest_fee": 1.5,
+      "predicted_fastest_fee": 1.4,
       "trend": "stable"
     }
   ],
@@ -31,14 +31,14 @@
     "regime_window": 24
   },
   "regime": {
-    "current": "spike",
-    "changes": 1,
+    "current": "normal",
+    "changes": 2,
     "window": 24
   },
   "quality": {
-    "rmse": 0.695,
-    "mae": 0.472,
-    "lastResidual": 1.079,
+    "rmse": 0.688,
+    "mae": 0.468,
+    "lastResidual": -0.32,
     "algorithm": "holt-linear-trend"
   },
   "disclaimer": "Holt linear-trend exponential smoothing on spool capture history (holt-linear-trend). Not financial advice."
