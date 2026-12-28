@@ -1,24 +1,24 @@
 {
   "schema": "bsahi.price-index/1",
   "layer": "observed",
-  "generated_at": "2026-12-27T18:28:48.887823+00:00",
+  "generated_at": "2026-12-28T11:38:23.998138+00:00",
   "source": "direct queries to independent venues; robust median (MAD outlier rejection)",
   "status": "OK",
-  "median_usd": 50158.24,
+  "median_usd": 48267.07,
   "sources_queried": 5,
-  "sources_ok": 3,
+  "sources_ok": 4,
   "sources_used": {
-    "coinbase": 50158.07,
-    "kraken": 50160.1,
-    "gemini": 50158.24
+    "kraken": 48263.6,
+    "coinbase": 48266.25,
+    "mempool.space": 48311.0,
+    "gemini": 48267.89
   },
   "sources_rejected": {},
   "errors": {
-    "binance_usdt": "TimeoutError",
-    "mempool.space": "TimeoutError"
+    "binance_usdt": "TimeoutError"
   },
-  "mad_usd": 0.17,
-  "dispersion_pct": 0.004,
+  "mad_usd": 2.15,
+  "dispersion_pct": 0.0982,
   "min_sources_required": 3,
   "note": "Robust multi-venue BTC/USD reference rate. Price is an off-chain fact and cannot be derived from the node; the win here is removing the SINGLE-source dependency, not the dependency itself. Median over independent venues with MAD-based outlier rejection; per-source values are published so the number is reproducible."
 }
