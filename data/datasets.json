@@ -1,6 +1,6 @@
 {
   "schema": "bsahi.datasets/1",
-  "generated_at": "2026-12-27T16:50:56.870286+00:00",
+  "generated_at": "2026-12-29T02:51:19.930690+00:00",
   "note": "Versioned index of every published dataset. layer: observed | reconstructed | modelled. grade: A direct measurement, B frozen primary with unit+date, C model/documented assumptions, D reconstruction by interpolation. Rebuilt by tools/research/datasets_manifest.py.",
   "count": 47,
   "datasets": [
@@ -37,7 +37,7 @@
       "grade": "B",
       "description": "Average block size, 2009-present (frozen; unit MB)",
       "bytes": 63076,
-      "updated": "2026-12-27T16:49:52.530639+00:00",
+      "updated": "2026-12-29T02:49:27.166775+00:00",
       "rows": 1610
     },
     {
@@ -49,7 +49,7 @@
       "grade": "A",
       "description": "Base-layer audit of off-chain BTC bridge incidents: incident-window blocks + BTC issued vs claimed notional token supply",
       "bytes": 15940,
-      "updated": "2026-09-22T00:14:57.141078+00:00",
+      "updated": "2026-12-28T19:42:30.074670+00:00",
       "rows": null
     },
     {
@@ -60,8 +60,8 @@
       "layer": "observed",
       "grade": "A",
       "description": "BIP-110 signaling state (GitHub Actions, mempool.space)",
-      "bytes": 12824,
-      "updated": "2026-12-27T16:49:57.139455+00:00",
+      "bytes": 12920,
+      "updated": "2026-12-29T02:49:31.414714+00:00",
       "rows": null
     },
     {
@@ -72,8 +72,8 @@
       "layer": "observed",
       "grade": "C",
       "description": "Per-block relay: announcing-node counts + propagation stats (btcnodes inv sampler)",
-      "bytes": 135333,
-      "updated": "2026-12-27T10:26:05.673986+00:00",
+      "bytes": 135811,
+      "updated": "2026-12-29T02:12:50.846943+00:00",
       "rows": null
     },
     {
@@ -84,8 +84,8 @@
       "layer": "observed",
       "grade": "A",
       "description": "Bridge backing-ratio monitor: measured BTC custody vs token supply, with a completeness guard and incident replays",
-      "bytes": 8929,
-      "updated": "2026-12-27T10:46:43.930007+00:00",
+      "bytes": 8879,
+      "updated": "2026-12-29T02:35:02.933725+00:00",
       "rows": null
     },
     {
@@ -97,7 +97,7 @@
       "grade": "C",
       "description": "Three-axis contribution join: verification population | block relay | block production",
       "bytes": 2436,
-      "updated": "2026-12-27T10:26:05.805277+00:00",
+      "updated": "2026-12-29T02:12:50.985473+00:00",
       "rows": null
     },
     {
@@ -108,8 +108,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "D5 census endpoint status: tunnel, EXTERNAL reachability self-test, inbound counts",
-      "bytes": 1118,
-      "updated": "2026-12-27T10:31:04.217487+00:00",
+      "bytes": 1117,
+      "updated": "2026-12-29T02:18:15.241398+00:00",
       "rows": null
     },
     {
@@ -132,8 +132,8 @@
       "layer": "modelled",
       "grade": "C",
       "description": "Three claims on fee revenue per block + the subsidy crossover + temporal price-path scenarios",
-      "bytes": 14777,
-      "updated": "2026-12-27T16:50:56.830353+00:00",
+      "bytes": 14738,
+      "updated": "2026-12-29T02:51:19.901131+00:00",
       "rows": null
     },
     {
@@ -145,7 +145,7 @@
       "grade": "B",
       "description": "Network hashrate, 2009-present (frozen; unit TH/s)",
       "bytes": 64282,
-      "updated": "2026-12-27T16:49:52.531453+00:00",
+      "updated": "2026-12-29T02:49:27.167268+00:00",
       "rows": 1614
     },
     {
@@ -157,7 +157,7 @@
       "grade": "A",
       "description": "One-shot record: IBD cleared + first measured block-relay participation",
       "bytes": 926,
-      "updated": "2026-12-27T10:46:58.781727+00:00",
+      "updated": "2026-12-29T02:35:17.854798+00:00",
       "rows": null
     },
     {
@@ -193,7 +193,7 @@
       "grade": "B",
       "description": "Market price USD (frozen primary)",
       "bytes": 45901,
-      "updated": "2026-12-27T16:49:52.531453+00:00",
+      "updated": "2026-12-29T02:49:27.167680+00:00",
       "rows": 1617
     },
     {
@@ -217,7 +217,7 @@
       "grade": "B",
       "description": "Miners' revenue USD/day (frozen primary)",
       "bytes": 61302,
-      "updated": "2026-12-27T16:49:52.532453+00:00",
+      "updated": "2026-12-29T02:49:27.167680+00:00",
       "rows": 1611
     },
     {
@@ -229,7 +229,7 @@
       "grade": "B",
       "description": "Mining concentration (HHI/Gini/N_eff per window)",
       "bytes": 10460,
-      "updated": "2026-09-24T04:06:17.758312+00:00",
+      "updated": "2026-12-28T19:29:59.937642+00:00",
       "rows": null
     },
     {
@@ -241,7 +241,7 @@
       "grade": "C/D",
       "description": "Mining hashrate share by country (auto: Hashrate Index quarterly heatmap; CBECI CSV preferred if present)",
       "bytes": 1740,
-      "updated": "2026-09-24T04:08:12.077562+00:00",
+      "updated": "2026-12-28T19:30:21.260032+00:00",
       "rows": null
     },
     {
@@ -253,7 +253,7 @@
       "grade": "C",
       "description": "Address-manager sample: gossiped ADDRESSES (not nodes)",
       "bytes": 1127,
-      "updated": "2026-12-27T16:49:52.600453+00:00",
+      "updated": "2026-12-29T02:49:27.224680+00:00",
       "rows": null
     },
     {
@@ -265,7 +265,7 @@
       "grade": "B",
       "description": "Reachable-node crawl series (btcnodes)",
       "bytes": 429595,
-      "updated": "2026-09-24T03:35:32.018355+00:00",
+      "updated": "2026-12-28T19:29:13.129378+00:00",
       "rows": 3981
     },
     {
@@ -276,8 +276,8 @@
       "layer": "observed",
       "grade": "A",
       "description": "First-party reachable-node census by P2P handshake crawl (network class, client mix, sync)",
-      "bytes": 6596,
-      "updated": "2026-09-24T04:09:13.120769+00:00",
+      "bytes": 2904,
+      "updated": "2026-12-29T02:12:52.567948+00:00",
       "rows": null
     },
     {
@@ -288,8 +288,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "Reachable-node network class (clearnet/Tor/I2P) + coarse geographic spread (btcnodes aggregates)",
-      "bytes": 2587,
-      "updated": "2026-12-27T00:02:02.557875+00:00",
+      "bytes": 2588,
+      "updated": "2026-12-29T01:36:08.029225+00:00",
       "rows": null
     },
     {
@@ -313,7 +313,7 @@
       "grade": "B",
       "description": "First-party block first-seen per peer (clearnet vs onion vs inbound/outbound)",
       "bytes": 681,
-      "updated": "2026-12-27T10:26:05.940069+00:00",
+      "updated": "2026-12-29T02:12:51.132587+00:00",
       "rows": null
     },
     {
@@ -325,7 +325,7 @@
       "grade": "B",
       "description": "Per-block SPOT samples (weight/size/tx/fee) vs the era aggregates",
       "bytes": 59502,
-      "updated": "2026-12-27T10:25:42.257170+00:00",
+      "updated": "2026-12-29T02:12:43.212242+00:00",
       "rows": null
     },
     {
@@ -348,8 +348,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "Public pool stratum endpoints: CDN-fronting + RTT (shows why pool-IP geo cannot locate mining)",
-      "bytes": 6790,
-      "updated": "2026-09-21T23:08:58.992768+00:00",
+      "bytes": 6379,
+      "updated": "2026-12-28T19:38:52.767212+00:00",
       "rows": null
     },
     {
@@ -372,8 +372,8 @@
       "layer": "observed",
       "grade": "A",
       "description": "Robust multi-venue BTC/USD reference rate (median + MAD outlier rejection, full provenance)",
-      "bytes": 904,
-      "updated": "2026-12-27T10:46:58.385489+00:00",
+      "bytes": 906,
+      "updated": "2026-12-29T02:35:17.532578+00:00",
       "rows": null
     },
     {
@@ -409,7 +409,7 @@
       "grade": "A",
       "description": "First-party block-relay propagation CDF (per-peer deltas, clearnet vs overlay, BIP152 HB)",
       "bytes": 1356,
-      "updated": "2026-12-27T10:26:05.941617+00:00",
+      "updated": "2026-12-29T02:12:51.134034+00:00",
       "rows": null
     },
     {
@@ -421,7 +421,7 @@
       "grade": "A",
       "description": "JS=Python=C reproduction verification of the SCCR",
       "bytes": 1354,
-      "updated": "2026-12-27T16:49:52.602453+00:00",
+      "updated": "2026-12-29T02:49:27.225680+00:00",
       "rows": null
     },
     {
@@ -432,8 +432,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "Latest Storage Cost Coverage Ratio reading (dated)",
-      "bytes": 940,
-      "updated": "2026-12-27T16:50:56.275794+00:00",
+      "bytes": 939,
+      "updated": "2026-12-29T02:51:19.161741+00:00",
       "rows": null
     },
     {
@@ -456,8 +456,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "Daily SCCR series",
-      "bytes": 11757,
-      "updated": "2026-12-27T16:50:56.275794+00:00",
+      "bytes": 11873,
+      "updated": "2026-12-29T02:51:19.161741+00:00",
       "rows": null
     },
     {
@@ -468,8 +468,8 @@
       "layer": "modelled",
       "grade": "C",
       "description": "SCCR sensitivity bands, bootstrap CI and stress test",
-      "bytes": 9348,
-      "updated": "2026-12-27T16:50:56.804388+00:00",
+      "bytes": 8031,
+      "updated": "2026-12-29T02:51:19.880873+00:00",
       "rows": null
     },
     {
@@ -480,8 +480,8 @@
       "layer": "observed",
       "grade": "B",
       "description": "DNS-seed address census \u2014 a third independent view of the node population",
-      "bytes": 19411,
-      "updated": "2026-12-27T10:25:28.318195+00:00",
+      "bytes": 19498,
+      "updated": "2026-12-29T00:42:44.882916+00:00",
       "rows": null
     },
     {
@@ -517,7 +517,7 @@
       "grade": "A",
       "description": "Latest observed UTXO/state measurement",
       "bytes": 813,
-      "updated": "2026-12-27T16:49:52.603453+00:00",
+      "updated": "2026-12-29T02:49:27.226681+00:00",
       "rows": null
     },
     {
@@ -541,7 +541,7 @@
       "grade": "A",
       "description": "Measured node-side validation cost per era from a full -reindex (first-party, no API)",
       "bytes": 1532,
-      "updated": "2026-12-27T10:26:06.839242+00:00",
+      "updated": "2026-12-29T02:12:52.152262+00:00",
       "rows": null
     },
     {
@@ -553,7 +553,7 @@
       "grade": "B",
       "description": "Verification Population Observatory: observable node population + what is unobservable",
       "bytes": 8771,
-      "updated": "2026-12-27T16:49:52.604453+00:00",
+      "updated": "2026-12-29T02:49:27.226681+00:00",
       "rows": null
     },
     {

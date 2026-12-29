@@ -1,7 +1,7 @@
 {
   "schema": "bsahi.fee-allocation/1",
   "layer": "modelled",
-  "generated_at": "2026-12-27T16:50:56.830353+00:00",
+  "generated_at": "2026-12-29T02:51:19.901131+00:00",
   "method": "tools/research/fee_allocation.py \u2014 three claims on fee revenue, per block, and the subsidy crossover. Subsidy arithmetic is exact; prices/energy are a scenario.",
   "current": {
     "year": 2026,
@@ -9,25 +9,25 @@
     "subsidy_btc": 3.125,
     "claims_usd_per_block": {
       "security_energy_cost": 198549.0,
-      "storage_externality_L_net": 4676.0,
+      "storage_externality_L_net": 468.0,
       "network_node_opex_1yr_per_block": 467.57
     },
     "revenue_usd_per_block": {
       "subsidy": 212700.0,
       "fees_measured": 1423.0,
-      "fees_implied_by_sccr": 503.0,
+      "fees_implied_by_sccr": 634.0,
       "production_value_total": 236830.0
     },
     "coverage_pct": {
       "fee_basis": "measured fee revenue per block (30-day mean, frozen fee_history)",
       "security_by_subsidy_pct": 107.1,
       "security_by_fees_pct": 0.7,
-      "storage_by_fees_pct": 30.4,
+      "storage_by_fees_pct": 304.4,
       "network_node_opex_1yr_by_fees_pct": 304.4
     },
-    "sccr_reading": 0.1076,
-    "sccr_fee_window_blocks": 164,
-    "sccr_note": "The SCCR (0.1076 over 164 blocks) is computed on its own live fee window, which implies ~$503/block \u2014 NOT the 30-day mean (~$1423/block) used for the coverage percentages. On the SCCR's window storage coverage reads 10.8%; on the 30-day mean it reads 30.4%. The gap is the fee window, and it is real, not noise."
+    "sccr_reading": 1.3551,
+    "sccr_fee_window_blocks": 166,
+    "sccr_note": "The SCCR (1.3551 over 166 blocks) is computed on its own live fee window, which implies ~$634/block \u2014 NOT the 30-day mean (~$1423/block) used for the coverage percentages. On the SCCR's window storage coverage reads 135.5%; on the 30-day mean it reads 304.4%. The gap is the fee window, and it is real, not noise."
   },
   "halving_schedule": [
     {
@@ -72,7 +72,7 @@
     }
   ],
   "crossovers": {
-    "combined_claim_usd_per_block": 203225.0,
+    "combined_claim_usd_per_block": 199017.0,
     "fees_must_cover_security_from_year": 2028,
     "scenarios": [
       {
@@ -104,7 +104,7 @@
     "fee revenue": "B (frozen series: transaction-fees BTC/day x market price)",
     "multi-decade projection": "C (scenario)"
   },
-  "headline": "Fees must eventually fund both security and the storage/verification burden; today they fund neither fully. At ~$68,064/BTC the measured fee revenue is ~$1,423/block against a ~$198,549/block energy cost to produce a block and a ~$4,676/block modeled storage cost. On ONE fee basis (30-day mean) fees cover 0.7% of production and 30.4% of the modeled 10yr node-cost commitment (L_net = N*C*T). Note the two node-cost figures are the SAME cost at different horizons: one year of it reads 304.4% (x10 = the T-year figure), so the pair is one fact, not 'opex covered, permanence not'. Put plainly, fees fund roughly the first 3.0 years of the 10-year commitment; the remainder is carried by node operators. The subsidy (107.1% of energy cost) is still paying the security bill. Under a flat price the subsidy alone stops covering energy around 2028.",
+  "headline": "Fees must eventually fund both security and the storage/verification burden; today they fund neither fully. At ~$68,064/BTC the measured fee revenue is ~$1,423/block against a ~$198,549/block energy cost to produce a block and a ~$468/block modeled storage cost. On ONE fee basis (30-day mean) fees cover 0.7% of production and 304.4% of the modeled 1yr node-cost commitment (L_net = N*C*T). Note the two node-cost figures are the SAME cost at different horizons: one year of it reads 304.4% (x1 = the T-year figure), so the pair is one fact, not 'opex covered, permanence not'. Put plainly, fees fund roughly the first 3.0 years of the 1-year commitment; the remainder is carried by node operators. The subsidy (107.1% of energy cost) is still paying the security bill. Under a flat price the subsidy alone stops covering energy around 2028.",
   "temporal": {
     "layer": "modelled",
     "grade": "C \u2014 price paths are scenarios; the halving is arithmetic",
@@ -116,8 +116,8 @@
           "price_usd": 50000,
           "subsidy_usd_per_block": 156250.0,
           "production_deficit_usd_per_block": 42299.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 46975.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 42767.0,
           "subsidy_covers_energy": false
         },
         {
@@ -126,8 +126,8 @@
           "price_usd": 78000,
           "subsidy_usd_per_block": 121875.0,
           "production_deficit_usd_per_block": 76674.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 81350.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 77142.0,
           "subsidy_covers_energy": false
         },
         {
@@ -136,8 +136,8 @@
           "price_usd": 150000,
           "subsidy_usd_per_block": 117188.0,
           "production_deficit_usd_per_block": 81362.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 86038.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 81829.0,
           "subsidy_covers_energy": false
         },
         {
@@ -146,8 +146,8 @@
           "price_usd": 300000,
           "subsidy_usd_per_block": 117188.0,
           "production_deficit_usd_per_block": 81362.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 86038.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 81829.0,
           "subsidy_covers_energy": false
         },
         {
@@ -156,8 +156,8 @@
           "price_usd": 600000.0,
           "subsidy_usd_per_block": 117187.0,
           "production_deficit_usd_per_block": 81362.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 86038.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 81829.0,
           "subsidy_covers_energy": false
         },
         {
@@ -166,8 +166,8 @@
           "price_usd": 1200000.0,
           "subsidy_usd_per_block": 117187.0,
           "production_deficit_usd_per_block": 81362.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 86038.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 81829.0,
           "subsidy_covers_energy": false
         }
       ],
@@ -178,8 +178,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -188,8 +188,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 106350.0,
           "production_deficit_usd_per_block": 92200.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 96875.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 92667.0,
           "subsidy_covers_energy": false
         },
         {
@@ -198,8 +198,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 53175.0,
           "production_deficit_usd_per_block": 145374.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 150050.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 145842.0,
           "subsidy_covers_energy": false
         },
         {
@@ -208,8 +208,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 26587.0,
           "production_deficit_usd_per_block": 171962.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 176638.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 172429.0,
           "subsidy_covers_energy": false
         },
         {
@@ -218,8 +218,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 13294.0,
           "production_deficit_usd_per_block": 185256.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 189931.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 185723.0,
           "subsidy_covers_energy": false
         },
         {
@@ -228,8 +228,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 6647.0,
           "production_deficit_usd_per_block": 191903.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 196578.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 192370.0,
           "subsidy_covers_energy": false
         },
         {
@@ -238,8 +238,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 3323.0,
           "production_deficit_usd_per_block": 195226.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 199902.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 195694.0,
           "subsidy_covers_energy": false
         },
         {
@@ -248,8 +248,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 1662.0,
           "production_deficit_usd_per_block": 196888.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 201563.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 197355.0,
           "subsidy_covers_energy": false
         },
         {
@@ -258,8 +258,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 831.0,
           "production_deficit_usd_per_block": 197719.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 202394.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 198186.0,
           "subsidy_covers_energy": false
         },
         {
@@ -268,8 +268,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 415.0,
           "production_deficit_usd_per_block": 198134.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 202810.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 198602.0,
           "subsidy_covers_energy": false
         }
       ],
@@ -280,8 +280,8 @@
           "price_usd": 68064.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -290,8 +290,8 @@
           "price_usd": 136128.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -300,8 +300,8 @@
           "price_usd": 272255.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -310,8 +310,8 @@
           "price_usd": 544511.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -320,8 +320,8 @@
           "price_usd": 1089022.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -330,8 +330,8 @@
           "price_usd": 2178044.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -340,8 +340,8 @@
           "price_usd": 4356088.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -350,8 +350,8 @@
           "price_usd": 8712175.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -360,8 +360,8 @@
           "price_usd": 17424350.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         },
         {
@@ -370,8 +370,8 @@
           "price_usd": 34848700.0,
           "subsidy_usd_per_block": 212700.0,
           "production_deficit_usd_per_block": 0.0,
-          "storage_claim_usd_per_block": 4676.0,
-          "total_fee_needed_usd_per_block": 4676.0,
+          "storage_claim_usd_per_block": 468.0,
+          "total_fee_needed_usd_per_block": 468.0,
           "subsidy_covers_energy": true
         }
       ]
