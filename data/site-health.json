@@ -1,154 +1,275 @@
 {
-  "generated_at": "2026-12-28T23:44:27.036Z",
+  "generated_at": "2026-12-29T00:14:26.365Z",
   "host": "bitcoinsahi.com",
   "status": "DEGRADED",
   "checks": [
     {
       "route": "/",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 539,
-      "bytes": 41919,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 41,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/live",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 500,
-      "bytes": 75603,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 19,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/capacity",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 427,
-      "bytes": 40701,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 17,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/learn",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 508,
-      "bytes": 65285,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 15,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/fork-tracker",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 399,
-      "bytes": 39058,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 15,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/feed.xml",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 367,
-      "bytes": 509,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 14,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/data/snapshot.json",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 394,
-      "bytes": 3743,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 12,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/data/ops-health.json",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 367,
-      "bytes": 641,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 11,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/data/site-health.json",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 385,
-      "bytes": 3465,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 10,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/api/v1/",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 366,
-      "bytes": 4141,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 8,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/robots.txt",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 384,
-      "bytes": 469,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 7,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     },
     {
       "route": "/sitemap.xml",
       "expected": 200,
-      "status": 200,
-      "ttfbMs": 393,
-      "bytes": 5918,
-      "ok": true
+      "status": 0,
+      "ttfbMs": 6,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "route": "/",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 41,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/live",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 19,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/capacity",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 17,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/learn",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 15,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/fork-tracker",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 15,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/feed.xml",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 14,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/data/snapshot.json",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 12,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/data/ops-health.json",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 11,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/data/site-health.json",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 10,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/api/v1/",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 8,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/robots.txt",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 7,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    },
+    {
+      "route": "/sitemap.xml",
+      "expected": 200,
+      "status": 0,
+      "ttfbMs": 6,
+      "bytes": 0,
+      "ok": false,
+      "error": "getaddrinfo ENOTFOUND bitcoinsahi.com"
+    }
+  ],
   "data_freshness": [
     {
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 48.2,
+      "ageHours": 48.7,
       "ok": false
     },
     {
       "file": "data/perblock_validation.json",
       "why": "per-block spot samples (30-min collector)",
       "maxHours": 4,
-      "ageHours": 0.2,
+      "ageHours": 0,
       "ok": true
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 48.2,
+      "ageHours": 48.7,
       "ok": false
     },
     {
       "file": "data/seed_census.json",
       "why": "DNS-seed census (12-h collector)",
       "maxHours": 30,
-      "ageHours": 11.1,
+      "ageHours": 11.6,
       "ok": true
     },
     {
       "file": "data/node_census_series.json",
       "why": "reachable-node crawl / canonical N (daily)",
       "maxHours": 48,
-      "ageHours": 4.3,
+      "ageHours": 4.8,
       "ok": true
     },
     {
       "file": "data/mining_concentration.json",
       "why": "mining concentration (daily)",
       "maxHours": 48,
-      "ageHours": 4.2,
+      "ageHours": 4.7,
       "ok": true
     },
     {
       "file": "data/sccr.json",
       "why": "SCCR reading (daily / cloud tier)",
       "maxHours": 48,
-      "ageHours": 3.2,
+      "ageHours": 3.7,
       "ok": true
     }
   ],
@@ -157,14 +278,14 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 48.2,
+      "ageHours": 48.7,
       "ok": false
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 48.2,
+      "ageHours": 48.7,
       "ok": false
     }
   ]
