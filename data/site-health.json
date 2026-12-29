@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:54:04.701Z",
+  "generated_at": "2026-12-29T01:24:04.840Z",
   "host": "bitcoinsahi.com",
   "status": "DEGRADED",
   "checks": [
@@ -7,7 +7,7 @@
       "route": "/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 499,
+      "ttfbMs": 464,
       "bytes": 41919,
       "ok": true
     },
@@ -15,7 +15,7 @@
       "route": "/live",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 417,
+      "ttfbMs": 622,
       "bytes": 75603,
       "ok": true
     },
@@ -23,7 +23,7 @@
       "route": "/capacity",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 459,
+      "ttfbMs": 391,
       "bytes": 40701,
       "ok": true
     },
@@ -31,7 +31,7 @@
       "route": "/learn",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 508,
+      "ttfbMs": 545,
       "bytes": 65285,
       "ok": true
     },
@@ -39,15 +39,15 @@
       "route": "/fork-tracker",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 438,
-      "bytes": 39060,
+      "ttfbMs": 389,
+      "bytes": 39058,
       "ok": true
     },
     {
       "route": "/feed.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 424,
+      "ttfbMs": 394,
       "bytes": 509,
       "ok": true
     },
@@ -55,7 +55,7 @@
       "route": "/data/snapshot.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 435,
+      "ttfbMs": 387,
       "bytes": 4360,
       "ok": true
     },
@@ -63,7 +63,7 @@
       "route": "/data/ops-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 362,
+      "ttfbMs": 439,
       "bytes": 641,
       "ok": true
     },
@@ -71,15 +71,15 @@
       "route": "/data/site-health.json",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 358,
-      "bytes": 6434,
+      "ttfbMs": 427,
+      "bytes": 3461,
       "ok": true
     },
     {
       "route": "/api/v1/",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 420,
+      "ttfbMs": 409,
       "bytes": 4141,
       "ok": true
     },
@@ -87,7 +87,7 @@
       "route": "/robots.txt",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 463,
+      "ttfbMs": 383,
       "bytes": 469,
       "ok": true
     },
@@ -95,7 +95,7 @@
       "route": "/sitemap.xml",
       "expected": 200,
       "status": 200,
-      "ttfbMs": 425,
+      "ttfbMs": 445,
       "bytes": 5918,
       "ok": true
     }
@@ -106,49 +106,49 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 49.4,
+      "ageHours": 49.9,
       "ok": false
     },
     {
       "file": "data/perblock_validation.json",
       "why": "per-block spot samples (30-min collector)",
       "maxHours": 4,
-      "ageHours": 0.7,
+      "ageHours": 0.4,
       "ok": true
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 49.4,
+      "ageHours": 49.9,
       "ok": false
     },
     {
       "file": "data/seed_census.json",
       "why": "DNS-seed census (12-h collector)",
       "maxHours": 30,
-      "ageHours": 0.2,
+      "ageHours": 0.7,
       "ok": true
     },
     {
       "file": "data/node_census_series.json",
       "why": "reachable-node crawl / canonical N (daily)",
       "maxHours": 48,
-      "ageHours": 5.4,
+      "ageHours": 5.9,
       "ok": true
     },
     {
       "file": "data/mining_concentration.json",
       "why": "mining concentration (daily)",
       "maxHours": 48,
-      "ageHours": 5.4,
+      "ageHours": 5.9,
       "ok": true
     },
     {
       "file": "data/sccr.json",
       "why": "SCCR reading (daily / cloud tier)",
       "maxHours": 48,
-      "ageHours": 4.3,
+      "ageHours": 4.8,
       "ok": true
     }
   ],
@@ -157,14 +157,14 @@
       "file": "data/inbound_census.json",
       "why": "inbound census (hourly collector)",
       "maxHours": 6,
-      "ageHours": 49.4,
+      "ageHours": 49.9,
       "ok": false
     },
     {
       "file": "data/addrman_churn.json",
       "why": "addrman churn (12-h collector)",
       "maxHours": 30,
-      "ageHours": 49.4,
+      "ageHours": 49.9,
       "ok": false
     }
   ]
