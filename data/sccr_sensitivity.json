@@ -1,87 +1,87 @@
 {
   "schema": "bsahi.sccr-sensitivity/1",
   "layer": "modelled",
-  "generated_at": "2026-12-31T17:27:42.774903+00:00",
+  "generated_at": "2027-01-01T03:36:44.407774+00:00",
   "spec_version": "2.1.3",
   "method": "tools/research/sccr_sensitivity.py \u2014 analytic sensitivity of SCCR-A to its assumptions (model-spec v2.1.3, annual allocation)",
   "formula": "SCCR-A = fee_USD / L_net ; L_net = N x C / R_blocks ; R_blocks = 365.25 x 24 x 6 ; T does not enter (C is annual; the v2.1.1 xT multiplier was an error)",
   "grid_design": "N x C grid (9 combinations) over the same N and C ranges as the superseded N x T x C grid; the T axis is dropped, not replaced \u2014 fee variation is covered empirically by the per-block distribution.",
   "series_break": "Regenerated 2026-12-29 under model-spec v2.1.3. Superseded v2.1.1 outputs (baseline 0.2896, 23/27 combinations below 1x) included an erroneous xT=10 multiplier in L_net and a T grid axis; levels and below-1x shares are not comparable across the break.",
   "reading": {
-    "date": "2026-12-31",
-    "avg_sccr": 1.86577,
-    "blocks": 158,
+    "date": "2027-01-01",
+    "avg_sccr": 1.669989,
+    "blocks": 170,
     "N": 26586,
     "C": 925,
     "l_net_usd": 467.565024,
-    "implied_fee_usd_per_block": 872.37
+    "implied_fee_usd_per_block": 780.83
   },
   "assumption_grid": [
     {
       "N": 10000,
       "C": 500,
       "l_net_usd": 95.0643,
-      "sccr": 9.1766
+      "sccr": 8.2137
     },
     {
       "N": 10000,
       "C": 925,
       "l_net_usd": 175.8689,
-      "sccr": 4.9603
+      "sccr": 4.4398
     },
     {
       "N": 10000,
       "C": 1500,
       "l_net_usd": 285.1928,
-      "sccr": 3.0589
+      "sccr": 2.7379
     },
     {
       "N": 26586,
       "C": 500,
       "l_net_usd": 252.7379,
-      "sccr": 3.4517
+      "sccr": 3.0895
     },
     {
       "N": 26586,
       "C": 925,
       "l_net_usd": 467.565,
-      "sccr": 1.8658
+      "sccr": 1.67
     },
     {
       "N": 26586,
       "C": 1500,
       "l_net_usd": 758.2136,
-      "sccr": 1.1506
+      "sccr": 1.0298
     },
     {
       "N": 100000,
       "C": 500,
       "l_net_usd": 950.6426,
-      "sccr": 0.9177
+      "sccr": 0.8214
     },
     {
       "N": 100000,
       "C": 925,
       "l_net_usd": 1758.6889,
-      "sccr": 0.496
+      "sccr": 0.444
     },
     {
       "N": 100000,
       "C": 1500,
       "l_net_usd": 2851.9279,
-      "sccr": 0.3059
+      "sccr": 0.2738
     }
   ],
   "baseline_cell": {
     "N": 26586,
     "C": 925,
     "l_net_usd": 467.565,
-    "sccr": 1.8658
+    "sccr": 1.67
   },
   "band_summary": {
-    "min": 0.3059,
-    "median": 1.8658,
-    "max": 9.1766,
+    "min": 0.2738,
+    "median": 1.67,
+    "max": 8.2137,
     "combinations": 9,
     "combinations_below_1x": 3,
     "combinations_at_or_above_1x": 6,
@@ -99,8 +99,8 @@
         "layer": "B",
         "label": "measured reachable validators (baseline / floor)",
         "l_net_usd_per_block": 467.57,
-        "sccr": 1.8658,
-        "fee_coverage_pct": 186.6,
+        "sccr": 1.67,
+        "fee_coverage_pct": 167.0,
         "externality_multiple_vs_baseline": 1.0
       },
       {
@@ -108,8 +108,8 @@
         "layer": "C",
         "label": "previous addrman address sample (deprecated as a node count)",
         "l_net_usd_per_block": 562.78,
-        "sccr": 1.5501,
-        "fee_coverage_pct": 155.0,
+        "sccr": 1.3874,
+        "fee_coverage_pct": 138.7,
         "externality_multiple_vs_baseline": 1.204
       },
       {
@@ -117,8 +117,8 @@
         "layer": "D",
         "label": "estimate \u2014 lower end of the 50K\u2013100K band",
         "l_net_usd_per_block": 879.34,
-        "sccr": 0.9921,
-        "fee_coverage_pct": 99.2,
+        "sccr": 0.888,
+        "fee_coverage_pct": 88.8,
         "externality_multiple_vs_baseline": 1.881
       },
       {
@@ -126,8 +126,8 @@
         "layer": "D",
         "label": "estimate \u2014 midpoint of the 50K\u2013100K band",
         "l_net_usd_per_block": 1406.95,
-        "sccr": 0.62,
-        "fee_coverage_pct": 62.0,
+        "sccr": 0.555,
+        "fee_coverage_pct": 55.5,
         "externality_multiple_vs_baseline": 3.009
       },
       {
@@ -135,8 +135,8 @@
         "layer": "D",
         "label": "estimate \u2014 upper end of the 50K\u2013100K band",
         "l_net_usd_per_block": 1758.69,
-        "sccr": 0.496,
-        "fee_coverage_pct": 49.6,
+        "sccr": 0.444,
+        "fee_coverage_pct": 44.4,
         "externality_multiple_vs_baseline": 3.761
       },
       {
@@ -144,8 +144,8 @@
         "layer": "D",
         "label": "private:public \u2248 4.6:1 \u2014 below the literature ratio",
         "l_net_usd_per_block": 2638.03,
-        "sccr": 0.3307,
-        "fee_coverage_pct": 33.1,
+        "sccr": 0.296,
+        "fee_coverage_pct": 29.6,
         "externality_multiple_vs_baseline": 5.642
       },
       {
@@ -153,8 +153,8 @@
         "layer": "D",
         "label": "private:public \u2248 6.5:1",
         "l_net_usd_per_block": 3517.38,
-        "sccr": 0.248,
-        "fee_coverage_pct": 24.8,
+        "sccr": 0.222,
+        "fee_coverage_pct": 22.2,
         "externality_multiple_vs_baseline": 7.523
       },
       {
@@ -162,8 +162,8 @@
         "layer": "D",
         "label": "private:public \u2248 9:1 \u2014 Erlay (CCS'19) literature ratio",
         "l_net_usd_per_block": 4675.65,
-        "sccr": 0.1866,
-        "fee_coverage_pct": 18.7,
+        "sccr": 0.167,
+        "fee_coverage_pct": 16.7,
         "externality_multiple_vs_baseline": 10.0
       }
     ],
@@ -211,8 +211,8 @@
           10000,
           100000
         ],
-        "sccr_at_low": 4.9603,
-        "sccr_at_high": 0.496,
+        "sccr_at_low": 4.4398,
+        "sccr_at_high": 0.444,
         "factor": 10.0
       },
       {
@@ -221,8 +221,8 @@
           500,
           1500
         ],
-        "sccr_at_low": 3.4517,
-        "sccr_at_high": 1.1506,
+        "sccr_at_low": 3.0895,
+        "sccr_at_high": 1.0298,
         "factor": 3.0
       }
     ],
